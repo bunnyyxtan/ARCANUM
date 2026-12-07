@@ -1,0 +1,73 @@
+---
+title: TimelockController
+description: The 48-hour delay that every Arcanum protocol change must wait through.
+---
+
+# TimelockController
+
+| | |
+| --- | --- |
+| Address | [`0xA04c059Aa3ed4196E5d803a3e3d6709acd096002`](https://explorer.arc.io/address/0xA04c059Aa3ed4196E5d803a3e3d6709acd096002?tab=contract) |
+| Deploy block | 33,804,762 |
+| Delay | 48 hours (`getMinDelay()` returns 172,800 seconds) |
+| Based on | OpenZeppelin `TimelockController` |
+
+## In plain English
+
+The timelock is the protocol's waiting room. The factory and the fee controller belong to it, so
+any change to them (new default modules, a new approved adapter, a fee change) must first be
+announced onchain. It can only run 48 hours later. Anyone watching can see it coming, and the
+Safe can cancel it before it runs.
+
+The timelock has no power over existing wallets, their money or their rules. It only controls
+the protocol contracts it owns.
+
+## Who holds which role
+
+Read from the chain on 30 November 2026:
+
+| Role | Holder |
+| --- | --- |
+| Proposer | The Safe `0x4b93…bf3f` only |
+| Canceller | The Safe `0x4b93…bf3f` only |
+| Executor | Open: the zero address holds the role, so anyone can execute a change once its 48 hours have passed |
+| Admin | The timelock itself. No person holds the admin role. |
+
+The Safe is a 2-of-3 multisig (threshold 2, three owners, read on 30 November 2026). The deployer
+`0xBd56…8d57` holds no role on the timelock.
+
+Because the timelock is its own admin, changing a role or the delay is itself a timelock
+operation and waits 48 hours too.
+
+## What it owns
+
+| Contract | Owner |
+| --- | --- |
+| [ArcanumFactory](/contracts/v2/factory-and-wallet) | The timelock |
+| [FeeController](/contracts/v2/fee-controller) | The timelock |
+
+The [AnomalyOracle](/contracts/v2/anomaly-oracle) is owned by the Safe directly, with no delay,
+so a leaked score-signing key can be replaced at once. The oracle can only freeze a wallet.
+
+## Key functions
+
+These are the standard OpenZeppelin functions.
+
+```solidity
+function schedule(address target, uint256 value, bytes data, bytes32 predecessor, bytes32 salt, uint256 delay) external;
+function scheduleBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt, uint256 delay) external;
+function execute(address target, uint256 value, bytes payload, bytes32 predecessor, bytes32 salt) external payable;
+function executeBatch(address[] targets, uint256[] values, bytes[] payloads, bytes32 predecessor, bytes32 salt) external payable;
+function cancel(bytes32 id) external;
+function getMinDelay() external view returns (uint256);
+function isOperationReady(bytes32 id) external view returns (bool);
+```
+
+Events: `CallScheduled`, `CallExecuted`, `Cancelled`, `MinDelayChange`.
+
+## Limits and errors
+
+- `schedule` reverts if the requested delay is below the minimum (48 hours) or if the caller is
+  not a proposer.
+- `execute` reverts while the operation is not ready, and `cancel` reverts for non-cancellers.
+- A scheduled operation cannot be sped up. Anyone can see it from the moment it is scheduled.

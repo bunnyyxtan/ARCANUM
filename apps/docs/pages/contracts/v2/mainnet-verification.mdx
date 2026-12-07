@@ -1,0 +1,69 @@
+---
+title: Mainnet verification
+description: What was exercised end to end on Arc Mainnet with the Arcanum v2 contracts, with transaction links.
+---
+
+# Mainnet verification
+
+A record of the protocol paths exercised end to end on Arc Mainnet with the Arcanum v2
+contracts, using the TypeScript SDK, the Python SDK and a Circle developer-controlled wallet as
+the agent signer.
+
+## Summary
+
+| | |
+| --- | --- |
+| Network | Arc Mainnet, chain ID `5042` |
+| Contract set | [Arcanum v2](/contracts/v2), nine contracts |
+| Run date | 30 November 2026 |
+| Governed wallets | Three, one per agent signer |
+| Amounts | Small real USDC amounts. Each wallet held 1 to 2 USDC, with 0.3 USDC sent to its agent address for gas. |
+| Result | Every scenario below produced the expected outcome. Every linked transaction was read back from the chain and succeeded. |
+
+| Agent signer | Governed wallet |
+| --- | --- |
+| TypeScript SDK, agent-held key | [`0xd2F3…3a41`](https://explorer.arc.io/address/0xd2F3806AAE84301BacAbc23bf365573DaF823a41) |
+| Python SDK, agent-held key | [`0x83E5…86B3`](https://explorer.arc.io/address/0x83E5e0031685cE95996BF948Cc80c956b74286B3) |
+| Circle developer-controlled wallet | [`0x71c4…c38f`](https://explorer.arc.io/address/0x71c4AE71EF6cDb73093020F69b2b10598691c38f) |
+
+## Contract source
+
+All nine v2 contracts are verified on the Arc explorer as exact source matches. Compiler
+`0.8.24+commit.e11b9ed9`, licence Apache-2.0. The addresses and build settings are on
+[Deployments](/contracts/deployments), and the steps to check the source yourself are on
+[Verify the source](/contracts/v2/verify-source).
+
+## End-to-end exercise
+
+One row per scenario, one column per agent signer. Each cell gives the outcome and a link to the
+transaction where one exists. A refused payment is stopped before it is sent, so it has no
+transaction and costs no gas.
+
+| Scenario | TypeScript SDK | Python SDK | Circle wallet |
+| --- | --- | --- | --- |
+| Create governed wallet | [created](https://explorer.arc.io/tx/0x046195b3929b08ea7b1a1a8339b76e2845c52205eb75e95871e805c043d5b634) | [created](https://explorer.arc.io/tx/0xdceccb81c791dec7bd6f3e862c3761497f93ade1318c9a3b8cac192a607d59bb) | [created](https://explorer.arc.io/tx/0x105ed1436384f20a6f06871954e6ee3df32909ae42c97fae6586f88fa10ca34e) |
+| Set wallet limits (USDC) | [tx](https://explorer.arc.io/tx/0xfeb45dd56201de5c88dd42d1be59f69ac4f7f9054d2ffa9e5342019e0d10ccd8) | [tx](https://explorer.arc.io/tx/0x40da03cc369ea32fa592039d0dba870427be86f7806befd7646bd01b18a2af28) | [tx](https://explorer.arc.io/tx/0xb803ad50089e9413fbc79eb028d7ad42c97c335e0124d9e2d6ee9fcde9950888) |
+| Add agent and set agent limits | [agent](https://explorer.arc.io/tx/0x2eb8e85edc46065ffd7ad57a1d656d3fed35de95d500fc6fef70bab13adb3365), [limits](https://explorer.arc.io/tx/0x4c5f47a00455070a9ecd9938cbd9d867d5390b64e051758d3424cda61d0cf69c) | [agent](https://explorer.arc.io/tx/0x03a9112fbd0825c19865200d657a9562f06d80574d38f1377171639d31cdab03), [limits](https://explorer.arc.io/tx/0x878e01b992395a42ad37765d0055d544492c55ee5cb3849afc2b17d4b22fb1c3) | [agent](https://explorer.arc.io/tx/0x5873fd6d5b28d0d80aae05c0bd4a10a559d4a7030a7a97ea2cfb0296f7641959), [limits](https://explorer.arc.io/tx/0x41bf74924171a2e03a2e00d7caa0b95908fc388095394746ec6dddeb6a91dec3) |
+| Configure council | [1](https://explorer.arc.io/tx/0x53f658ab05ab2860c75b0179b1786c32ad1495c397dcfa2381fecf3891aa977b), [2](https://explorer.arc.io/tx/0xc0e57cc9c505835999e89e4eb03ef2ff1da491e5eb5e942ba16e40006f8b5139) | [tx](https://explorer.arc.io/tx/0xc904616f0d2c4b2e4f3b5aa74de0ecf2877b5f3929ab86208978ea46fb199f90) | [tx](https://explorer.arc.io/tx/0xf10e7e5c558f31d3f7c1514fa045d65d3b52e207a071eaacf1efc8bc6f9b0f29) |
+| Fund wallet with USDC | [tx](https://explorer.arc.io/tx/0xab440a4d7df6a7fa4d14b262f32bb4d0cc3bf7ec8b3157cf6f98fb1ef3aa7bf9) | [tx](https://explorer.arc.io/tx/0x3ec22ea07a51e4c950bba06a768ab25e6aa567313e1718bb3014cbeb15dc71f8) | [tx](https://explorer.arc.io/tx/0x91a1148a42bb444f16be77c1b67de7d2842b659d9944cd048fa0067e1e26af04) |
+| Fund agent address for gas | [tx](https://explorer.arc.io/tx/0x5b11a7a201381d3f1ed7c057c3c18c06280a27476f9cddbda6f3f9635b405912) | [tx](https://explorer.arc.io/tx/0x7f140ac55e95dc31904b03a24ed80c6faf8543d9a47dd3f75366ecf32561e1d0) | [tx](https://explorer.arc.io/tx/0x0f7ca0a9a585d5cd7ef0579afaca0a85ac9a081184b3f4c9fcf9b492238739fd) |
+| Payment within limits, 0.25 USDC | ALLOW, paid. [tx](https://explorer.arc.io/tx/0x75bc65e5b3bb76c7348499a50526513b4df77640cfa1010ab2f1ce6a961f580b) | ALLOW, paid. [tx](https://explorer.arc.io/tx/0x8cbab87bcff8239972cfefb3e6d549ce3627645b114e660a651c673c561278eb) | ALLOW, paid. [tx](https://explorer.arc.io/tx/0xd89453b2f84d2c0c312ac43622909eb7012a5e76f3f0631f49e267729a45496e) |
+| Payment above council threshold, 0.5 USDC | Escalated, held. [tx](https://explorer.arc.io/tx/0x6d0cb301ba06b9d99be855f5dc86d3e10b3b64f891250ffe44942641144b22ec) | Escalated, held. [tx](https://explorer.arc.io/tx/0xa9ebc4b68c81fe91930210ea2c5c05c33575686ae31d839df9a836f27bf57cda) | Escalated, held. [tx](https://explorer.arc.io/tx/0x4426c902c188839e70b9b2655c01d691b910f5e5b7a169422b668838536a3001) |
+| Payment above per-payment cap, 1.5 USDC | Refused, PER_TX_CAP, before sending. No transaction, no gas. | Refused, PER_TX_CAP, before sending. No transaction, no gas. | Refused, PER_TX_CAP, before sending. No transaction, no gas. |
+| Council approval releases held payment | Paid, 0.5 USDC. [tx](https://explorer.arc.io/tx/0xfae917fef2213d07c05ae4d10314abedde054a474d083263f9742819efc632a4) | Paid, 0.5 USDC. [tx](https://explorer.arc.io/tx/0x3e8d3d95322d48865121214c04cc16ca89a295e7f6da23fc32549dcfca6650b3) | Paid, 0.5 USDC. [tx](https://explorer.arc.io/tx/0xd83e8b841be8b22917191b51b0b002456ec3c640ad5b938a021fbcc5a199a4d9) |
+| Freeze (owner) | [tx](https://explorer.arc.io/tx/0x0e138fedb25200a5d47fa0f841cf871ae54d691ead60e2d26266b08e6feb107b) | [tx](https://explorer.arc.io/tx/0x16dd6ecfef2026634b88f48fd8ebb20f24f3dd9ffbaad60eab1ceb7ff8b5391d) | [tx](https://explorer.arc.io/tx/0x9096cc6bba9af3b0d7ebc69f17ede2b9089380bfb97abd6fb4f4b9b7220d9c6a) |
+| Payment while frozen | Refused, WALLET_FROZEN. Nothing sent. | Refused, WALLET_FROZEN. Nothing sent. | Refused, WALLET_FROZEN. Nothing sent. |
+| Unfreeze | [tx](https://explorer.arc.io/tx/0xc64e1a0f6f975e5d6992e3f6518e4c7ab6dce067f8513913460719c4dec680c5) | [tx](https://explorer.arc.io/tx/0x3f1accd141c5f9cb8f46accd97a8bd3b09f000effb4f1cf406b907f80f09e355) | [tx](https://explorer.arc.io/tx/0x9201e999e548c21e8da76e4c423ef021267a0ce9dac113ac361786ea9847e32a) |
+| Agent removal | [tx](https://explorer.arc.io/tx/0xe934e3324ad92f5199f0ee9c4025332b53b66400955b06f68c98ed565fb918d3) | [tx](https://explorer.arc.io/tx/0x77b9f5a55dfc82ab13854f5aefd2d0f65101caedb00e5ce05fabc135217964f3) | [tx](https://explorer.arc.io/tx/0x737c591db76caeb74667f97b50a127a628a8e607dd0bb01443da2d4600f4ae7e) |
+| Withdrawal back to owner | 1.25 USDC. [tx](https://explorer.arc.io/tx/0x56f6f242dadf5e6baa0707f68b7cee9ef64d8dcb03e549bfd124c68fc035217b) | 1.25 USDC. [tx](https://explorer.arc.io/tx/0xc108e77253d98e63d3cbd8adebe92673210bdde796e66f1443fcd278f2600b69) | 0.25 USDC. [tx](https://explorer.arc.io/tx/0x98b981286e4777375285b155f0f782ece58d8cc17837328b1c5f721534dca829) |
+
+The transactions were read from the chain over the public RPC, starting at each wallet's
+creation block: the factory's `WalletCreated` event, then the wallet, council and USDC events.
+
+## Scope
+
+These runs exercise the core protocol paths: wallet creation, limits, the council, freezing and
+withdrawal, driven by three kinds of agent signer. They are not an audit. The contracts have
+not been independently audited, so keep amounts small. The 48-hour timelock controls protocol settings such as the
+factory defaults, the approved adapters and the fee; see
+[TimelockController](/contracts/v2/timelock-controller).

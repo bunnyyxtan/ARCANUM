@@ -1,8 +1,8 @@
-import { z } from "zod";
+import * as z from "zod";
 
 import { supportedPaymentTokenSchema } from "../schemas/payment-intents";
 
-export const PAYMENT_RECEIPT_SCHEMA_V1 = "arcanum.payment-receipt.v1";
+export const PAYMENT_RECEIPT_SCHEMA_V2 = "arcanum.payment-receipt.v2";
 
 /** First line of the message the issuer signs; the second line is the receipt digest. */
 export const PAYMENT_RECEIPT_SIGNATURE_PREFIX = "ARCANUM_PAYMENT_RECEIPT_V1";
@@ -57,60 +57,19 @@ export const paymentReceiptRequestSchema = z
   })
   .strict();
 
-export const paymentReceiptPolicySchema = z
-  .object({
-    perTxCap: uintDecimalSchema,
-    daily24hCap: uintDecimalSchema,
-    monthlyCap: uintDecimalSchema,
-    allowedCategories: uintDecimalSchema,
-    escalationThreshold: uintDecimalSchema,
-    requireAllowlist: z.boolean(),
-    freezeOnBlockedVendor: z.boolean(),
-  })
-  .strict();
-
-export const paymentReceiptVendorSchema = z
-  .object({
-    allowed: z.boolean(),
-    blocked: z.boolean(),
-    category: z.number().int().min(0).max(255),
-    perVendorCap: uintDecimalSchema,
-  })
-  .strict();
-
 /**
- * Spend counters as stored at the block, and as `GuardedWallet.executeUSDC`
- * would see them after `_rollSpendWindow` at that block's timestamp. The
- * effective values are what the policy engine was evaluated with.
+ * What the wallet looked like at the pinned block. The verdict itself comes from a
+ * `pay` call simulated at that block, so no limits or fees are copied in here.
  */
-export const paymentReceiptSpendSchema = z
-  .object({
-    spendDay: uintDecimalSchema,
-    spendMonth: uintDecimalSchema,
-    dailySpent: uintDecimalSchema,
-    monthlySpent: uintDecimalSchema,
-    blockDay: uintDecimalSchema,
-    blockMonth: uintDecimalSchema,
-    effectiveDailySpent: uintDecimalSchema,
-    effectiveMonthlySpent: uintDecimalSchema,
-  })
-  .strict();
-
 export const paymentReceiptEvaluationSchema = z
   .object({
     blockNumber: uintDecimalSchema,
     blockHash: bytes32Schema,
     blockTimestamp: z.number().int().nonnegative(),
     evaluatedAt: isoTimestampSchema,
-    policyVersion: uintDecimalSchema,
-    policyEngine: lowercaseAddressSchema,
-    vendorRegistry: lowercaseAddressSchema,
     escalationManager: lowercaseAddressSchema,
-    policy: paymentReceiptPolicySchema,
-    signerAuthorized: z.boolean(),
+    agentActive: z.boolean(),
     frozen: z.boolean(),
-    vendor: paymentReceiptVendorSchema,
-    spend: paymentReceiptSpendSchema,
     usdcBalance: uintDecimalSchema,
   })
   .strict();
@@ -132,7 +91,7 @@ export const paymentReceiptIssuerRefSchema = z
 
 export const paymentReceiptBodySchema = z
   .object({
-    schema: z.literal(PAYMENT_RECEIPT_SCHEMA_V1),
+    schema: z.literal(PAYMENT_RECEIPT_SCHEMA_V2),
     receiptId: z.string().uuid(),
     issuedAt: isoTimestampSchema,
     issuer: paymentReceiptIssuerRefSchema,
@@ -154,7 +113,7 @@ export const paymentReceiptEnvelopeSchema = z
 
 /**
  * Evidence links a receipt to what later happened onchain. `execution`
- * evidence comes from the agent's `executeUSDC` transaction; `escalation`
+ * evidence comes from the agent's `pay` transaction; `escalation`
  * evidence tracks the council's outcome for an escalated payment.
  */
 export const PAYMENT_RECEIPT_EVIDENCE_KINDS = ["execution", "escalation"] as const;
@@ -182,7 +141,7 @@ export const paymentReceiptEvidenceSchema = z
     logIndex: z.number().int().nonnegative().nullable(),
     blockNumber: z.number().int().nonnegative().nullable(),
     escalationKey: bytes32Schema.nullable(),
-    // Whether the transaction's reason bytes carried this receipt id. Absent
+    // Whether the transaction's memo carried this receipt digest. Absent
     // means the agent did not opt in, not that the link is doubtful: the
     // wallet, signer, vendor and amount were still matched against the chain.
     calldataNamesReceipt: z.boolean().nullable(),
@@ -196,9 +155,6 @@ export type PaymentReceiptEvidenceKind = (typeof PAYMENT_RECEIPT_EVIDENCE_KINDS)
 export type PaymentReceiptEvidenceOutcome = (typeof PAYMENT_RECEIPT_EVIDENCE_OUTCOMES)[number];
 export type PaymentReceiptEvidence = z.infer<typeof paymentReceiptEvidenceSchema>;
 export type PaymentReceiptRequest = z.infer<typeof paymentReceiptRequestSchema>;
-export type PaymentReceiptPolicy = z.infer<typeof paymentReceiptPolicySchema>;
-export type PaymentReceiptVendor = z.infer<typeof paymentReceiptVendorSchema>;
-export type PaymentReceiptSpend = z.infer<typeof paymentReceiptSpendSchema>;
 export type PaymentReceiptEvaluation = z.infer<typeof paymentReceiptEvaluationSchema>;
 export type PaymentReceiptDecision = z.infer<typeof paymentReceiptDecisionSchema>;
 export type PaymentReceiptBody = z.infer<typeof paymentReceiptBodySchema>;

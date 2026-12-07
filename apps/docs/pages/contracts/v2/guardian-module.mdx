@@ -1,0 +1,90 @@
+---
+title: GuardianModule
+description: Guardians who can freeze a wallet, veto risky owner changes and recover ownership.
+---
+
+import { Callout } from "../../../components/callout"
+
+# GuardianModule
+
+| | |
+| --- | --- |
+| Address | [`0xc7e850C67b3812fad6FddE5b084B16fe59441DBC`](https://explorer.arc.io/address/0xc7e850C67b3812fad6FddE5b084B16fe59441DBC?tab=contract) |
+| Deploy block | 33,804,805 |
+| Controlled by | No owner. Each wallet configures its own guardians. |
+
+## In plain English
+
+Guardians are people or keys you trust to help when something goes wrong. They cannot spend your
+money or change your limits. They can stop things, and together they can hand the wallet to a new
+owner if your key is lost or stolen.
+
+- **One guardian** can freeze the wallet.
+- **Guardians at their threshold** can veto a queued owner change, cancel every queued owner
+  change at once, or start a recovery.
+- A recovery waits for the recovery delay you set. The owner and one guardian can cancel it
+  together.
+
+## What a guardian can do
+
+| Action | Needs | Effect |
+| --- | --- | --- |
+| `freeze(wallet, reason)` | 1 guardian | Freezes the wallet. |
+| `veto(wallet, id)` | Threshold | Cancels one queued owner action. |
+| `cancelQueued(wallet)` | Threshold | Cancels every queued owner action; owners can queue again. |
+| `voteRecovery(wallet, candidate)` | Threshold | Schedules a recovery to `candidate` after the recovery delay. |
+| `cancelRecovery(wallet)` | The owner and one guardian | Ends a scheduled recovery. It also cancels the owner's queue. |
+| `executeRecovery(wallet)` | Anyone, after the delay | Hands ownership to the candidate. |
+
+Each guardian votes once per veto, cancel-all or recovery round (`AlreadyVoted`).
+
+## Recovery in detail
+
+When the delay has passed, anyone calls `executeRecovery`. The wallet then:
+
+- changes its owner to the candidate;
+- cancels every queued owner action;
+- pauses every agent and approved signature until the new owner sets them up again;
+- switches the owner delay off, so the new owner can undo at once what the old key set up, and
+  turn the delay back on afterwards.
+
+A matured recovery also blocks `execute` on the wallet's queue, so a recovery always runs before
+any queued action. Replacing the guardian set retires a recovery started by the old set.
+
+The candidate cannot be zero, the wallet, the current owner or a guardian.
+
+## Setting it up
+
+The owner calls `configure(guardians, threshold, delay)` through the wallet's `ownerCall`. An empty
+list with `0, 0` turns guardians off.
+
+| Rule | Value |
+| --- | --- |
+| Guardians | 2 to 8 |
+| Threshold | At least 2, at most the number of guardians |
+| Recovery delay | 2 days to 29 days |
+| Guardians cannot be | The owner, the wallet, the zero address, or duplicates |
+| Owner delay coupling | While guardians exist and the owner delay is on, the owner delay must be at least the recovery delay plus 1 day. With the owner delay off (0) there is no coupling. |
+
+The coupling gives guardians time to notice a queued change and start a recovery that lands
+before the change can run. For example, with a 2-day recovery delay the shortest owner delay
+with guardians is 3 days. The check runs both when guardians are configured and when the owner
+delay is set.
+
+<Callout type="warning">
+Guardians who reach their threshold can take the wallet after the delay if the owner and every
+other guardian stay silent. Pick guardians you trust and do not let them hold the threshold alone.
+</Callout>
+
+## Events and errors
+
+```txt
+GuardiansConfigured(wallet, epoch, guardians, threshold, delay)
+GuardianFroze(wallet, guardian)
+VetoVoted(wallet, id, guardian, votes)
+QueueCancelVoted(wallet, guardian, votes)
+RecoveryVoted(wallet, guardian, candidate, votes)
+RecoveryScheduled(wallet, candidate, eta)   RecoveryCancelled(wallet)   RecoveryExecuted(wallet, newOwner)
+
+InvalidConfig, NotGuardian, NotAuthorized, AlreadyVoted, NoRecovery, RecoveryPending, NotReady
+```

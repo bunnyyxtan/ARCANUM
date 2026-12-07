@@ -22,10 +22,42 @@
   },
   {
     "type": "function",
+    "name": "FREEZE_COOLDOWN",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
     "name": "acceptOwnership",
     "inputs": [],
     "outputs": [],
     "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "lastFreezeAt",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "timestamp",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
   },
   {
     "type": "function",
@@ -352,6 +384,11 @@
   },
   {
     "type": "error",
+    "name": "FreezeCooldown",
+    "inputs": []
+  },
+  {
+    "type": "error",
     "name": "InvalidExpiry",
     "inputs": []
   },
@@ -395,6 +432,11 @@
   {
     "type": "error",
     "name": "SignatureInvalid",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "SignerIsOwner",
     "inputs": []
   },
   {

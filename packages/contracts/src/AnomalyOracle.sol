@@ -29,6 +29,16 @@ contract AnomalyOracle is IAnomalyOracle, Ownable2Step {
     mapping(address wallet => uint256 timestamp) public latestScoreAt;
     mapping(address wallet => uint256 nonce) public scoreNonce;
 
+    error SignerIsOwner();
+    error FreezeCooldown();
+
+    /// @notice After a wallet is frozen by this oracle it cannot be frozen by it again for this
+    ///         long. The first freeze is instant; the owner's instant clear then buys real
+    ///         service time even if the signer key is hostile and keeps submitting scores. The
+    ///         Safe replacing the signer (`setSigner`) is the final remedy.
+    uint256 public constant FREEZE_COOLDOWN = 1 hours;
+    mapping(address wallet => uint256 timestamp) public lastFreezeAt;
+
     /// @notice Sets the owner, the initial score signer and the score freshness bound.
     constructor(address owner_, address oracleSigner_, uint256 maxScoreAge_) Ownable(owner_) {
         _setSigner(oracleSigner_);
@@ -90,10 +100,21 @@ contract AnomalyOracle is IAnomalyOracle, Ownable2Step {
             revert ScoreStale();
         }
 
+        uint256 lastFreeze = lastFreezeAt[wallet];
+        if (lastFreeze != 0 && block.timestamp < lastFreeze + FREEZE_COOLDOWN) {
+            revert FreezeCooldown();
+        }
+
         // Consume the score so one signed score cannot re-freeze after an owner unfreeze.
         latestSigmaBps[wallet] = 0;
 
+        bool wasFrozen = guardedWallet.frozen();
         guardedWallet.triggerFreeze(reason);
+        // The cooldown starts only when this call really froze the wallet: a trigger on a wallet
+        // that a guardian or the owner had already frozen must not start it.
+        if (!wasFrozen && guardedWallet.frozen()) {
+            lastFreezeAt[wallet] = block.timestamp;
+        }
     }
 
     /// @notice Replaces the address whose score signatures are accepted.
@@ -106,9 +127,22 @@ contract AnomalyOracle is IAnomalyOracle, Ownable2Step {
         _setMaxScoreAge(maxScoreAge_);
     }
 
+    /// @dev The score signer can never become the owner either, so the owner-only `setSigner`
+    ///      stays out of the signer's reach. This also runs at construction (signer still unset).
+    function _transferOwnership(address newOwner) internal override {
+        if (newOwner != address(0) && newOwner == oracleSigner) {
+            revert SignerIsOwner();
+        }
+        super._transferOwnership(newOwner);
+    }
+
     function _setSigner(address newSigner) private {
         if (newSigner == address(0)) {
             revert ZeroAddress();
+        }
+        // The score signer is a hot key. It must never also be the key that can replace it.
+        if (newSigner == owner()) {
+            revert SignerIsOwner();
         }
         address previousSigner = oracleSigner;
         oracleSigner = newSigner;

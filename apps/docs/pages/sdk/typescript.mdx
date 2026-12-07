@@ -1,101 +1,143 @@
+---
+title: TypeScript SDK
+description: Install arcanum-sdk, connect an agent to its wallet, and send policy-checked payments.
+---
+
+import { Callout } from "../../components/callout"
+
 # TypeScript SDK
 
-Version `3.0.0` installs from npm as `arcanum-sdk`. It is a direct Arc RPC client that reads
-contract state, simulates policy decisions, and signs `executeUSDC` with an agent signer.
+`arcanum-sdk` lets an agent read its wallet, check a payment before sending it, and pay
+through the wallet's policy. It talks to Arc directly; no Arcanum server is needed to pay.
 
 ```bash
 npm install arcanum-sdk viem
 ```
 
-The write example below targets Arc Mainnet, where the hosted product runs and wallets hold
-real USDC; the contracts are unaudited, so keep pilot caps small. For development, import
-`arcTestnet` and `ARC_TESTNET_RPC_URL` instead and use the testnet factory. Keep private keys
-outside source control; production operators should use managed signer infrastructure or
-user-controlled wallets.
+These docs cover version `4.0.0` and later. The `3.x` releases were for the earlier
+deployment. For a guided first payment, start with the [Agent quickstart](/sdk/quickstart).
+
+## Pay from a governed wallet
+
+`ArcanumWalletClient` (`arcanum-sdk/wallet`) pays from an Arcanum governed wallet. The agent
+makes its own key where it runs; the key never leaves it and Arcanum never sees it.
+
+1. The agent makes a key and shares only the address.
+2. The owner adds that address as an agent and gives it its own limits. An agent can spend
+   nothing until it has its own limits.
+3. Send the agent address about 1 USDC. The agent sends its own transactions, and on Arc the
+   gas is USDC. A plain USDC transfer is enough.
+4. The agent checks, then pays.
+
+Wallets come from the ArcanumFactory on Arc Mainnet, `0x0034F45F07814976040Da5eeE490C9e70de951D5` (see [Deployments](/contracts/deployments)). The owner calls `createWallet(owner, salt)`, then `setToken` for USDC, `setAgent` and `setAgentLimits`; most owners do this in the [console](/getting-started), and
+[Set up a wallet from code](/sdk/quickstart#set-up-a-wallet-from-code) has the full owner code.
+
+Step 1, run once. It writes the key to `agent.key` and prints only the address. Move the key
+into your secret store as `AGENT_PRIVATE_KEY` and delete the file:
 
 ```ts
-import { ArcanumClient } from "arcanum-sdk"
-import { ARC_MAINNET_RPC_URL, arcMainnet, usdcErc20 } from "arcanum-sdk/chains"
+import { writeFileSync } from "node:fs"
+import { generatePrivateKey, privateKeyToAccount } from "viem/accounts"
+
+const key = generatePrivateKey()
+writeFileSync("agent.key", key, { mode: 0o600 }) // never commit this file
+console.log("Give this address to the wallet owner:", privateKeyToAccount(key).address)
+```
+
+Step 4, every time the agent pays, once the owner has added the agent:
+
+```ts
+import { ArcanumWalletClient } from "arcanum-sdk/wallet"
+import { ARC_MAINNET_RPC_URL, ARC_MAINNET_USDC_ADDRESS, arcMainnet } from "arcanum-sdk/chains"
 import { privateKeyToAccount } from "viem/accounts"
 
-const arc = new ArcanumClient({
-  walletAddress: "0x0000000000000000000000000000000000000001",
-  agentSigner: privateKeyToAccount(process.env.AGENT_PRIVATE_KEY as `0x${string}`),
+const agentSigner = privateKeyToAccount(process.env.AGENT_PRIVATE_KEY as `0x${string}`)
+
+const wallet = new ArcanumWalletClient({
+  walletAddress: process.env.ARCANUM_WALLET as `0x${string}`,
   chain: arcMainnet,
-  rpcUrl: process.env.ARC_MAINNET_RPC_URL ?? ARC_MAINNET_RPC_URL,
+  rpcUrl: process.env.ARC_RPC_URL ?? ARC_MAINNET_RPC_URL,
+  agentSigner,
 })
 
-const result = await arc.executeUSDC({
-  to: "0x0000000000000000000000000000000000000002",
-  amount: usdcErc20(50),
-  reason: "OpenAI API top-up",
-  metadata: { category: "API" },
-})
+const payment = {
+  token: ARC_MAINNET_USDC_ADDRESS,
+  to: process.env.VENDOR_ADDRESS as `0x${string}`,
+  amount: 5_000_000n, // 5 USDC, in 6-decimal token units
+}
+
+const check = await wallet.simulatePay(payment) // { verdict: "ALLOW" | "ESCALATE" }; a refused payment throws instead
+const result = await wallet.pay(payment)
+// result.status is "paid", "escalated" (held for the council) or "frozen".
 ```
 
-Payment-intent methods use `reference` as the caller's stable business reference. Version 3
-replaces the former `idempotencyKey` name; do not send both.
-The reference does not make execution idempotent. Execution methods throw
-`TransactionRecoveryError` when a submitted payment's outcome is uncertain; this is
-not a denial. Retain its `txHash` and `submission.input`, then call
-`reconcileUSDC(txHash, originalInput)` on the same chain/wallet without a signer.
-`confirm(txHash)` only checks receipt status, not the payment outcome.
+A payment the rules refuse throws an `ArcanumError` before any gas is spent; read
+`error.reason` (for example `PER_TX_CAP`). `payBatch` pays several items or none, with no
+council holds.
 
-Pass `{ onSubmitted: async (submission) => persistSubmission(submission) }` as the
-second argument to `executeUSDC`, `executePaymentIntent`, or
-`executePaymentIntentWithReceipt`. Implement `persistSubmission` in your durable
-store (serialize the bigint amount as a decimal string and restore it with `BigInt`).
-The callback runs before confirmation; its failure still means the transaction may
-have executed. Never automatically retry a payment or invent a fresh reference after
-uncertainty. There is no exactly-once guarantee, including crashes before hash persistence.
+<Callout type="warning">
+  The contracts have not been independently audited. Keep caps small.
+</Callout>
 
-The repository CLI requires `--execute --reference <stable-business-reference>` and
-keeps an atomic, fsynced execution journal in `demo-output`. An unresolved journal
-blocks further executions for that chain/wallet, including different references.
-Use `receipts-demo.ts recover --reference <original-reference>` for read-only recovery;
-then retry only `link <receiptId> <txHash>` if evidence attachment is needed.
-Keep the directory on durable shared storage; do not delete markers to bypass the
-guard. A missing saved hash or interrupted filesystem lock needs operator investigation.
+To keep the agent's key off your server, use [Circle Wallets as the signer](/integrations#circle-wallets-as-the-agents-key).
 
-## Circle Wallets as the signer
+## Read the wallet
 
-`arcanum-sdk/circle` (Node.js only) turns a Circle developer-controlled wallet into the agent
-signer, so the key never sits on the agent host. It is a viem local account that asks Circle's
-signing API for message and transaction signatures and verifies each answer against the request
-before viem broadcasts anything.
+| Method | Returns |
+| --- | --- |
+| `isFrozen()` | Whether the wallet is frozen. |
+| `agentConfig(agent)` | Whether the agent is active, its validity window and categories. |
+| `agentLimits(agent, token)` | The agent's own per-payment, daily and monthly limits. |
+| `agentSpent(agent, token)` | What the agent has spent in the current day and month. |
+| `walletSpent(token)` | What the whole wallet has spent in the current day and month. |
+| `simulatePay(payment)` | The verdict for a payment, without sending it. |
+
+## Payment receipts
+
+For audit trails, get a signed [receipt](/concepts/receipts) for the decision first. The
+receipt digest goes into the payment memo, so the payment and its receipt are linked:
 
 ```ts
-import { circleWalletAccount } from "arcanum-sdk/circle"
+import { ReceiptApi } from "arcanum-sdk"
 
-const agentSigner = circleWalletAccount({
-  apiKey: process.env.CIRCLE_API_KEY as string,
-  entitySecret: process.env.CIRCLE_ENTITY_SECRET as string,
-  walletId: process.env.CIRCLE_WALLET_ID as string,
-  address: process.env.CIRCLE_WALLET_ADDRESS as `0x${string}`,
-})
+const receipts = new ReceiptApi({ apiUrl: "https://thearcanum.in" })
+const out = await wallet.payWithReceipt(
+  { ...payment, purpose: "API credits", reference: "inv-0001" },
+  receipts,
+)
+// out.status is "sent", "not_sent" (the receipt says deny or freeze) or "replayed"
 ```
 
-Authorize the wallet's address with `addSigner` like any signer. Setup and the trust model are in
-the repository's `docs/CIRCLE-WALLETS.md`.
+The `reference` identifies the payment in your system. The same reference returns the same
+receipt, and a `replayed` result sends nothing, because the earlier attempt may already have paid.
 
-## API
+## When a payment outcome is unknown
 
-- `executeUSDC({ to, amount, reason, metadata })`
-- `reconcileUSDC(txHash, originalInput)` (read-only outcome recovery)
-- `createPaymentIntent({ ..., reference })`
-- `simulate({ to, amount })`
-- `getPolicy()`
-- `getDailySpent()`
-- `getVendor(address)`
-- `onEscalationResolved(escalationId, callback)`
-- `onFrozen(callback)`
+If the SDK sent a transaction but could not confirm what happened (for example, the RPC
+dropped), it throws `TransactionRecoveryError`. **This does not mean the payment failed.**
+
+1. Read `error.txHash`. It is the transaction that may have executed.
+2. Look the transaction up on the explorer or through your RPC before you do anything else.
+3. Never retry automatically or with a new reference.
+
+<Callout type="warning">
+There is no exactly-once guarantee. If the process crashes before the transaction hash is
+saved, check the wallet's history before paying again.
+</Callout>
 
 ## Errors
 
-`PolicyDeniedError`, `EscalationRequiredError`, `TransferRevertedError`, `WalletFrozenError`,
-`AgentNotAuthorizedError`, and `InsufficientUSDCError` extend `ArcanumError`.
-`TransferRevertedError` means the submitted chain transaction reverted; inspect its cause and
-transaction hash rather than treating it as a policy denial.
-`TransactionRecoveryError` deliberately does not extend `ArcanumError` and has no
-policy verdict. Its `txHash`, `code`, `cause`, and optional `submission` support
-same-hash recovery; an agent must not convert it into “denied” or “not submitted.”
+A payment the rules refuse is thrown before any gas is spent, as an `ArcanumError` with a
+`reason` such as `PER_TX_CAP`.
+
+| Error | Meaning |
+| --- | --- |
+| `PolicyDeniedError` | The rules refused the payment. |
+| `EscalationRequiredError` | The payment needs approval. |
+| `WalletFrozenError` | The wallet is frozen. |
+| `AgentNotAuthorizedError` | This key is not an active agent of the wallet. |
+| `InsufficientUSDCError` | The wallet does not hold enough USDC. |
+| `TransferRevertedError` | The transaction was sent but reverted onchain. |
+| `TransactionRecoveryError` | Sent, outcome unknown. See above. |
+
+All except `TransactionRecoveryError` extend `ArcanumError`.

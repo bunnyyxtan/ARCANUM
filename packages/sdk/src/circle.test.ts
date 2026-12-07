@@ -20,9 +20,9 @@ import {
 import { generatePrivateKey, privateKeyToAccount } from "viem/accounts";
 import { describe, expect, it } from "vitest";
 
-import { GuardedWalletAbi } from "@arcanum/contracts";
+import { ArcanumWalletAbi } from "@arcanum/contracts";
 
-import { arcTestnet } from "./chains";
+import { arcMainnet } from "./chains";
 import { CircleSignerError, circleWalletAccount } from "./circle";
 
 const API_KEY = "TEST_API_KEY:0123456789abcdef:fedcba9876543210";
@@ -164,15 +164,17 @@ function setup(options: FakeCircleOptions = {}) {
   return { account, wallet, circle };
 }
 
+const USDC_TOKEN = "0x3600000000000000000000000000000000000000" as const;
+
 const preparedTransaction = {
-  chainId: arcTestnet.id,
+  chainId: arcMainnet.id,
   nonce: 7,
   to: GUARDED_WALLET,
   value: 0n,
   data: encodeFunctionData({
-    abi: GuardedWalletAbi,
-    functionName: "executeUSDC",
-    args: [VENDOR, parseUnits("5", 6), stringToHex("demo")],
+    abi: ArcanumWalletAbi,
+    functionName: "pay",
+    args: [USDC_TOKEN, VENDOR, parseUnits("5", 6), stringToHex("demo", { size: 32 })],
   }),
   gas: 120_000n,
   maxFeePerGas: 2_000_000_000n,
@@ -261,7 +263,7 @@ describe("circleWalletAccount", () => {
     await expectCircleError(account.signMessage({ message: "hello" }), "SIGNATURE_MISMATCH");
   });
 
-  it("signs an executeUSDC transaction through Circle's transaction JSON", async () => {
+  it("signs a pay transaction through Circle's transaction JSON", async () => {
     const { account, wallet, circle } = setup();
 
     const signed = await account.signTransaction(preparedTransaction);
@@ -277,7 +279,7 @@ describe("circleWalletAccount", () => {
     const request = circle.requests.find((r) => r.path === "/v1/w3s/developer/sign/transaction");
     expect(request?.body?.walletId).toBe(WALLET_ID);
     expect(JSON.parse(String(request?.body?.transaction))).toEqual({
-      chainId: arcTestnet.id,
+      chainId: arcMainnet.id,
       nonce: 7,
       to: GUARDED_WALLET,
       value: "0",
@@ -292,7 +294,7 @@ describe("circleWalletAccount", () => {
     const { account, circle } = setup();
 
     const signed = await account.signTransaction({
-      chainId: arcTestnet.id,
+      chainId: arcMainnet.id,
       nonce: 0,
       to: VENDOR,
       value: parseUnits("0.05", 18),
@@ -334,6 +336,18 @@ describe("circleWalletAccount", () => {
     const { account } = setup({ signWith: generatePrivateKey() });
 
     await expectCircleError(account.signTransaction(preparedTransaction), "SIGNATURE_MISMATCH");
+  });
+
+  it("signs an eip1559 request that carries the gasPrice viem attached", async () => {
+    const { account } = setup();
+
+    const signed = await account.signTransaction({
+      ...preparedTransaction,
+      type: "eip1559",
+      gasPrice: 30_000_000_000n,
+    } as unknown as TransactionSerializable);
+
+    expect(parseTransaction(signed).nonce).toBe(7);
   });
 
   it("refuses transactions it cannot express to Circle instead of dropping fields", async () => {
@@ -435,7 +449,7 @@ describe("circleWalletAccount", () => {
   it("signs typed data with EIP712Domain spelled out and verifies it", async () => {
     const { account, wallet, circle } = setup();
     const typedData = {
-      domain: { name: "Arcanum", version: "1", chainId: arcTestnet.id },
+      domain: { name: "Arcanum", version: "1", chainId: arcMainnet.id },
       types: {
         Mandate: [
           { name: "vendor", type: "address" },
@@ -464,7 +478,7 @@ describe("circleWalletAccount", () => {
 
     await expectCircleError(
       account.signTypedData({
-        domain: { name: "Arcanum", chainId: arcTestnet.id },
+        domain: { name: "Arcanum", chainId: arcMainnet.id },
         types: { Note: [{ name: "text", type: "string" }] },
         primaryType: "Note",
         message: { text: "hi" },
@@ -482,7 +496,7 @@ describe("circleWalletAccount", () => {
         rpc.push({ method, params });
         switch (method) {
           case "eth_chainId":
-            return numberToHex(arcTestnet.id);
+            return numberToHex(arcMainnet.id);
           case "eth_getTransactionCount":
             return "0x7";
           case "eth_estimateGas":
@@ -499,20 +513,20 @@ describe("circleWalletAccount", () => {
         }
       },
     });
-    const client = createWalletClient({ account, chain: arcTestnet, transport });
+    const client = createWalletClient({ account, chain: arcMainnet, transport });
 
     const hash = await client.writeContract({
       address: GUARDED_WALLET,
-      abi: GuardedWalletAbi,
-      functionName: "executeUSDC",
-      args: [VENDOR, parseUnits("5", 6), stringToHex("demo")],
+      abi: ArcanumWalletAbi,
+      functionName: "pay",
+      args: [USDC_TOKEN, VENDOR, parseUnits("5", 6), stringToHex("demo", { size: 32 })],
     });
 
     expect(broadcast).toBeDefined();
     expect(hash).toBe(keccak256(broadcast as Hex));
     const parsed = parseTransaction(broadcast as Hex);
     expect(parsed.type).toBe("eip1559");
-    expect(parsed.chainId).toBe(arcTestnet.id);
+    expect(parsed.chainId).toBe(arcMainnet.id);
     expect(parsed.nonce).toBe(7);
     expect(parsed.to?.toLowerCase()).toBe(GUARDED_WALLET.toLowerCase());
     expect(parsed.data).toBe(preparedTransaction.data);

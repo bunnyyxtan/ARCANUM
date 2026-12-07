@@ -41,3 +41,19 @@ class TransferRevertedError(ArcanumError):
         self.tx_hash = tx_hash
         self.custom_error_name = custom_error_name
         super().__init__("TRANSFER_REVERTED", "DENY", custom_error_name)
+
+
+class TransactionRecoveryError(Exception):
+    """A sent transaction whose payment outcome is not established.
+
+    Deliberately not an ArcanumError: unknown is not a policy DENY. The payment may already have
+    gone through, so check `tx_hash` instead of paying again.
+    """
+
+    def __init__(self, tx_hash: str, code: str, detail: str):
+        self.tx_hash = tx_hash
+        self.code = code
+        super().__init__(
+            f"{detail} Transaction {tx_hash} may have executed. "
+            "Reconcile this same hash; do not resubmit the payment."
+        )

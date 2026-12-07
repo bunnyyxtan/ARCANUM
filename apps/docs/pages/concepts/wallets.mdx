@@ -1,10 +1,49 @@
-# GuardedWallets
+---
+title: Wallets
+description: An ArcanumWallet is a contract on Arc that holds an owner's USDC and checks every payment their agents make.
+---
 
-A GuardedWallet is a per-agent contract account on Arc. It holds USDC, authorizes agent signers, enforces policy on every `executeUSDC` call, and emits the events the dashboard indexes.
+# Wallets
 
-The wallet has an immutable owner and no protocol admin. Owners can rotate modules and signers, but the custody promise stays in the deployed bytecode.
+An **ArcanumWallet** is a smart contract on Arc that holds the USDC of one owner. The agents
+never hold the money directly. An agent asks the wallet to pay, and the wallet checks the
+[policy](/concepts/policies) first.
+
+In the hosted app, each wallet appears on the **Wallets** page under its name.
+
+## Who controls a wallet
+
+- **The owner** is the address that set the wallet up, often a person or a Safe multisig.
+  Only the owner can change the rules, add or remove agents, withdraw funds, freeze or
+  unfreeze, and hand ownership to someone else (a two-step transfer).
+- **Agents** are the keys your agents use. Each has its own limits. They can request payments
+  and nothing else.
+- **Council members** sign off on payments the policy holds for review. See
+  [Escalations](/concepts/escalations).
+
+Arcanum has no admin role on the wallet. There is no upgrade path and no way for any
+Arcanum address to move its funds. The one thing Arcanum can do is freeze a wallet through
+the [anomaly oracle](/concepts/anomalies), which the owner can switch off.
+
+## What a wallet stores
+
+- Its token limits and each agent's own limits.
+- Its agents and its council.
+- How much it and each agent have spent today and this month.
+- Whether it is frozen.
+- The modules it uses: escalation council, vendor registry, guardian module and anomaly oracle.
+  The owner can replace any module the factory approved, or switch the anomaly oracle off.
+
+## Reading a wallet
 
 ```ts
-const dailySpent = await arc.getDailySpent()
-const policy = await arc.getPolicy()
+const frozen = await wallet.isFrozen()
+const limits = await wallet.agentLimits(agentAddress, USDC)
+const spent = await wallet.agentSpent(agentAddress, USDC) // { day, month }
+const walletSpent = await wallet.walletSpent(USDC)
 ```
+
+## Creating a wallet
+
+Anyone can create a wallet through the [ArcanumFactory](/contracts/v2/factory-and-wallet), for themselves
+or for someone else. [Get started](/getting-started) walks through it in the console.

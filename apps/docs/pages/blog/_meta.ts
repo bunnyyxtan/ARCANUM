@@ -1,5 +1,5 @@
 export default {
-  index: "Launch Notes",
+  index: "All posts",
   "2026-06-08-introducing-arcanum": "Introducing Arcanum",
   "2026-06-10-why-non-custodial": "Non-Custodial",
   "2026-06-15-arc-is-the-chain-for-agent-money": "Arc Agent Money Thesis",

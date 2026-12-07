@@ -1,14 +1,14 @@
 [project]
 name = "arcanum-sdk"
-version = "3.0.0"
+version = "4.0.0"
 description = "Open, non-custodial governance SDK for autonomous AI money on Arc."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Arcanum Contributors" }]
 dependencies = [
-  "eth-account>=0.10,<0.14",
-  "web3>=6,<7",
+  "eth-account>=0.13,<0.15",
+  "web3>=7,<8",
 ]
 
 [project.optional-dependencies]
@@ -31,3 +31,5 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
+# Written by scripts/gen_abi.py from the contract ABIs; regenerate it instead of editing.
+extend-exclude = ["src/arcanum_sdk/abi.py"]

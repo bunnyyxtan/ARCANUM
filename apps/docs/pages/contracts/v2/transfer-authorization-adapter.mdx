@@ -1,0 +1,60 @@
+---
+title: TransferAuthorizationAdapter
+description: Builds checked EIP-3009 transfer approvals so an agent can pay x402 services and Circle Gateway deposits from a wallet.
+---
+
+# TransferAuthorizationAdapter
+
+| | |
+| --- | --- |
+| Address | [`0xB7A6B87a7943fF7a55380B9D6A9b1d75CAC1B8D6`](https://explorer.arc.io/address/0xB7A6B87a7943fF7a55380B9D6A9b1d75CAC1B8D6?tab=contract) |
+| Deploy block | 33,804,816 |
+| Controlled by | No owner. Approved for wallets by the factory (the timelock). |
+
+## In plain English
+
+Some payments are not a plain transfer. A service may ask the payer to sign an EIP-3009
+authorization (the "pay with a signature" standard used by USDC), and the service then pulls the
+money itself. Contract wallets sign through ERC-1271, so the wallet itself must say "yes, I approved
+exactly this hash".
+
+This adapter turns the details of such a payment into the hash, and tells the wallet what that hash
+authorises: which token, which recipient, how much and until when. The wallet then runs its
+normal payment checks, counts the spend against the agent's limits and records the hash.
+
+## What it builds
+
+`build(wallet, params)` decodes `params` as:
+
+```txt
+(bool receive, address token, address to, uint256 value, uint256 validAfter, uint256 validBefore, bytes32 nonce)
+```
+
+- `receive = false` builds a `TransferWithAuthorization` hash, used by x402-style payments.
+- `receive = true` builds a `ReceiveWithAuthorization` hash, for deposits where the recipient pulls
+  the funds, such as Circle Gateway.
+
+The wallet is always the `from` address, so a hash built here can only move the wallet's own
+tokens to the stated recipient, for the stated value, before `validBefore`.
+
+## Limits and errors
+
+- `InvalidParams` if the token is not a contract, the recipient is zero or the wallet itself, the
+  value is zero, or `validBefore` is not after `validAfter`.
+- Only the token itself can redeem the hash through ERC-1271. The adapter sets the token as the
+  `verifier`, so another contract with the same signing domain cannot reuse it.
+- The wallet allows an approval to live for at most one hour (`SignatureExpiryInvalid` otherwise).
+- The spend and fee count when the hash is approved, whether or not it is ever used.
+- The owner must install the adapter in the wallet, which waits for the owner delay when one is
+  on, and the factory must still approve it. If the factory withdraws approval, every hash built
+  with it stops being valid in every wallet.
+
+## How it fits
+
+```txt
+agent -> wallet.approveSignature(adapter, params)
+          -> adapter.build(wallet, params)          returns hash, token, recipient, amount, expiry
+          -> wallet runs the payment checks and counts the spend
+          -> hash stored for at most one hour
+service -> token checks isValidSignature(hash) on the wallet -> valid only while the rules still hold
+```

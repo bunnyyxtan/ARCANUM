@@ -1,0 +1,51 @@
+---
+title: Verify the source
+description: How to check on the explorer that each Arcanum v2 contract is the code in the repository.
+---
+
+# Verify the source
+
+All nine v2 contracts are verified on [explorer.arc.io](https://explorer.arc.io) as exact matches.
+You do not have to trust this page: open a contract and compare.
+
+## On the explorer
+
+1. Open a contract from [Deployments](/contracts/deployments). Each link ends with
+   `?tab=contract`, which opens the code tab.
+2. Look for the verification status **exact match**. An exact match means the published source,
+   compiled with the settings below, produces the same bytecode that is on chain.
+3. Read the source and the constructor arguments on the same tab.
+4. Compare the code with the repository: the Solidity is in `packages/contracts/src` and
+   `packages/contracts/src/protocol` of the open protocol repository.
+
+## Compiler settings
+
+| Setting | Value |
+| --- | --- |
+| Solidity | 0.8.24 |
+| EVM version | shanghai |
+| Optimizer | On, 200 runs |
+| viaIR | On |
+| Licence | Apache-2.0 |
+
+## Check the deployed code yourself
+
+The deployment manifest records a code hash for each contract: the `keccak256` of the code that
+is on chain. You can read the code from any Arc RPC and hash it.
+
+```bash
+cast keccak $(cast code 0x0034F45F07814976040Da5eeE490C9e70de951D5 --rpc-url https://rpc.mainnet.arc.io)
+```
+
+The result should equal the factory's value under `codeHashes` in
+`packages/contracts/deployments/protocol-arc-mainnet-v2.json`.
+
+The factory also stores `walletCodeHash`, the hash of the creation code every wallet is built
+from, so you can check that wallets come from the verified wallet source.
+
+## Roles are onchain too
+
+You can confirm who controls what with plain reads: `owner()` on the factory, fee controller and
+oracle, `getMinDelay()` and `hasRole(...)` on the timelock, `oracleSigner()` on the oracle. See
+[TimelockController](/contracts/v2/timelock-controller) and the other contract pages for the
+values read on 30 November 2026.

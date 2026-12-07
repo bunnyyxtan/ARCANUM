@@ -1,5 +1,4 @@
 import type { Address, Hash } from "viem";
-import type { SubmittedUSDCTransaction } from "./types";
 
 export type TransactionRecoveryCode =
   | "CONFIRMATION_UNAVAILABLE"
@@ -15,13 +14,12 @@ export type TransactionRecoveryCode =
 export class TransactionRecoveryError extends Error {
   readonly txHash: Hash;
   readonly code: TransactionRecoveryCode;
-  readonly submission?: SubmittedUSDCTransaction;
 
   constructor(
     txHash: Hash,
     code: TransactionRecoveryCode,
     detail: string,
-    options: { cause?: unknown; submission?: SubmittedUSDCTransaction } = {},
+    options: { cause?: unknown } = {},
   ) {
     super(
       `${detail} Transaction ${txHash} may have executed. Reconcile this same hash; do not resubmit the payment.`,
@@ -30,7 +28,6 @@ export class TransactionRecoveryError extends Error {
     this.name = "TransactionRecoveryError";
     this.txHash = txHash;
     this.code = code;
-    this.submission = options.submission;
   }
 }
 
@@ -131,7 +128,7 @@ export class AgentNotAuthorizedError extends ArcanumError {
   constructor(agent: Address) {
     super({
       code: "AGENT_NOT_AUTHORIZED",
-      message: `Agent signer is not authorized for this GuardedWallet: ${agent}`,
+      message: `Agent signer is not authorized for this wallet: ${agent}`,
       verdict: "DENY",
       reason: "NOT_SIGNER",
     });

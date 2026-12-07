@@ -5,12 +5,15 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const contracts = [
-  "GuardedWallet",
-  "PolicyEngine",
-  "EscalationManager",
   "AnomalyOracle",
   "VendorRegistry",
-  "WalletFactory",
+  "ArcanumWallet",
+  "ArcanumFactory",
+  "FeeController",
+  "EscalationCouncil",
+  "GuardianModule",
+  "TransferAuthorizationAdapter",
+  "GatewayBurnIntentAdapter",
 ];
 
 const abis = contracts.map((name) => {

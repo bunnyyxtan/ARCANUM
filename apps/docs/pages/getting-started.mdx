@@ -1,154 +1,122 @@
-# 10-minute DAO Treasury Agent
+---
+title: Get started
+description: Create a governed USDC wallet for your agent in the Arcanum console, from connecting your wallet to the first payment.
+---
 
-Helix DAO wants `TreasuryRebalancerAgent` to rebalance USDC positions across Aave, Compound, and Morpho on Arc. The agent gets a $10K wallet-wide monthly budget, $5K per-payment and daily caps, a $1K escalation threshold, and a 2-of-3 council for human release.
+import { Steps } from "nextra/components"
+import { Callout } from "../components/callout"
 
-## Step 1 - Install
+# Get started
 
-This tutorial deliberately runs on Arc Testnet, so nothing in it moves real
-money; the hosted product itself runs on Arc Mainnet. Keep private keys
-in local environment variables only, and do not commit `.env` files. For Arc
-Mainnet, import `arcMainnet` and `ARC_MAINNET_RPC_URL` from `arcanum-sdk/chains`
-instead and take the factory address from the
-[mainnet deployment](/contracts/deployments); the wallets then hold real USDC.
+By the end of this guide you have a governed wallet on Arc that your agent can pay from, with
+spending limits, an approvals council for large payments, guardians who can recover it, and
+USDC in it. You do all of it in the console at [thearcanum.in](https://thearcanum.in). No code
+is needed on the owner side.
 
-Arc native USDC gas uses 18 decimals. GuardedWallet policy, vendor caps, and
-payment amounts are deployed ERC20 USDC base units with 6 decimals, so the
-`parseUnits(..., 6)` calls below are intentional.
+<Callout type="warning">
+Arcanum runs on **Arc Mainnet**. Every payment moves real USDC. Start with small limits and a
+small balance.
+</Callout>
 
-```ts
-import { ArcanumClient } from "arcanum-sdk"
-import { ARC_TESTNET_RPC_URL, arcTestnet } from "arcanum-sdk/chains"
-import { createWalletClient, http, parseUnits } from "viem"
-import { privateKeyToAccount } from "viem/accounts"
-```
+**You need:**
 
-```bash
-npm install arcanum-sdk viem
-```
+- A browser wallet, such as MetaMask or Rabby. This wallet becomes the owner of your governed
+  wallet.
+- A little USDC on Arc in that wallet. On Arc the network fee is paid in USDC, and creating a
+  wallet costs a small fee, shown in your wallet before you sign.
+- Your agent's address. The agent creates its own key and shares only the address. The
+  [agent quickstart](/sdk/quickstart) shows how, and so does
+  [Circle Wallets](/integrations#circle-wallets-as-the-agents-key) if your agent signs with a
+  Circle wallet.
 
-## Step 2 - Deploy through WalletFactory
+<Steps>
 
-```ts
-import { WalletFactoryAbi } from "arcanum-sdk"
+### Connect and sign in
 
-const owner = privateKeyToAccount(process.env.DAO_DEPLOYER_KEY as `0x${string}`)
-const client = createWalletClient({
-  account: owner,
-  chain: arcTestnet,
-  transport: http(process.env.ARC_TESTNET_RPC ?? ARC_TESTNET_RPC_URL),
-})
-const WALLET_FACTORY = "0xbE1bC48F26e7166D872828d40e82A6407dbD350C" as `0x${string}`
+Open [thearcanum.in](https://thearcanum.in) and choose **Launch Dashboard**. Pick your browser
+wallet, approve the connection, and let it switch to Arc.
 
-const policy = {
-  perTxCap: parseUnits("5000", 6),
-  daily24hCap: parseUnits("5000", 6),
-  monthlyCap: parseUnits("10000", 6),
-  allowedCategories: 0b11111n,
-  escalationThreshold: parseUnits("1000", 6),
-  requireAllowlist: true,
-  freezeOnBlockedVendor: true,
-}
+The console then asks you to sign a message. Signing is free and cannot move funds; it proves
+you control the wallet. The first time you sign in, you name your workspace.
 
-const hash = await client.writeContract({
-  address: WALLET_FACTORY,
-  abi: WalletFactoryAbi,
-  functionName: "createWallet",
-  args: [
-    owner.address,
-    "TreasuryRebalancerAgent",
-    policy,
-    [process.env.AGENT_SIGNER as `0x${string}`],
-    [
-      process.env.COUNCIL_1 as `0x${string}`,
-      process.env.COUNCIL_2 as `0x${string}`,
-      process.env.COUNCIL_3 as `0x${string}`,
-    ],
-    2,
-    3600,
-  ],
-})
-```
+### Create the wallet
 
-## Step 3 - Set the initial policy envelope
+Go to **Wallets** and choose **Create a wallet**, or **New wallet** once you have one. The
+guide on that page has seven steps. Each step
+is read back from Arc as it lands, so you can leave and come back to finish.
 
-The constructor above installs the first policy. Later updates use `GuardedWallet.setPolicy` from the owner wallet. Every transfer still passes through the policy engine inside the wallet.
+In the first step, **Create the wallet**, choose **Create wallet** and confirm in your wallet.
+The ArcanumFactory deploys a wallet contract that you own. Arcanum holds no key to it.
 
-## Step 4 - Seed the vendor registry
+### Set the USDC limits
 
-```ts
-import { GuardedWalletAbi } from "arcanum-sdk"
+In **USDC limits**, turn USDC payments on and set three limits that apply to every agent of
+this wallet:
 
-for (const vendor of [
-  { address: process.env.AAVE_POOL as `0x${string}`, category: 1 },
-  { address: process.env.COMPOUND_POOL as `0x${string}`, category: 1 },
-  { address: process.env.MORPHO_POOL as `0x${string}`, category: 1 },
-]) {
-  await client.writeContract({
-    address: process.env.GUARDED_WALLET as `0x${string}`,
-    abi: GuardedWalletAbi,
-    functionName: "addVendor",
-    args: [vendor.address, vendor.category, parseUnits("5000", 6), "0x0000000000000000000000000000000000000000000000000000000000000000"],
-  })
-}
-```
+| Field | What it limits |
+| --- | --- |
+| Per payment | The largest single payment |
+| Daily | Total spend over the last 24 hours |
+| Monthly | Total spend over the last 30 days |
+| Council above | Payments above this amount wait for your council. 0 turns it off. |
 
-## Step 5 - Set escalation council
+### Add your first agent
 
-```ts
-await client.writeContract({
-  address: process.env.GUARDED_WALLET as `0x${string}`,
-  abi: GuardedWalletAbi,
-  functionName: "configureEscalation",
-  args: [
-    [
-      process.env.COUNCIL_1 as `0x${string}`,
-      process.env.COUNCIL_2 as `0x${string}`,
-      process.env.COUNCIL_3 as `0x${string}`,
-    ],
-    2,
-    3600,
-  ],
-})
-```
+In **First agent**, paste the agent's address, add it, then give it its own per payment, daily
+and monthly limits. An agent with no limits of its own cannot pay, even when the wallet has
+limits.
 
-## Step 6 - Fund with USDC
+### Approvals council
 
-Send Arc USDC from the DAO Safe to the new GuardedWallet address. The protocol does not custody that USDC; the wallet contract enforces the envelope.
+If you set **Council above**, name the people who approve those payments: one address per line,
+up to 16, the number of approvals needed, and how many hours a held payment stays open.
+Without a council, payments above that amount are refused instead of waiting.
 
-## Step 7 - Authorize the agent signer
+If **Council above** is 0, you can skip this step and add a council later.
 
-```ts
-await client.writeContract({
-  address: process.env.GUARDED_WALLET as `0x${string}`,
-  abi: GuardedWalletAbi,
-  functionName: "addSigner",
-  args: [process.env.AGENT_SIGNER as `0x${string}`],
-})
-```
+### Guardians
 
-## Step 8 - Replace the agent transfer call
+Guardians can freeze the wallet, and can move it to a new owner if your key is lost or stolen.
+Name two to eight addresses, the votes needed (at least two), and a recovery delay of 2 to 29
+days. A recovery that is under way can be stopped by you together with one guardian.
 
-```ts
-const arc = new ArcanumClient({
-  walletAddress: process.env.GUARDED_WALLET as `0x${string}`,
-  agentSigner: privateKeyToAccount(process.env.AGENT_PRIVATE_KEY as `0x${string}`),
-  chain: arcTestnet,
-  rpcUrl: process.env.ARC_TESTNET_RPC!,
-  dashboardUrl: process.env.ARCANUM_DASHBOARD_URL,
-})
+### Withdrawal protection
 
-const result = await arc.executeUSDC({
-  to: process.env.AAVE_POOL as `0x${string}`,
-  amount: parseUnits("750", 6),
-  reason: "Treasury rebalance into Aave pool",
-  metadata: { category: "COMPUTE" },
-})
-```
+A new wallet has no waiting period, so anyone holding your owner key could withdraw everything
+at once. Set a small **USDC instant allowance** that you can withdraw each day without waiting,
+then turn on the **Owner delay**.
 
-## Step 9 - Observe the dashboard
+With the owner delay on, every change that loosens a rule waits that long before it takes
+effect, and your guardians can see it and stop it. Changes that tighten a rule apply at once.
+Set the delay longer than your guardians' recovery delay. Finish the earlier steps first, since
+each of them waits for the delay once it is on.
 
-Start the indexer and dashboard, connect the council wallet, and open `/dashboard`. The event stream reflects contract events from the network the deployment is configured for, Arc Testnet in this tutorial.
+### Fund it
 
-## Step 10 - Manufacture an anomaly
+Send USDC into the wallet. Your agents pay from this balance, and only you can withdraw it.
 
-Submit an anomaly score above the wallet threshold from the opted-in anomaly oracle. The wallet freezes onchain. Only the wallet owner can unfreeze after review.
+Also send the agent's address about 1 USDC. The agent sends its own transactions and pays their
+network fee in USDC.
+
+</Steps>
+
+## What happens when the agent pays
+
+When the agent asks the wallet to pay, the contract checks the payment against your rules in
+the same transaction:
+
+| Outcome | What you see |
+| --- | --- |
+| Paid | The USDC moves at once and the payment appears under **Activity**. |
+| Held | The payment waits under **Approvals** for your council, and in the alert list. |
+| Refused | Nothing moves. The agent receives the reason, such as `PER_TX_CAP`. |
+| Frozen | The wallet stops all payments until you unfreeze it. |
+
+[Using the console](/console) covers what you do from here: approving held payments, changing
+limits, freezing the wallet, recovery and checking receipts.
+
+## Next steps
+
+- Connect the agent: [Agent quickstart](/sdk/quickstart).
+- Restrict the agent to known recipients: [Vendors](/concepts/vendors).
+- See every rule and the order the contract checks them in: [Policies](/concepts/policies).

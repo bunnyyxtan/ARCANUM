@@ -1,4 +1,4 @@
 export default {
-  index: "Security",
-  "bug-bounty": "Bug Bounty",
+  index: "Security model",
+  "bug-bounty": "Bug bounty",
 };

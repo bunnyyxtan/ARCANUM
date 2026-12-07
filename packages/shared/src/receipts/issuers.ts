@@ -1,5 +1,4 @@
 import { ARC_MAINNET_CHAIN_ID } from "../chains/arc-mainnet";
-import { ARC_TESTNET_CHAIN_ID } from "../chains/arc-testnet";
 
 /**
  * Public verification keys for payment receipt issuers.
@@ -20,17 +19,18 @@ export type PaymentReceiptIssuer = Readonly<{
 
 export const PAYMENT_RECEIPT_ISSUERS: readonly PaymentReceiptIssuer[] = [
   {
-    keyId: "arc-testnet-2026-09",
-    address: "0x768020000608ab6afc28a15b2b03a00273ef3288",
-    chainId: ARC_TESTNET_CHAIN_ID,
-    validFrom: "2026-09-10T00:00:00Z",
-    retiredAt: null,
-  },
-  {
     keyId: "arc-mainnet-2026-09",
     address: "0xee52de6c75b868e919999c08691a9b648f8c61dd",
     chainId: ARC_MAINNET_CHAIN_ID,
     validFrom: "2026-09-16T00:00:00Z",
+    // The key was lost, so nothing can be signed with it any more. Receipts it signed stay valid.
+    retiredAt: "2026-11-29T00:00:00Z",
+  },
+  {
+    keyId: "arc-mainnet-2026-12",
+    address: "0x12d1d830aa7efbaed744dcbf2bd0fe6f47da36f0",
+    chainId: ARC_MAINNET_CHAIN_ID,
+    validFrom: "2026-12-06T00:00:00Z",
     retiredAt: null,
   },
 ];

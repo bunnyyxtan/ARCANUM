@@ -1,5 +1,5 @@
 # Invariants As Positioning
 
-Arcanum's strongest claims are executable. Foundry invariants assert custody separation, wallet immutability, onchain policy enforcement, permissionless deployment, and reject-by-default escalation expiry.
+Arcanum's strongest claims are executable. Foundry invariant tests run random sequences of actions and check that agent and wallet caps are never exceeded, that funds only reach recipients the wallet checked, that the owner's direct withdrawals stay inside the daily instant allowance, that a hash the wallet did not approve is never valid, and that the fee never goes above its ceiling. The full list, with the test names, is on [How it works](/architecture#rules-the-contracts-keep).
 
 That is how a protocol earns operator trust: make the promise small, make it explicit, then test it.

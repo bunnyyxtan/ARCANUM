@@ -1,21 +1,63 @@
-# Governance
+---
+title: Admin and governance
+description: Exactly what Arcanum's admin keys can and cannot do, with their onchain addresses.
+---
 
-User wallets are fork-only by design. GuardedWallet bytecode is immutable after deployment, so protocol evolution happens through new deployments, new modules chosen by owners, and open-source releases operators can inspect before adopting.
+# Admin and governance
 
-## What can change
+Arcanum keeps admin power small and public. This page lists every admin role of Arcanum v2 on
+Arc Mainnet, what it can do, and what it cannot. The values were read from the chain on
+30 November 2026.
 
-- SDK ergonomics
-- Dashboard views
-- Indexer schema
-- Optional modules
-- New factory deployments
+## What no one at Arcanum can do
 
-## What stays owner-controlled
+- Move USDC out of any wallet.
+- Change an existing wallet's limits, agents, vendors, council or guardians.
+- Upgrade a wallet. Wallet code is fixed once deployed.
+- Unfreeze a wallet. Only its owner can.
 
-- Wallet custody
-- Signer authorization
-- Policy updates
-- Module rotation
-- Unfreeze authority
+## Admin roles on Arc Mainnet
 
-This keeps Arcanum aligned with the permissionless nature of Arc.
+| Role | Address | Can do |
+| --- | --- | --- |
+| TimelockController proposer and canceller | The Safe [`0x4b93cEfa2A953628452Fbc36B9979516Ff96bf3f`](https://explorer.arc.io/address/0x4b93cEfa2A953628452Fbc36B9979516Ff96bf3f), a 2-of-3 multisig | Schedule a protocol change, and cancel it before it runs. |
+| TimelockController executor | Anyone | Run a scheduled change after 48 hours. |
+| TimelockController admin | The timelock itself | Change roles or the delay, which also waits 48 hours. No person holds it. |
+| ArcanumFactory owner | The timelock | Choose the modules new wallets start with and which adapters and modules are approved. |
+| FeeController owner | The timelock | Set the fee tiers, recipient and fee manager. The fee can never exceed 0.3%. |
+| FeeController fee manager | The Safe | Lower one wallet's fee rate. It cannot raise it. |
+| Fee recipient | The Safe | Receives fees. The fee is off on 30 November 2026. |
+| AnomalyOracle owner | The Safe | Change the score signer (`setSigner`) and how long a score stays valid (`setMaxScoreAge`). No delay. |
+| AnomalyOracle signer | [`0x84b69e7e9Bf3FcE435043A4B991D15f3F6a779ef`](https://explorer.arc.io/address/0x84b69e7e9Bf3FcE435043A4B991D15f3F6a779ef) | Sign risk scores that can freeze a wallet that uses the oracle. |
+| Deployer | [`0xBd563E04E0290c3Ac1EFd8C57591085c45B88d57`](https://explorer.arc.io/address/0xBd563E04E0290c3Ac1EFd8C57591085c45B88d57) | Holds no role on the timelock and owns none of the contracts above. |
+
+You can confirm each owner at any time by calling `owner()` on the contract from the explorer.
+The factory, fee controller and oracle use two-step ownership transfer, and none of them had a
+pending transfer when this was read.
+
+## The real trust point
+
+The oracle signer can freeze wallets that use the oracle. A freeze stops payments; it does not
+move or take funds, and the owner can clear a freeze that came only from the oracle at once. If
+you do not want to depend on Arcanum for this, switch the oracle off for your wallet with
+`rotateModule`. See [AnomalyOracle](/contracts/v2/anomaly-oracle).
+
+## How protocol changes happen
+
+1. The Safe schedules a change on the timelock. The change is public from that moment.
+2. After 48 hours anyone can run it. The Safe can cancel it before then.
+3. Wallets already created keep their modules. Only a wallet's own owner can rotate to a new one,
+   and only to modules the factory approved.
+
+Details of each contract are in [Arcanum v2 contracts](/contracts/v2). Addresses, blocks and
+transactions are on [Deployments](/contracts/deployments).
+
+## Earlier deployment
+
+The earlier deployment, listed on [Deployments](/contracts/deployments), is not maintained. Its
+admin addresses, for the wallets that still use it:
+
+| Role | Address | Can do |
+| --- | --- | --- |
+| WalletFactory owner and AnomalyOracle owner | [`0x77d9Da1f1a29f499da7f238a1CbD896c0Da27cAD`](https://explorer.arc.io/address/0x77d9Da1f1a29f499da7f238a1CbD896c0Da27cAD) | Choose the modules new wallets start with; change the oracle's signer and score age. |
+| AnomalyOracle signer | [`0x049d94DDCE32B06B5D16E496967f107B20Ef0a95`](https://explorer.arc.io/address/0x049d94DDCE32B06B5D16E496967f107B20Ef0a95) | Sign risk scores for wallets that use that oracle. |

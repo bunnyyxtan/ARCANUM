@@ -6,6 +6,8 @@ date: "2026-06-15"
 
 # Arc Is the Chain for Agent Money. Here's Why We Built On It.
 
+Updated 6 December 2026 for the current contracts.
+
 Arc is the chain where autonomous AI agents will hold, move, and earn stablecoins.
 
 That thesis is the reason Arcanum exists. Agents need money that settles at software speed. They need a chain where stablecoin movement is a first-class design concern. They need permissionless deployment, public execution, clear settlement, and infrastructure that feels natural for developers building real economic workflows.
@@ -30,21 +32,21 @@ USDC on Arc gives builders that base layer. An agent can be given a budget and a
 
 The question becomes: what guardrails sit around that wallet?
 
-Arcanum answers with onchain policy envelopes. Each GuardedWallet can define per-transfer caps, daily caps, monthly caps, escalation thresholds, category rules, and vendor allowlists. The policy travels with the wallet because the policy is enforced by the wallet.
+Arcanum answers with onchain policy envelopes. Each ArcanumWallet can define per-payment caps, daily caps, monthly caps, escalation thresholds, category rules, and vendor allowlists. The policy travels with the wallet because the policy is enforced by the wallet.
 
 ## Permissionless Governance Primitives
 
 Agent money should inherit the values of the chain it runs on.
 
-That means permissionless deployment. Anyone can deploy a GuardedWallet through the factory.
+That means permissionless deployment. Anyone can create an ArcanumWallet through the factory.
 
 It means non-custodial design. The protocol cannot move user funds.
 
 It means transparent enforcement. The policy is evaluated onchain during the transfer path.
 
-It means transparent operations. The dashboard, indexer, API, and database are documented end to end so operators can verify how their data flows.
+It means transparent operations. The docs describe how the console, indexer and API read data from Arc, and none of them can sign for a wallet.
 
-It means public code. The contracts, SDKs, docs, and infrastructure are open source so builders can inspect and audit every line.
+It means public code. The contracts, SDKs and docs are open source, so builders can read every line of the layer that enforces policy.
 
 Arc makes those values practical for stablecoin finance. Arcanum applies them to AI agent governance.
 
@@ -56,7 +58,7 @@ For DeFi engineers, Arcanum can sit around keeper or liquidator agents. The bot 
 
 For DePIN operators, Arcanum can govern subcontracting agents that pay compute providers, data providers, validators, or other network participants. Vendor allowlists and per-payment caps become onchain state.
 
-For agent-framework builders, Arcanum can become a recipe: replace the direct USDC transfer call with `arc.executeUSDC`, configure a wallet policy, and let the contract enforce the envelope.
+For agent-framework builders, Arcanum can become a recipe: replace the direct USDC transfer call with `wallet.pay`, configure a wallet policy, and let the contract enforce the envelope.
 
 The integration surface is intentionally small because the governance requirement is universal.
 
@@ -64,22 +66,20 @@ The integration surface is intentionally small because the governance requiremen
 
 The contracts are the center. The rest of the stack exists to make them usable.
 
-The indexer reads Arc events and writes to Postgres. The API serves tenant-isolated data. SIWE proves wallet ownership for dashboard access. The dashboard shows posture, ledger, vendors, escalations, and anomalies. The SDKs let agents call the protocol directly through Arc RPC.
+The indexer reads Arc events and writes to Postgres. The API serves tenant-isolated data. Sign-in with Ethereum proves wallet ownership for console access. The console shows limits, agents, vendors, payments held for approval, and activity. The SDKs let agents call the protocol directly through Arc RPC.
 
 No off-chain service gets custody. No server signs user transfers. No hosted endpoint is required for the SDK.
 
-That architecture fits Arc because Arc is permissionless infrastructure. Arcanum should feel like a protocol that belongs to the builder using it, not a surface they merely rent.
+That architecture fits Arc because Arc is permissionless infrastructure. The wallet and its rules belong to the builder who deploys them.
 
-## A Love Letter To Arc Builders
+## For Builders On Arc
 
-The most exciting part of Arc is not any single application. It is the surface area it opens for builders who want to make stablecoins programmable at a deeper level.
+Arc opens a wide surface for builders who want to make stablecoins programmable at a deeper level.
 
 Autonomous agents are one of the clearest examples. They will need wallets. They will need budgets. They will need review paths. They will need public records. They will need containment when behavior drifts.
 
-Those are not side features. They are core primitives for agent money.
+These are core primitives for agent money.
 
-Arcanum is one attempt to make those primitives real on Arc. It is public because the ecosystem benefits when every team can read the code. It is non-custodial because stablecoin governance should not require handing over funds. It is open source because builders deserve to audit the layer that governs their money before they trust it.
+Arcanum is one attempt to make those primitives real on Arc. Its contracts are public so every team can read them before trusting them with funds, and it is non-custodial because stablecoin governance should not require handing over those funds.
 
 We are grateful to Circle and the Arc team for making this design space possible. Arc gives the agent economy a stablecoin-native home. Arcanum gives builders a governance layer to run those agents with confidence.
-
-Public code. Built on Arc. Audited in the open. Forever.

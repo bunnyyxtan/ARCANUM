@@ -1,0 +1,172 @@
+---
+title: Integrations
+description: Use Arcanum with Circle Wallets, Safe, and agent frameworks such as ElizaOS, AgentKit and Virtuals.
+---
+
+import { Callout } from "../components/callout"
+
+# Integrations
+
+Arcanum sits at one point in your stack: the moment an agent pays. Whatever framework the
+agent runs on, replace its direct USDC transfer with `wallet.pay` and the wallet's
+policy applies.
+
+## Circle Wallets as the agent's key
+
+`arcanum-sdk/circle` (Node.js only) uses a Circle developer-controlled wallet as the agent
+signer, so the agent's private key never sits on your server. Circle holds the key and signs.
+The SDK sends every transaction itself, and it checks each signature against the request
+before anything is sent.
+
+From the governed wallet's point of view nothing changes. The Circle wallet is an ordinary
+agent address: the owner adds it with `setAgent`, gives it limits with `setAgentLimits`, and
+every payment passes the same rules as for any other agent key.
+
+### What you need from Circle
+
+- A **live (mainnet) API key** from the Circle developer console.
+- An **entity secret**: 32 random bytes written as 64 hex characters. You register it with
+  Circle once. Circle gives you a **recovery file** at that moment. Back up the entity secret
+  and the recovery file somewhere safe and separate. If you lose the entity secret, the
+  recovery file is how you reset it, and without either you lose control of every wallet made
+  with it.
+- A **developer-controlled wallet on Circle's generic `EVM` blockchain**, created as an `EOA`
+  account. Use `EVM`, not a named chain: Circle's sign-transaction call only serves the generic
+  identifier, and a wallet on a named chain answers it with error 156027. An `EVM` wallet
+  signs for any chain ID, so it signs for Arc (chain ID 5042).
+
+Pass the API key and the entity secret to the agent as environment variables, never in source
+code. Anyone who holds both can sign as the agent, within the limits the governed wallet
+allows.
+
+### Get the agent's address
+
+Create a wallet set and one wallet in it, in the Circle console or with Circle's API
+(`blockchains: ["EVM"]`, `accountType: "EOA"`). Circle returns a wallet id and an address:
+
+```bash
+CIRCLE_API_KEY=...            # live API key
+CIRCLE_ENTITY_SECRET=...      # 64 hex characters, registered with Circle
+CIRCLE_WALLET_ID=...          # from Circle when the wallet was created
+CIRCLE_WALLET_ADDRESS=0x...   # the agent address
+```
+
+### Add it to the governed wallet
+
+The owner adds the address with `setAgent` and gives it its own limits with
+`setAgentLimits`, the same calls as in
+[Set up a wallet from code](/sdk/quickstart#set-up-a-wallet-from-code), or in the console's
+**Agents** tab. Use the Circle
+address as the agent:
+
+```ts
+// ownerClient, abi, usdc and the call helper are the ones from "Set up a wallet from code"
+const agent = process.env.CIRCLE_WALLET_ADDRESS as `0x${string}`
+
+await call("setAgent", [agent, { active: true, validAfter: 0, validUntil: 0, categories: 31n, allowlistOnly: false }])
+await call("setAgentLimits", [agent, usdc, { perTx: parseUnits("100", 6), daily: parseUnits("200", 6), monthly: parseUnits("1000", 6) }])
+```
+
+An agent with no limits of its own can spend nothing. With an owner delay on, both calls wait
+for the delay first.
+
+### Fund the agent address for gas
+
+The agent sends its own transactions, and on Arc gas is paid in USDC. Send the Circle address
+about 1 USDC from any wallet. The money to spend stays in the governed wallet; the agent
+address only needs enough for gas.
+
+### Pay with Circle as the signer
+
+```ts
+import { ARC_MAINNET_RPC_URL, ARC_MAINNET_USDC_ADDRESS, arcMainnet } from "arcanum-sdk/chains"
+import { circleWalletAccount } from "arcanum-sdk/circle"
+import { ArcanumWalletClient } from "arcanum-sdk/wallet"
+
+const agentSigner = circleWalletAccount({
+  apiKey: process.env.CIRCLE_API_KEY as string,
+  entitySecret: process.env.CIRCLE_ENTITY_SECRET as string,
+  walletId: process.env.CIRCLE_WALLET_ID as string,
+  address: process.env.CIRCLE_WALLET_ADDRESS as `0x${string}`,
+})
+
+const wallet = new ArcanumWalletClient({
+  walletAddress: process.env.ARCANUM_WALLET as `0x${string}`,
+  chain: arcMainnet,
+  rpcUrl: ARC_MAINNET_RPC_URL,
+  agentSigner,
+})
+
+const result = await wallet.pay({
+  token: ARC_MAINNET_USDC_ADDRESS,
+  to: "0x..." as `0x${string}`, // the vendor you are paying
+  amount: 5_000_000n,           // 5 USDC, in 6-decimal token units
+})
+console.log(result.status, result.txHash)
+```
+
+`circleWalletAccount` takes an optional `memo`, which Circle shows next to each signing request
+in its console.
+
+### What the SDK checks
+
+Circle is treated as a signer, not as a trusted source of transactions:
+
+- A signature must come from the Circle wallet's address, otherwise the SDK throws a
+  `CircleSignerError` with code `SIGNATURE_MISMATCH`.
+- A signed transaction is read back and compared with the request: chain ID, nonce, recipient,
+  value, calldata, gas limit and both fee caps. Any difference throws `TRANSACTION_MISMATCH`
+  and nothing is sent.
+- Only plain EIP-1559 transactions are signed. Anything else throws `UNSUPPORTED_TRANSACTION`.
+- Errors from Circle carry the status and Circle's message, never the API key or the entity
+  secret.
+
+### Limits
+
+- Node.js only, because the entity secret is encrypted with `node:crypto`.
+- One `circleWalletAccount` binds one Circle wallet to one address. Make one per agent.
+- The wallet must be an `EOA`, so that the address that signs is the address the governed
+  wallet knows.
+- Signing depends on Circle's API being reachable. If it is down, the agent cannot sign, so it
+  cannot pay.
+- Circle sees every payload it signs, including the calldata of each payment.
+
+## Safe as the wallet owner
+
+Teams that keep their treasury in a Safe can make the Safe the wallet's owner. Every rule
+change then needs the Safe's signers, and council members can be the wallet's approvers.
+
+```ts
+await ownerClient.writeContract({
+  address: wallet,
+  abi: ArcanumWalletAbi,
+  functionName: "ownerCall",
+  args: [
+    council, // the EscalationCouncil address
+    encodeFunctionData({
+      abi: EscalationCouncilAbi,
+      functionName: "configureWallet",
+      args: [councilMembers, 2, 3600],
+    }),
+  ],
+})
+```
+
+## Agent frameworks
+
+The pattern is the same for ElizaOS, Coinbase AgentKit, Virtuals and custom agents: expose a
+payment tool that calls the SDK, and keep the agent's own wallet client for everything else.
+
+```ts
+const payTool = async (to: `0x${string}`, amount: bigint) => {
+  const result = await wallet.pay({ token: USDC, to, amount })
+  return result.status // "paid", "escalated" or "frozen"; a refused payment throws
+}
+```
+
+<Callout type="warning">
+Turn off automatic retries for the payment tool. If the SDK throws
+`TransactionRecoveryError`, the payment may already have gone through. Check the
+transaction in `error.txHash` instead of paying again. See the
+[TypeScript SDK](/sdk/typescript#when-a-payment-outcome-is-unknown).
+</Callout>

@@ -1,11 +1,74 @@
+---
+title: Escalations
+description: How payments above the approval threshold are held, approved, rejected or expire.
+---
+
 # Escalations
 
-Escalations turn high-risk transfers into pending onchain requests. Required signers approve or reject. Expired escalations settle to reject by default.
+When a payment is above the wallet's `escalationAbove`, the wallet does not send it. It
+**escalates**: the payment is held onchain until enough approvers sign, someone rejects it,
+the owner cancels it, or it expires. No USDC moves while it waits, and it does not count
+against any limit.
+
+In the console, held payments appear under **Approvals**, for the owner and for every council
+member. See [Using the console](/console#approve-or-reject-a-held-payment).
+
+## Setting up approvers
+
+The owner chooses the approvers, how many approvals are needed, and how long a held payment
+stays open:
 
 ```ts
-const unwatch = arc.onEscalationResolved("0xabc123" as `0x${string}`, (event) => {
-  console.log(event.status)
+import { encodeFunctionData } from "viem"
+import { ArcanumWalletAbi, EscalationCouncilAbi } from "arcanum-sdk"
+
+await ownerClient.writeContract({
+  address: wallet,
+  abi: ArcanumWalletAbi,
+  functionName: "ownerCall",
+  args: [
+    council, // the EscalationCouncil address
+    encodeFunctionData({
+      abi: EscalationCouncilAbi,
+      functionName: "configureWallet",
+      args: [[alice, bob, carol], 2, 3600n], // 2 of 3, expires after one hour
+    }),
+  ],
 })
 ```
 
-Council review is explicit authorization, signed by the operators chosen by the wallet owner.
+## What can happen to a held payment
+
+| Status | Meaning |
+| --- | --- |
+| Pending | Waiting for approvals. |
+| Executed | Enough approvers signed and the payment was sent. |
+| Rejected | An approver rejected it. |
+| Expired | Time ran out. An expired payment is never sent. |
+| Cancelled | The owner withdrew it. |
+| Denied | It was approved, but the payment now breaks a rule and was refused. |
+| Invalidated | The owner changed the approver set while it was waiting. |
+
+## Two safety details
+
+- **Approval is checked again.** When the last approval arrives, the wallet re-checks the
+  payment against the current policy, vendor list and spending. If the owner tightened a
+  limit or blocked the vendor in the meantime, the payment is refused.
+- **Changing approvers resets pending votes.** Each approver set has a version number. A
+  payment held under an old set cannot be released by it.
+
+## Approving
+
+Council members can sign in the hosted app at [thearcanum.in](https://thearcanum.in), or call the
+EscalationCouncil directly with `approve(escalationId)` or `reject(escalationId)`.
+
+Agents can read the result from the council:
+
+```ts
+const held = await publicClient.readContract({
+  address: council,
+  abi: EscalationCouncilAbi,
+  functionName: "getEscalation",
+  args: [escalationId],
+})
+```

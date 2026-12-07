@@ -9,10 +9,6 @@
       "types": "./src/index.ts",
       "import": "./src/index.ts"
     },
-    "./chains/arc-testnet": {
-      "types": "./src/chains/arc-testnet.ts",
-      "import": "./src/chains/arc-testnet.ts"
-    },
     "./testing": {
       "types": "./src/receipts/test-fixtures.ts",
       "import": "./src/receipts/test-fixtures.ts"
@@ -26,7 +22,7 @@
   },
   "dependencies": {
     "viem": "^2.21.0",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@arcanum/config": "2.0.0",

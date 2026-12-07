@@ -1,0 +1,90 @@
+---
+title: "Governed from day one"
+description: "A fresh start of the Arcanum contracts, with protocol governance from day one."
+---
+
+# Governed from day one
+
+**Status: live on Arc Mainnet since 29 November 2026.** Addresses are on
+[Deployments](/contracts/deployments), and each contract is explained in
+[Arcanum v2 contracts](/contracts/v2).
+
+This release is a fresh start of Arcanum with governance from day one. Every wallet is a complete,
+standalone contract its owner controls, and every protocol setting changes only through a public
+48-hour timelock.
+
+## What's new
+
+**Governance**
+
+- A 48-hour timelock owns the fee settings and the wallet factory from the first block. Every
+  change is public for 48 hours before it can run, and only the timelock itself holds its admin role, so any role change waits the same 48 hours.
+- A 2-of-3 Safe multisig is the only one who can propose or cancel a timelock change. The same
+  Safe owns the anomaly oracle, manages fees and receives them, from the first block.
+- The anomaly oracle's score signer is a dedicated key of its own. It is never the Safe or the
+  deployer, and the oracle refuses to accept its own owner as the signer. The Safe can replace
+  the signer at once.
+- Only adapters and modules the timelock approved, each for its own role, can be installed in a
+  wallet.
+
+**Limits**
+
+- Spending limits are true rolling windows: the last 24 hours and the last 30 days, checked on
+  every payment. There is no reset at midnight to game.
+- Limits apply per agent and per wallet, per token, with fees counted in.
+
+**Recovery and owner safety**
+
+- 2 to 8 guardians per wallet can freeze it, veto a queued owner action, or recover ownership
+  after a delay the owner sets.
+- An optional owner delay queues every change that weakens the rules, so a stolen owner key
+  can't drain the wallet before guardians react. A recovered owner starts with the delay off, so
+  anything the old key set up can be undone at once.
+- While a wallet has guardians, its owner delay must be at least their recovery delay plus one
+  day. That day is the guardians' time to notice a queued change and start a recovery that lands
+  before the change can run. The contracts enforce it: the shortest protected setup is a 3-day
+  owner delay with a 2-day recovery delay.
+- Guardians who reach their threshold can cancel every queued owner action at once. It blocks
+  nothing: the owner can queue again, and guardians can cancel again.
+- A freeze that came only from the anomaly oracle can be cleared by the owner immediately, so
+  one false score never halts agents for a whole owner delay. A freeze started by a guardian, the
+  owner or a payment rule still waits the owner delay to clear.
+- The instant withdrawal allowance can be set to zero. Every withdrawal is then scheduled, and
+  guardians at their threshold can veto it. This is the owner's choice, not the default.
+
+**Payments**
+
+- Agents can approve EIP-3009 transfers and Circle Gateway burn intents through checked
+  adapters. Each approval lives at most one hour and dies with any rule change.
+- Up to 8 rule hooks per wallet can deny, escalate or freeze a payment, never allow one the core
+  denied.
+- Payments above a threshold wait for the wallet's council. A wallet with no council refuses
+  such a payment with a clear reason.
+
+**Fees**
+
+- The protocol fee is off at launch. When it turns on, through the timelock, it has a free
+  allowance per wallet and can never be above 0.3%, a ceiling written into the contracts. A
+  broken fee path never blocks a payment, whether the fee transfer fails, answers with nonsense
+  or moves less than quoted; whatever actually left the wallet counts against its limits. There
+  are no subscriptions or paid plans.
+- A Circle Gateway burn intent an agent approves can stay valid for at most about a day of
+  blocks.
+
+## How it was checked
+
+- Unit, invariant and fuzz tests, plus tests against real Arc USDC and Circle Gateway on forks of
+  Arc Mainnet.
+- Symbolic proofs of the rolling-window and fee rules.
+- Independent adversarial reviews, with every finding fixed or documented before deployment.
+- The full deployment rehearsed on a local Arc Mainnet fork, ending in an onchain check of
+  every owner, setting and address.
+
+## What you need to do
+
+Create a new wallet from the new factory. Contracts from the earlier deployment stay on chain and
+keep working for their owners, but the app, SDKs and docs cover only the new contracts.
+
+## Addresses
+
+See [Deployments](/contracts/deployments).

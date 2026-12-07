@@ -1,0 +1,75 @@
+---
+title: FeeController
+description: The protocol fee, with a hard ceiling of 0.3% written into the contract.
+---
+
+# FeeController
+
+| | |
+| --- | --- |
+| Address | [`0xd1C69f659aE5feFc5D8653eb252Dc9e0Fea00517`](https://explorer.arc.io/address/0xd1C69f659aE5feFc5D8653eb252Dc9e0Fea00517?tab=contract) |
+| Deploy block | 33,804,854 |
+| Owner | TimelockController `0xA04c…6002` (two-step transfer, no pending owner on 30 November 2026) |
+| Fee manager | The Safe `0x4b93…bf3f` |
+| Fee recipient | The Safe `0x4b93…bf3f` |
+| Fee on 30 November 2026 | Off. USDC has no fee tiers set, so every quote is zero. |
+
+## In plain English
+
+Arcanum can charge a small fee on agent payments. The rules are public and onchain. The fee
+can never be above 0.3% of a payment, because the ceiling is written into the contract code
+and into every wallet. At the time of writing the fee is off. Turning it on, or changing it, is a
+timelock action that waits 48 hours in public.
+
+## How the fee is worked out
+
+- It applies to agent payments only. Owner withdrawals pay no fee.
+- Each wallet and token has a rolling 30-day volume. The first `freeAllowance` of that volume is
+  free.
+- Above the free allowance, the rate comes from tiers. Tiers start at zero volume, rise in volume
+  and never rise in rate, so more volume never costs more per payment. At most 4 tiers.
+- Each rate is at most 30 basis points (0.3%). The result is also capped per payment by
+  `maxPerPayment`, when that is not zero.
+- If the tier list is empty the fee is off.
+
+The wallet quotes the fee on every payment, clamps it to 0.3% itself, and a failing or misbehaving
+fee controller never blocks a payment. The fee counts against the wallet's and agent's limits.
+
+## Who can change what
+
+| Action | Who | Delay |
+| --- | --- | --- |
+| `setTokenFee` (allowance, cap, tiers) | Timelock | 48 hours |
+| `setRecipient` | Timelock | 48 hours |
+| `setFeeManager` | Timelock | 48 hours |
+| `clearWalletRate` | Timelock | 48 hours |
+| `setWalletRate(wallet, true, bps)` | Fee manager (the Safe) | None, but it can only lower the rate |
+
+The fee manager can only give a wallet a lower rate. Once a wallet has a cap, a new cap must be
+lower than the old one, and only the timelock can remove it. A discount can therefore only be
+withdrawn in public, with notice.
+
+## Key functions
+
+```solidity
+function quote(address wallet, address token, uint256 amount) external view returns (uint256 fee, address recipient);
+function record(address token, uint256 amount) external;     // the wallet records its own volume
+function setTokenFee(address token, uint256 freeAllowance, uint256 maxPerPayment, Tier[] calldata tiers) external;
+function setWalletRate(address wallet, bool set, uint256 bps) external;  // fee manager
+function tokenFee(address token) external view returns (uint256, uint256, Tier[] memory);
+function volumeOf(address wallet, address token) external view returns (uint256);
+```
+
+## Events and errors
+
+```txt
+RecipientSet(recipient)    FeeManagerSet(feeManager)
+TokenFeeSet(token, freeAllowance, maxPerPayment, tiers)
+WalletRateSet(wallet, set, bps)
+
+InvalidConfig, NotFeeManager
+```
+
+`InvalidConfig` covers: more than 4 tiers, a tier above 30 basis points, a first tier that does not
+start at zero volume, tiers that are not rising in volume or that rise in rate, a zero recipient,
+and a wallet rate that is not lower than the current one.

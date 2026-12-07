@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 /**
  * Roles the browser may hand out. Postgres also has the backend-only
@@ -9,6 +9,16 @@ export const workspaceRoleSchema = z.enum(["owner", "admin", "approver", "viewer
 
 export const orgCreateInputSchema = z.object({
   name: z.string().trim().min(2, "Give your workspace a name").max(120),
+});
+
+/** The name a person chooses for themselves in the console. Plain text, no control characters. */
+export const profileNameInputSchema = z.object({
+  displayName: z
+    .string()
+    .trim()
+    .min(1, "Enter a name")
+    .max(40, "Use 40 characters or fewer")
+    .regex(/^[^\p{Cc}\p{Cf}]+$/u, "Use letters, numbers and punctuation only"),
 });
 
 export const orgMemberAddInputSchema = z.object({
@@ -23,12 +33,4 @@ export const orgMemberRemoveInputSchema = z.object({
 
 export const orgUpdateInputSchema = z.object({
   name: z.string().min(2).max(120),
-  defaultPolicyTemplate: z.string().min(2).max(120).default("std-research-v3"),
-  notifications: z
-    .object({
-      email: z.boolean().default(true),
-      slack: z.boolean().default(false),
-      discord: z.boolean().default(false),
-    })
-    .default({ email: true, slack: false, discord: false }),
 });

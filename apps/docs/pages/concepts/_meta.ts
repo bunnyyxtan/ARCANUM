@@ -1,8 +1,8 @@
 export default {
   wallets: "Wallets",
   policies: "Policies",
-  escalations: "Escalations",
-  receipts: "Receipts",
-  anomalies: "Anomalies",
   vendors: "Vendors",
+  escalations: "Escalations",
+  anomalies: "Anomalies",
+  receipts: "Receipts",
 };

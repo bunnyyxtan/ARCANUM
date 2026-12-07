@@ -34,9 +34,9 @@ export {
  * Circle developer-controlled wallet as the agent signer.
  *
  * The wallet's key lives in Circle's MPC service; this adapter turns it into
- * a viem local account so ArcanumClient can use it exactly like a private
+ * a viem local account so ArcanumWalletClient can use it exactly like a private
  * key: EIP-191 messages for payment intents, and transactions for
- * GuardedWallet.executeUSDC. viem still prepares nonce, gas and fees over
+ * ArcanumWallet.pay. viem still prepares nonce, gas and fees over
  * the configured Arc RPC and broadcasts the signed transaction itself, so
  * nothing about policy, escalation or evidence changes — only where the
  * signature comes from.
@@ -55,7 +55,7 @@ export interface CircleWalletAccountConfig {
   entitySecret: string;
   /**
    * Id of the developer-controlled wallet: an EOA created on Circle's generic
-   * EVM-TESTNET or EVM identifier, the only ones its sign/transaction endpoint serves.
+   * EVM identifier, the only one its sign/transaction endpoint serves.
    */
   walletId: string;
   /** The wallet's address, as returned when it was created. */
@@ -239,9 +239,11 @@ function projectRequest(transaction: TransactionSerializable): Eip1559Request {
     maxFeePerBlobGas?: unknown;
   };
 
+  // viem 2.56 attaches the node's gasPrice to an EIP-1559 request it prepared; an eip1559
+  // transaction never serializes it, and the signed bytes are checked against the fee caps.
   if (
     (type !== undefined && type !== "eip1559") ||
-    gasPrice !== undefined ||
+    (gasPrice !== undefined && type !== "eip1559") ||
     (accessList?.length ?? 0) > 0 ||
     (authorizationList?.length ?? 0) > 0 ||
     blobFields.blobs !== undefined ||

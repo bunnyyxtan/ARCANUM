@@ -1,12 +1,64 @@
+---
+title: Policies
+description: The spending rules each wallet enforces, and the order the contract checks them in.
+---
+
 # Policies
 
-Policy envelopes define caps, allowlist requirements, category bitmasks, and escalation thresholds. The policy engine evaluates these envelopes inside the EVM before USDC moves.
+A **policy** is the set of spending rules stored in each wallet. The contract checks it on
+every payment, before any USDC moves. Only the wallet owner can change it.
+
+In the console, you change the rules on the wallet's **Limits**, **Agents**, **Vendors** and
+**Safety** tabs. See [Using the console](/console).
+
+## The rules
+
+Rules sit at three levels. Each is a separate setting on the wallet.
+
+| Level | Field | Meaning |
+| --- | --- | --- |
+| Token | `enabled` | The wallet only pays tokens the owner turned on. |
+| Token | `perTx` | The most the wallet sends in one payment. |
+| Token | `daily`, `monthly` | The most the whole wallet sends in a day and in a month. |
+| Token | `escalationAbove` | Payments above this amount wait for the council. `0` never asks. |
+| Agent | `active`, `validAfter`, `validUntil` | Whether the agent may pay now. |
+| Agent | `categories` | Which vendor categories the agent may pay, as a bitmask. |
+| Agent | `allowlistOnly` | If on, this agent can only pay approved vendors. |
+| Agent | `perTx`, `daily`, `monthly` | The agent's own limits for that token. An agent with no limits can spend nothing. |
+| Wallet | `requireAllowlist` | If on, every agent can only pay approved vendors. |
+| Wallet | `freezeOnBlockedVendor` | If on, trying to pay a blocked vendor freezes the wallet instead of only refusing. |
+
+All amounts are in the token's own units. USDC has 6 decimals: `100_000_000` is 100 USDC.
+The protocol fee, if one applies, counts toward every limit.
+
+## The order of checks
+
+The wallet first refuses a frozen wallet, a zero amount and a zero address. Then it checks
+the rules in this fixed order and stops at the first one that applies:
+
+1. Token not enabled: **deny** (`TOKEN_DISABLED`).
+2. Blocked vendor: **freeze** if `freezeOnBlockedVendor` is on, otherwise **deny**.
+3. Vendor not on the allowlist when one is required: **deny**.
+4. Vendor category not allowed for this agent: **deny**.
+5. Above the vendor's own per-payment cap: **deny**.
+6. Above a per-payment, daily or monthly limit of the wallet or the agent: **deny**.
+7. Above `escalationAbove`: **escalate** (hold for the council).
+8. A module hook can raise the verdict, for example to freeze. It cannot lower it.
+9. Otherwise: **allow**.
+
+Limits are checked before approval, so the council can never push a payment past a cap.
+
+## Time windows
+
+The daily and monthly limits are rolling windows, not fixed calendar periods. A payment
+counts against the last 24 hours and the last 30 days, in hourly and daily steps.
+
+## Check before you send
+
+`simulatePay` asks the contract for its decision without sending a transaction. The wallet
+checks again when the real payment arrives, so a simulation is advice, not a promise.
 
 ```ts
-const result = await arc.simulate({
-  to: "0x0000000000000000000000000000000000000002",
-  amount: 1_250_000_000n,
-})
+const decision = await wallet.simulatePay({ token: USDC, to: vendor, amount: 1_250_000_000n })
+console.log(decision.verdict) // "ALLOW" or "ESCALATE"; a refused payment throws instead
 ```
-
-Simulation is an `eth_call`. It is useful for agent planning, but enforcement happens again during the actual transaction.

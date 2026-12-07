@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 import { ARC_CHAIN_ID } from "../chains/network";
 import { addressSchema } from "./common";

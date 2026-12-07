@@ -1,11 +1,42 @@
+---
+title: Vendors
+description: Each wallet's list of approved and blocked recipients, with categories and caps.
+---
+
 # Vendors
 
-VendorRegistry stores per-wallet allowlists, blocklists, category tags, and optional per-payment
-per-payment caps. The same vendor address can be allowed for one wallet and blocked for another.
-A non-zero per-payment vendor cap is checked independently for each payment; the wallet's daily
-and monthly caps remain separate.
+A **vendor** is any address an agent pays: an API provider, a compute network, a lending
+pool, another agent. Each wallet keeps its own vendor list in the shared
+[VendorRegistry](/contracts/vendor-registry) contract. One wallet's list never affects
+another's, so the same address can be approved for one wallet and blocked for another.
+
+## What the owner can set
+
+- **Approve** a vendor with `addVendor`, giving it a category, an optional per-payment cap
+  and an optional metadata hash.
+- **Block** a vendor with `blockVendor`. Any payment to it is refused, or freezes the wallet
+  if the policy says so.
+- **Remove** a vendor with `removeVendor`.
+
+## Categories
+
+Every approved vendor has one category. The policy's `allowedCategories` decides which ones
+the agent may pay.
+
+| Category | Typical use |
+| --- | --- |
+| API | Model, search or data APIs |
+| COMPUTE | GPU, hosting, decentralised compute |
+| DATA | Datasets and feeds |
+| SUBCONTRACTING | Paying other agents or people for work |
+| OTHER | Anything else |
+
+## Per-vendor caps
+
+A vendor's own cap applies to each single payment to that vendor, on top of the wallet's
+per-payment, daily and monthly caps.
 
 ```ts
-const vendor = await arc.getVendor("0x0000000000000000000000000000000000000002")
+const vendor = await arc.getVendor("0x...")
 console.log(vendor.allowed, vendor.blocked, vendor.perVendorCap)
 ```
