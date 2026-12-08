@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.1 (2026-12-08)
+
+- Documentation only: README updated for Arcanum v2. No code changes.
+
 ## 4.0.0 (2026-12-06)
 
 - Breaking: Arcanum runs on Arc Mainnet only. Removed `arc_testnet`, the
