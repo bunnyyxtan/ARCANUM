@@ -1,79 +1,71 @@
 <h1 align="center">ARCANUM</h1>
 
 <p align="center">
-  Onchain policy for AI-agent money on Arc.<br />
-  Every USDC payment an agent makes is checked by the wallet contract before it moves.
+  Governed, non-custodial USDC wallets for AI agents on Arc.<br />
+  The owner sets the rules onchain. Agents pay only inside them.
 </p>
 
 <p align="center">
-  <a href="https://thearcanum.in">App</a> Â·
-  <a href="https://thearcanum.in/docs">Docs</a> Â·
-  <a href="https://thearcanum.in/verify">Verify a receipt</a> Â·
+  <a href="https://thearcanum.in">Website</a> ·
+  <a href="https://app.thearcanum.in">Console</a> ·
+  <a href="https://docs.thearcanum.in">Docs</a> ·
+  <a href="https://thearcanum.in/verify">Verify a receipt</a> ·
   <a href="./.github/SECURITY.md">Security</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/license-Apache--2.0-2f3542" alt="Apache-2.0" />
-  <img src="https://img.shields.io/badge/network-Arc%20Mainnet%20pilot-ff5a1f" alt="Arc Mainnet pilot" />
+  <img src="https://img.shields.io/badge/network-Arc%20Mainnet-ff5a1f" alt="Arc Mainnet" />
   <a href="https://www.npmjs.com/package/arcanum-sdk"><img src="https://img.shields.io/npm/v/arcanum-sdk?label=arcanum-sdk" alt="npm" /></a>
 </p>
 
 ## What this repository is
 
-This is the open protocol layer of Arcanum:
+The open protocol layer of Arcanum: the contracts, the SDKs, the receipt verifier and the documentation.
 
 | Path | What it is | Licence |
 | --- | --- | --- |
-| `packages/contracts` | Solidity contracts, Foundry tests (unit, invariant, adversarial, mainnet fork), ABIs, deployment manifests | Apache-2.0 |
+| `packages/contracts` | Solidity contracts, Foundry tests (unit, invariant, adversarial, fork), ABIs, deployment manifest, audit scope | Apache-2.0 |
 | `packages/sdk` | TypeScript SDK, published as [`arcanum-sdk`](https://www.npmjs.com/package/arcanum-sdk) | Apache-2.0 |
 | `packages/sdk-py` | Python SDK | Apache-2.0 |
 | `packages/shared` | Chain config, payment-intent schemas, payment receipt signing and offline verification | Apache-2.0 |
-| `apps/docs` | Documentation site | Apache-2.0 |
+| `apps/docs` | Documentation site ([docs.thearcanum.in](https://docs.thearcanum.in)) | Apache-2.0 |
 
-The hosted operator app at [thearcanum.in](https://thearcanum.in) is built on this protocol. It includes the dashboard, approver portal, explorer, API and indexer, and its source is not in this repository.
+The hosted console at [app.thearcanum.in](https://app.thearcanum.in) is built on this protocol. Its source is not in this repository.
 
 ## How it works
 
-1. An owner deploys a **GuardedWallet** for an agent through the permissionless `WalletFactory`.
-2. The owner attaches a **doctrine**, which sets:
-   - per-transaction, daily and monthly USDC caps;
-   - allowed vendor categories;
-   - whether vendors must be on an allowlist;
-   - per-vendor caps;
-   - the amount above which a human must approve.
-3. The agent calls `executeUSDC`. The `PolicyEngine` returns one verdict:
-   - **ALLOW:** the payment is sent.
-   - **DENY:** the call reverts.
-   - **ESCALATE:** the payment is held for an M-of-N human council. It expires if not approved, can be cancelled, and is checked against the policy again when released.
-   - **FREEZE:** the wallet stops.
-4. Budget caps are checked before the escalation threshold, so a council can never approve spending above a cap.
-5. Before paying, an agent can request a **payment decision receipt**: an issuer-signed record of the policy verdict for that exact intent at a pinned block. Anyone can verify it offline with `verifyPaymentReceipt` or at [/verify](https://thearcanum.in/verify).
+Arcanum gives an agent a wallet it can spend from without giving it the keys to your money. The wallet is a smart contract on Arc, where USDC is the native gas token. You are the owner.
 
-## Deployments
+1. **You hold the keys.** Only the owner can change the rules or withdraw.
+2. **Each agent has its own limits:** a cap per payment, per day and per month.
+3. **Agents pay approved vendors.** A wallet can require an allowlist and restrict agents to vendor categories.
+4. **Large payments wait for people.** Above a threshold you choose, a payment is held until an M-of-N council approves it. Council members can also reject.
+5. **You can stop everything at once.** Freezing the wallet stops every agent payment.
+6. **Guardians can step in.** They can freeze the wallet, veto a risky change and recover the wallet if the owner loses a key.
+7. **Loosening is slow, tightening is fast.** Cutting a limit or blocking a vendor applies at once. Raising a limit or adding a vendor can be forced to wait for an owner delay, so a stolen key cannot outrun the guardians.
 
-### Arc Mainnet (chain 5042), limited pilot
+An agent can also request a **payment decision receipt**: an issuer-signed record of the policy decision for that exact payment at a pinned block. Anyone can verify it offline with `verifyPaymentReceipt` or at [/verify](https://thearcanum.in/verify).
 
-| Contract | Address |
-| --- | --- |
-| WalletFactory | `0x7077A28C003D9274d45263b04Ac9cB9a58Ab5342` |
-| PolicyEngine | `0xb74De5aD09a75dea03f5ddD77A25e1Ca11724483` |
-| EscalationManager | `0x2a653D3d90BFA13bE9d8F9eB2Cc87578967128EF` |
-| AnomalyOracle | `0xb2ae97dB77c8fdF8D9CE00743A4B095E4f2AdD8F` |
-| VendorRegistry | `0x722C2f83ca55503Cf3104bABeb3EaA9d676B1469` |
+Read more in the [docs](https://docs.thearcanum.in).
 
-### Arc Testnet (chain 5042002)
+## Deployment: Arc Mainnet (chain 5042)
 
-| Contract | Address |
-| --- | --- |
-| WalletFactory | `0xbE1bC48F26e7166D872828d40e82A6407dbD350C` |
-| PolicyEngine | `0x7777ac24A19202E619bF67B92375E714e72033A4` |
-| EscalationManager | `0xb5907700Df79B9030FafDaA48C26AE355512cCcd` |
-| AnomalyOracle | `0x2eae369C3f93ebf5Bbe62FBE6d2CD976977f7AE8` |
-| VendorRegistry | `0xeA4597b02Ea2958A80afc47c417422598b9c548C` |
+| Contract | Address | Role |
+| --- | --- | --- |
+| ArcanumFactory | `0x0034F45F07814976040Da5eeE490C9e70de951D5` | Creates each owner's wallet |
+| TimelockController | `0xA04c059Aa3ed4196E5d803a3e3d6709acd096002` | The 48-hour delay every protocol change must wait through |
+| VendorRegistry | `0x8F7a734Aa6C8f7e9eEd6e4568b4153F4Eb8a209f` | Each wallet's vendor allow list and block list, with categories and per-vendor caps |
+| EscalationCouncil | `0xe8a62D218135312609De498703BDDd21dF3Fe91b` | Holds large payments until a wallet's council approves them |
+| GuardianModule | `0xc7e850C67b3812fad6FddE5b084B16fe59441DBC` | Guardians who can freeze a wallet, veto risky owner changes and recover ownership |
+| FeeController | `0xd1C69f659aE5feFc5D8653eb252Dc9e0Fea00517` | The protocol fee, with a hard ceiling of 0.3% in the contract |
+| AnomalyOracle | `0xFD16dcfFB9141BE56E5b52Ed1c3963d142209898` | Signed risk scores that can freeze a wallet; it can never move money |
+| TransferAuthorizationAdapter | `0xB7A6B87a7943fF7a55380B9D6A9b1d75CAC1B8D6` | Checked EIP-3009 approvals for x402 services and Circle Gateway deposits |
+| GatewayBurnIntentAdapter | `0x2462294377C0836988DB7244A7110e116DCb10E6` | Checked Circle Gateway burn intents from a wallet's Gateway balance |
 
-The deployment manifests in `packages/contracts/deployments/` are the source of truth for these addresses.
+`packages/contracts/deployments/protocol-arc-mainnet-v2.json` is the source of truth for these addresses, with deploy blocks, transaction hashes and code hashes. The docs list a [mainnet verification](https://docs.thearcanum.in/contracts/v2/mainnet-verification) run with the transactions behind it.
 
-> **Unaudited.** The contracts have internal tests, invariants and static analysis, but they have not been independently audited. On mainnet, keep caps small and deposit only what you can afford to lose.
+> **Audit status:** tested and open source. Not independently audited.
 
 ## Quick start
 
@@ -81,11 +73,7 @@ The deployment manifests in `packages/contracts/deployments/` are the source of 
 npm install arcanum-sdk viem
 ```
 
-```ts
-import { ArcanumClient } from "arcanum-sdk";
-```
-
-See [packages/sdk/README.md](./packages/sdk/README.md) and the [SDK docs](https://thearcanum.in/docs/sdk/typescript).
+See the [agent quickstart](https://docs.thearcanum.in/sdk/quickstart), [packages/sdk/README.md](./packages/sdk/README.md) and the [Python SDK](./packages/sdk-py).
 
 ## Develop
 

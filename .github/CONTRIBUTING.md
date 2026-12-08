@@ -1,8 +1,7 @@
 # Contributing
 
 Thank you for helping build Arcanum. Keep changes small, reviewable, and honest
-about what runs on the Arc Mainnet pilot, what is testnet-only, and what is
-still pending.
+about what runs on Arc Mainnet and what is still pending.
 
 Public app and docs: [https://thearcanum.in](https://thearcanum.in)
 

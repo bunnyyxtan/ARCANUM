@@ -5,8 +5,8 @@ signs transactions with the caller's agent account and never talks to an
 Arcanum-hosted API.
 
 The example below targets Arc Mainnet, where the hosted product runs; mainnet
-wallets hold real USDC and the contracts are unaudited, so keep pilot caps
-small. The deployed addresses are in `packages/contracts/deployments/`.
+wallets hold real USDC and the contracts are not independently audited. The
+deployed addresses are in `packages/contracts/deployments/`.
 Never hard-code private keys, commit `.env` files, or paste wallet secrets into
 issues, screenshots, or logs.
 

@@ -1,9 +1,7 @@
 # Security
 
-Arcanum runs a limited pilot on Arc Mainnet with real USDC and keeps a full
-deployment on Arc Testnet for development. The contracts have not had an
-independent audit; keep pilot caps small and treat every deployment as
-unaudited code.
+Arcanum runs on Arc Mainnet with real USDC. The contracts have not had an
+independent audit.
 
 Project website: [https://thearcanum.in](https://thearcanum.in)
 
