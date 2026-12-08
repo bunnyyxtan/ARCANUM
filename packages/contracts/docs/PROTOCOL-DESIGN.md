@@ -365,4 +365,3 @@ Every state an app shows can be rebuilt from events, with two derived rules:
 - Symbolic checks (Halmos) on the rolling-window library and the access-control matrix.
 - Static analysis (Slither, Aderyn) in CI.
 - Arc semantics on `arc-anvil` and Arc Mainnet forks: native value, blocklist, EIP-3009 with ERC-1271.
-- The scope for an external audit is in `audit/AUDIT-SCOPE.md`.

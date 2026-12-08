@@ -25,7 +25,7 @@ The open protocol layer of Arcanum: the contracts, the SDKs, the receipt verifie
 
 | Path | What it is | Licence |
 | --- | --- | --- |
-| `packages/contracts` | Solidity contracts, Foundry tests (unit, invariant, adversarial, fork), ABIs, deployment manifest, audit scope | Apache-2.0 |
+| `packages/contracts` | Solidity contracts, Foundry tests (unit, invariant, adversarial, fork), ABIs, deployment manifest | Apache-2.0 |
 | `packages/sdk` | TypeScript SDK, published as [`arcanum-sdk`](https://www.npmjs.com/package/arcanum-sdk) | Apache-2.0 |
 | `packages/sdk-py` | Python SDK | Apache-2.0 |
 | `packages/shared` | Chain config, payment-intent schemas, payment receipt signing and offline verification | Apache-2.0 |
