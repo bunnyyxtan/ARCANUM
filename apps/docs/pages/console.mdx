@@ -1,0 +1,93 @@
+---
+title: Using the console
+description: The tasks an owner, council member or guardian does in the Arcanum console after a wallet is set up.
+---
+
+import { Callout } from "../components/callout"
+
+# Using the console
+
+The console at [thearcanum.in](https://thearcanum.in) reads every wallet straight from Arc and
+sends every change as a transaction that you sign in your own wallet. This page covers the work
+that comes after [Get started](/getting-started).
+
+<Callout type="info">
+The console can only send what your connected wallet signs. It cannot move funds or change a
+rule on its own, and it cannot override a decision the contract makes.
+</Callout>
+
+## Where things are
+
+| Page | What it shows |
+| --- | --- |
+| Overview | Balances across your wallets and what is waiting for you |
+| Wallets | Each wallet you own, its balance, 30-day spend and status |
+| Agents and Vendors | Every agent and vendor across your wallets |
+| Approvals | Held payments and queued owner changes, for wallets you own or sit on the council of |
+| Activity | Payments and governance events, as indexed from Arc |
+| Alerts | Frozen wallets, held payments and blocked vendors |
+| Receipts | Signed decision receipts for your agents' payments |
+
+A wallet's own page has tabs for **Overview**, **Limits**, **Approvals**, **Safety**, **Rules**,
+**Agents**, **Vendors** and **Activity**.
+
+## Approve or reject a held payment
+
+A payment above the wallet's **Council above** amount waits for the council instead of paying.
+
+- **In the console.** Council members sign in and open **Approvals**. Held payments of every
+  wallet whose council they sit on appear there.
+- **From a link.** Anyone can open `thearcanum.in/approve/` followed by the transaction hash that
+  held the payment. The page reads the payment from Arc. A council member connects their wallet
+  and chooses **Approve** or **Reject**. No account or sign-in is needed.
+
+When enough members approve, the USDC moves in that same transaction. A held payment that is not
+decided in time expires and pays nothing. Changing the council voids payments that are still
+waiting. [Escalations](/concepts/escalations) has the full rules.
+
+## Change limits, agents and vendors
+
+Open the wallet. On **Limits** and **Agents**, choose **Edit limits**. On **Vendors**, enter a
+**Vendor address** and choose **Allow**. Review each change, then sign it in your wallet.
+
+Tightening a rule applies at once. Loosening one waits out the owner delay, shows on the wallet
+the whole time, and can be vetoed by your guardians.
+
+## Freeze and unfreeze
+
+On the **Safety** tab, **Freeze** stops every agent payment at once. The owner and any single
+guardian can freeze. Only the owner can unfreeze. With the owner delay on, an unfreeze waits out
+the delay, except when the anomaly check alone froze the wallet; then the owner can unfreeze at
+once.
+
+A wallet can also freeze itself: on a payment to a blocked vendor when
+**Freeze on a blocked vendor** is on, and when a signed anomaly score is above the wallet's
+**Anomaly freeze line**.
+See [Anomalies](/concepts/anomalies).
+
+## Recover a wallet
+
+If the owner key is lost or stolen, the guardians can move the wallet to a new owner. They open
+the wallet and vote for the new owner address. Once enough guardians agree, the recovery waits
+out the recovery delay, and after that anyone can run it to hand the wallet over. Until then the
+owner and one guardian together can cancel it. See
+[GuardianModule](/contracts/v2/guardian-module).
+
+## Add or withdraw USDC
+
+Use **Fund wallet** on the wallet page to send USDC in from your connected account, or send USDC
+to the wallet address from anywhere. **Withdraw USDC** is for the owner only. Amounts above the
+daily instant allowance wait out the owner delay.
+
+## Check a receipt
+
+A receipt is a record of what a wallet's policy decided about one payment request, signed by
+the Arcanum receipt issuer. Agents request one with the SDK before they pay. Open **Receipts** to
+list them, and any receipt to see its checks. Anyone can paste a receipt's JSON into
+[thearcanum.in/verify](https://thearcanum.in/verify) to check its signature in the browser
+against the published issuer keys. See [Receipts](/concepts/receipts).
+
+## Service status
+
+Live status of the app, the indexer and Arc is at
+[status.thearcanum.in](https://status.thearcanum.in).

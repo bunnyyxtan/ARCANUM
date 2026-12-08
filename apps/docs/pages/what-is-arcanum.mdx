@@ -1,0 +1,146 @@
+---
+title: What is Arcanum
+description: Governed, non-custodial USDC wallets for AI agents on Arc. The owner sets the rules onchain; agents pay only inside them.
+---
+
+import { Callout } from "../components/callout"
+
+# What is Arcanum
+
+Arcanum gives an AI agent a wallet it can spend from, without giving the agent the keys to
+your money. The wallet is a smart contract on Arc, Circle's chain where USDC is the native gas
+token. You are the owner. You write the rules onchain: how much each agent may spend, who it
+may pay, and when a person must say yes. The agent can only pay inside those rules, and the
+contract refuses anything else. No one at Arcanum can move the money in your wallet.
+
+## Who it is for
+
+- **Teams that let AI agents spend real USDC.** For example agents that buy API calls, compute
+  or data, or pay other agents. You want the agent to work alone, and you want a hard stop
+  that does not depend on the agent behaving well.
+- **Developers who build agent products.** The wallet, the rules and the receipts are open
+  contracts and SDKs. See the [Agent quickstart](/sdk/quickstart).
+- **Anyone who must answer "what can this agent do?"** The answer is readable onchain: the
+  limits, the allowed vendors, the council and the guardians are all contract state.
+
+## The idea in plain English
+
+Think of a company card with a rulebook that cannot be bypassed:
+
+1. **You hold the keys.** Only you (the owner) can change the rules or take the money out.
+2. **Each agent has its own limits.** A cap per payment, a cap per day and a cap per month.
+3. **Agents pay approved vendors.** You can require that an agent pays only vendors on your
+   list, and you can restrict it to some kinds of vendor (API, compute, data,
+   subcontracting, other).
+4. **Big payments wait for people.** Above a line you choose, a payment is held until a council
+   you name approves it. Council members can also vote to reject.
+5. **You can stop everything at once.** Freeze the wallet, and every agent payment stops.
+6. **Trusted people can step in.** Guardians can freeze the wallet, veto a risky change, and
+   recover the wallet if you lose your key.
+7. **Loosening is slow, tightening is fast.** Cutting a limit or blocking a vendor takes effect
+   at once. Raising a limit or adding a vendor can be forced to wait for a delay you choose, so a
+   stolen key cannot open the doors faster than your guardians can react.
+
+## Who can do what
+
+<svg
+  viewBox="0 0 720 460"
+  role="img"
+  aria-labelledby="arcanum-roles-title"
+  style={{ width: "100%", maxWidth: 720, height: "auto" }}
+  fontFamily="inherit"
+  fontSize="14"
+>
+  <title id="arcanum-roles-title">{"Owner, agent, council and guardians connect to the wallet. A Safe and a 48-hour timelock control the factory that creates wallets."}</title>
+  <defs>
+    <marker id="arcanum-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="currentColor" />
+    </marker>
+  </defs>
+  <g stroke="currentColor" strokeWidth="1.5" fill="none">
+    <rect x="270" y="150" width="180" height="80" stroke="#ff3c00" strokeWidth="2.5" />
+    <rect x="30" y="40" width="170" height="64" />
+    <rect x="30" y="275" width="170" height="64" />
+    <rect x="520" y="40" width="170" height="64" />
+    <rect x="520" y="275" width="170" height="64" />
+    <rect x="270" y="290" width="180" height="50" />
+    <rect x="150" y="380" width="420" height="64" />
+    <path d="M200 88L268 160" markerEnd="url(#arcanum-arrow)" />
+    <path d="M200 300L268 220" markerEnd="url(#arcanum-arrow)" />
+    <path d="M520 88L452 160" markerEnd="url(#arcanum-arrow)" />
+    <path d="M520 300L452 220" markerEnd="url(#arcanum-arrow)" />
+    <path d="M360 290L360 232" markerEnd="url(#arcanum-arrow)" />
+    <path d="M360 380L360 342" strokeDasharray="5 4" markerEnd="url(#arcanum-arrow)" />
+  </g>
+  <g fill="currentColor" textAnchor="middle">
+    <text x="360" y="186" fontWeight="600">Wallet</text>
+    <text x="360" y="208" fontSize="12">holds the USDC</text>
+    <text x="115" y="68" fontWeight="600">Owner</text>
+    <text x="115" y="88" fontSize="12">sets the rules</text>
+    <text x="115" y="303" fontWeight="600">Agent</text>
+    <text x="115" y="323" fontSize="12">pays inside the rules</text>
+    <text x="605" y="68" fontWeight="600">Council</text>
+    <text x="605" y="88" fontSize="12">approves large payments</text>
+    <text x="605" y="303" fontWeight="600">Guardians</text>
+    <text x="605" y="323" fontSize="12">freeze, veto, recover</text>
+    <text x="360" y="320" fontWeight="600">Factory</text>
+    <text x="360" y="410" fontWeight="600">Safe, then 48-hour timelock</text>
+    <text x="360" y="430" fontSize="12">control the factory and the fee. They never touch a wallet.</text>
+  </g>
+</svg>
+
+## What each role can do
+
+| Role | Can | Cannot |
+| --- | --- | --- |
+| **Owner** | Set limits, agents, vendors, council and guardians. Freeze. Withdraw. | Skip the owner delay once it is on. |
+| **Agent** | Pay inside its limits, to allowed vendors. | Change any rule. Withdraw. |
+| **Council** | Approve or reject a held payment. | Move money on its own, or pay anything the rules deny. |
+| **Guardians** | Freeze (one is enough). Veto or cancel queued owner changes and vote to recover the wallet (at their threshold). | Spend. Change limits. |
+| **Anomaly oracle** | Freeze a wallet that uses it, when a signed risk score is high enough. | Move money. Unfreeze. |
+| **Protocol admin** (Safe and timelock) | Change the factory defaults, the approved adapters and modules, and the fee settings, after 48 hours. | Touch an existing wallet, its money or its rules. |
+
+## The precise rules
+
+The wallet checks every agent payment in the same way, and every limit counts the protocol fee:
+
+- **Per agent and per token:** a limit per payment, per rolling 24 hours and per rolling 30
+  days. An agent with no limits set cannot pay at all.
+- **Per wallet and per token:** the same three limits for all agents together.
+- **Rolling windows, not calendar days.** Spend is counted over the last 24 hours and the last
+  30 days, so there is no midnight reset.
+- **Vendors:** a blocked vendor is refused (or the wallet freezes, if you turned that switch
+  on). If the wallet or the agent requires the allowlist, an unlisted vendor is refused. A
+  listed vendor must match one of the agent's allowed categories and its own per-vendor cap.
+- **Council line:** a payment above the wallet's escalation threshold is held, not paid. With
+  no council configured, such a payment is refused. Changing the council members voids any
+  payment already held for the old council, so settle or cancel held payments first. See
+  [EscalationCouncil](/contracts/v2/escalation-council#changing-the-council-voids-held-payments).
+- **Anomaly line:** new wallets start with the [AnomalyOracle](/contracts/v2/anomaly-oracle)
+  switched on, and the owner can switch it off. A signed score above the wallet's line (500
+  basis points by default) can freeze the wallet. A freeze that came only from the oracle can be
+  cleared by the owner at once.
+- **Freezing:** while frozen, every agent payment reverts. Only the owner unfreezes (a
+  freeze started by the owner, a guardian or a payment rule waits the owner delay, if one is on).
+- **Fee ceiling:** the protocol fee is hard-capped at 0.3% (30 basis points) in the contract
+  code. Nothing can raise the cap. See [FeeController](/contracts/v2/fee-controller).
+- **Timelock:** changes to the factory and the fee controller wait 48 hours in public, and a Safe
+  multisig is the only proposer. The anomaly oracle's signer is the one setting the Safe can
+  change at once. See [TimelockController](/contracts/v2/timelock-controller).
+
+<Callout type="info">
+Arcanum is non-custodial. The wallet code has no proxy, no `delegatecall` and no upgrade path,
+and money leaves only through four fixed paths: agent payments, council-released payments,
+signed authorizations built by an approved adapter, and owner withdrawals.
+</Callout>
+
+The v2 contracts and the TypeScript, Python and Circle agent flows have been run end to end on
+Arc mainnet; see [Mainnet verification](/contracts/v2/mainnet-verification).
+
+## Where to go next
+
+- [Get started](/getting-started): set up a wallet in the console.
+- [Agent quickstart](/sdk/quickstart): connect an agent and make a first payment.
+- [Arcanum v2 contracts](/contracts/v2): the nine contracts, one by one.
+- [Deployments](/contracts/deployments): addresses, blocks and transactions.
+- [Verify the source](/contracts/v2/verify-source): check the code on the explorer yourself.

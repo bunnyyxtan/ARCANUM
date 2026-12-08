@@ -1,0 +1,11 @@
+{
+  // Traffic analytics, OFF until release: run the docs build with NEXT_PUBLIC_CF_ANALYTICS_TOKEN
+  // set to 189af4c8f89f4997b94d021bc77e06de (a public site id, baked in at build time).
+  "name": "arcanum-docs",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

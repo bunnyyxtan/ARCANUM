@@ -1,48 +1,81 @@
-# How Arcanum Works
+---
+title: How it works
+description: The contracts that enforce Arcanum's rules, the services around them, and the guarantees the tests check.
+---
 
-Arcanum is built around four commitments that live in contract code and Foundry invariant tests.
+# How it works
 
-## 1. The protocol never touches your USDC
+Arcanum has two layers. The **contracts on Arc** decide whether money moves. The
+**services** (indexer, API, console and SDKs) make that state easy to read and operate.
+If every service went offline, the contracts would keep enforcing the same rules.
 
-No Arcanum-controlled address can call `GuardedWallet.executeUSDC`. Enforced by `invariant_NoProtocolAddressCanMoveFunds`. [view test](https://github.com/bunnyyxtan/ARCANUM/blob/main/packages/contracts/test/Invariants.t.sol)
+## The contracts
 
-## 2. There is no upgrade key on your wallets
+| Contract | What it does |
+| --- | --- |
+| [ArcanumWallet](/contracts/v2/factory-and-wallet) | One per owner. Holds the USDC, keeps each agent's limits and checks every payment. |
+| [ArcanumFactory](/contracts/v2/factory-and-wallet) | Creates wallets and lists the adapters and modules a wallet may use. |
+| [EscalationCouncil](/contracts/v2/escalation-council) | Holds large payments until the wallet's council decides. |
+| [GuardianModule](/contracts/v2/guardian-module) | Per-wallet guardians: freeze, veto and recover. |
+| [VendorRegistry](/contracts/v2/vendor-registry) | Each wallet's approved and blocked recipients, with categories and caps. |
+| [AnomalyOracle](/contracts/v2/anomaly-oracle) | Accepts signed risk scores and can freeze a wallet whose score is too high. |
+| [FeeController](/contracts/v2/fee-controller) | The protocol fee, capped at 0.3%. |
 
-Once deployed, your GuardedWallet bytecode is immutable. Modules are pluggable, but only you can plug them. Enforced by `invariant_NoUpgradeKeyOnWallets`. [view test](https://github.com/bunnyyxtan/ARCANUM/blob/main/packages/contracts/test/Invariants.t.sol)
+All nine contracts are described on [Arcanum v2 contracts](/contracts/v2).
 
-## 3. Policy enforcement is onchain. Always.
+Addresses for every network are on the [Deployments](/contracts/deployments) page.
 
-The dashboard is observability. The protocol enforces at the contract level on Arc, so policy checks continue as long as the chain and wallet bytecode exist. Enforced by `invariant_PolicyEnforcementIsOnChain`. [view test](https://github.com/bunnyyxtan/ARCANUM/blob/main/packages/contracts/test/Invariants.t.sol)
+## The services
 
-## 4. Anyone can deploy. No gatekeeper.
+| Service | What it does |
+| --- | --- |
+| Indexer | Reads contract events from Arc into a database. |
+| API | Serves that data to the console, explorer and SDKs. It never signs transactions. |
+| Console | The hosted app at [thearcanum.in](https://thearcanum.in) for owners, council members and guardians. |
+| SDKs | TypeScript and Python clients for agents. They talk to Arc directly. |
 
-WalletFactory accepts any EOA, any geography, any time. Enforced by `invariant_AnyoneCanDeploy`. [view test](https://github.com/bunnyyxtan/ARCANUM/blob/main/packages/contracts/test/Invariants.t.sol)
+## Where things are in the app
 
-## Contract and read-model flow
-
-| Layer | Module | Role |
+| Console page | What it shows | Read |
 | --- | --- | --- |
-| Arc onchain enforcement | WalletFactory | Deploys new GuardedWallet instances. |
-| Arc onchain enforcement | GuardedWallet | Holds USDC and checks policy before execution. |
-| Arc onchain enforcement | PolicyEngine | Evaluates spend caps, vendors, and doctrine rules. |
-| Arc onchain enforcement | EscalationManager | Records restraint requests and human quorum decisions. |
-| Arc onchain enforcement | AnomalyOracle | Reports anomaly posture for freeze and review logic. |
-| Arc onchain enforcement | VendorRegistry | Stores approved vendors and categories. |
-| Observability | Ponder indexer | Reads contract events and builds the read model. |
-| Observability | Postgres | Stores indexed events for the API and dashboard. |
-| Observability | tRPC API | Serves dashboard, SDK, explorer, and badge reads. |
-| User interfaces | Dashboard and SDK | Let operators inspect state and submit explicit actions. |
+| Overview | Balances across your wallets and what is waiting for you | [Using the console](/console) |
+| Wallets | Each wallet, its limits, council, guardians, agents, vendors and activity | [Wallets](/concepts/wallets), [Policies](/concepts/policies) |
+| Agents and Vendors | Every agent and vendor across your wallets | [Vendors](/concepts/vendors) |
+| Approvals | Held payments and queued owner changes | [Escalations](/concepts/escalations) |
+| Activity | Payments and governance events from Arc | [Policies](/concepts/policies) |
+| Alerts | Frozen wallets, held payments and blocked vendors | [Anomalies](/concepts/anomalies) |
+| Receipts | Signed decision receipts you can share and verify | [Receipts](/concepts/receipts) |
 
-The important boundary is simple: contracts decide whether funds can move; the indexer, API, dashboard, and SDK make that state easier to inspect and operate.
+## Who can do what
 
-## Why these commitments matter on Arc
+| Role | Can | Cannot |
+| --- | --- | --- |
+| Wallet owner | Set the token limits, agents and their limits, the council, guardians and vendors; freeze and unfreeze; withdraw; replace modules | Skip the rules when an agent pays |
+| Agent | Pay with `pay`, inside its own limits | Change any rule, withdraw, or unfreeze |
+| Council member | Approve or reject a held payment | Release a payment that now breaks a limit |
+| Guardian | Freeze the wallet; veto or help recover, as the owner set it up | Move funds on their own |
+| Anomaly oracle | Freeze a wallet that uses it (on by default), using a fresh signed score | Move funds or unfreeze |
+| Arcanum | Run the hosted services; change protocol settings through the 48-hour timelock | Move funds from any wallet or change an existing wallet's rules |
 
-Arc is built for stablecoin finance, and stablecoin finance is where autonomous agents become operationally serious. Agents will rebalance treasury positions, pay API vendors, route DePIN work, and execute keeper tasks at a cadence human operators cannot manually supervise transaction by transaction.
+The last row is explained in full on [Admin and governance](/governance).
 
-That economy needs governance primitives that are as transparent and permissionless as the chain itself. A policy envelope should be visible, auditable, and enforced before USDC moves. Escalation should be an onchain request, not a private queue. Vendor status should be a contract read, not a spreadsheet.
+## Rules the contracts keep
 
-Arc's stablecoin focus makes it a natural home for agents that earn, hold, and spend USDC. Arcanum adds the missing operating envelope: what an agent may do, which counterparties it may pay, when humans must sign, and when the system should freeze for review.
+These hold after every action, whatever order the actions come in. The Foundry suite in
+[`packages/contracts/test`](https://github.com/bunnyyxtan/ARCANUM/tree/main/packages/contracts/test)
+runs random sequences of actions against them.
 
-Governance infrastructure earns trust when operators can read and audit the code that guards their funds. Arcanum's source is public for exactly that reason: DAO treasuries, DeFi protocols, DePIN networks, and onchain builders can verify every rule before they rely on it. Production use runs through the official Arcanum deployment, with commercial licensing available for teams that need their own.
+| Rule | Name in the suite |
+| --- | --- |
+| Agent and wallet caps are never exceeded | `invariant_agentAndWalletCapsHold` |
+| Funds only reach recipients the wallet checked | `invariant_fundsOnlyReachCheckedRecipients` |
+| The owner's direct withdrawals stay inside the daily instant allowance | `invariant_ownerInstantAllowanceHolds` |
+| A hash the wallet did not approve is never valid | `invariant_unapprovedHashIsNeverValid` |
+| The fee never goes above its ceiling | `invariant_feeCeilingHolds` |
 
-The off-chain stack makes the system usable. The onchain stack makes the system binding. That boundary is the heart of Arcanum.
+Run them yourself:
+
+```bash
+cd packages/contracts
+forge test
+```

@@ -1,0 +1,67 @@
+---
+title: GatewayBurnIntentAdapter
+description: Builds checked Circle Gateway burn intent approvals so an agent can move USDC from the wallet's Gateway balance.
+---
+
+# GatewayBurnIntentAdapter
+
+| | |
+| --- | --- |
+| Address | [`0x2462294377C0836988DB7244A7110e116DCb10E6`](https://explorer.arc.io/address/0x2462294377C0836988DB7244A7110e116DCb10E6?tab=contract) |
+| Deploy block | 33,804,826 |
+| Controlled by | No owner. Approved for wallets by the factory (the timelock). |
+
+## In plain English
+
+Circle Gateway lets one USDC balance be spent on several chains. To spend it, the owner of the
+Gateway balance signs a "burn intent" that says how much to burn here and who should receive the
+USDC on the destination chain. When the owner is a wallet contract, Gateway asks the wallet
+(through ERC-1271) whether it approved that exact intent.
+
+This adapter builds the exact digest Gateway checks, and tells the wallet what it authorises. The
+wallet then applies its normal rules (limits, vendor rules, freeze, fees) before approving.
+
+## What is pinned
+
+The adapter fixes everything an agent must not be able to change:
+
+| Item | Value |
+| --- | --- |
+| Gateway wallet contract | `0x77777777Dcc4d5A8B6E418Fd04D8997ef11000eE` |
+| Gateway minter (destination contract) | `0x2222222d7164433c4C09B0b0D809a9b52C04C205` |
+| Source domain | 26 (Arc) |
+| Token | USDC `0x3600…0000` |
+| Depositor and signer | The wallet itself |
+| Hook data | Always empty |
+| Destination token | USDC on a destination domain that was listed when the adapter was deployed |
+
+Those values were read from the contract on 30 November 2026. Destination domains are fixed at
+deployment; `destinationToken(domain)` returns the USDC address allowed for a domain, or zero if
+the domain is not allowed. Supporting another domain means deploying a new adapter and having the
+timelock approve it.
+
+## Limits and errors
+
+- The recipient must be an EVM address (the high 12 bytes of the 32-byte field must be zero) and not
+  zero, so the wallet's vendor rules apply to it.
+- The amount counted against the wallet's limits is `value + maxFee`, the most the intent can take.
+- `maxBlockHeight` can be at most 200,000 blocks ahead of the current block (`MAX_BLOCKS_AHEAD`).
+  That is about a day of Arc blocks (the contract's own note puts it at about 28 hours), so a signed
+  intent cannot be used long after the rules it was approved under have changed.
+- The wallet approval itself lives at most one hour (`intent.expiry`).
+- `InvalidParams` for a zero value, a non-EVM or zero recipient, a block height too far ahead, a
+  destination that is not allowed, or a destination contract or token that does not match.
+- The wallet's ERC-1271 check leaves the verifier open, because Gateway checks it offchain from a
+  caller it does not specify. The digest itself pins Circle's Gateway wallet, the source domain and
+  USDC.
+
+## Key functions
+
+```solidity
+function build(address wallet, bytes calldata params) external view returns (Authorization memory);
+function digest(address wallet, Intent memory intent) public view returns (bytes32);
+function encode(address wallet, Intent memory intent) external view returns (bytes memory);
+function destinationToken(uint32 domain) external view returns (address);
+```
+
+`encode` returns Circle's byte encoding of the same intent, the form the Gateway API expects.

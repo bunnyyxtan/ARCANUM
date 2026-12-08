@@ -1,0 +1,165 @@
+---
+title: Agent quickstart
+description: Give an AI agent a key, connect it to its governed wallet, and send a payment the contract checks before any USDC moves.
+---
+
+import { Steps } from "nextra/components"
+import { Callout } from "../../components/callout"
+
+# Agent quickstart
+
+By the end of this guide your agent pays from its governed wallet with `arcanum-sdk`, and you
+have seen a payment refused by the contract. The owner sets up the wallet in the console first;
+see [Get started](/getting-started). To do the owner side in code instead, see
+[Set up a wallet from code](#set-up-a-wallet-from-code) below.
+
+<Callout type="warning">
+Arcanum runs on **Arc Mainnet**, so every payment moves real USDC. Start with small limits and a
+small balance. Contract addresses are on [Deployments](/contracts/deployments).
+</Callout>
+
+**You need:** Node.js and about 1 USDC on Arc for the agent's network fees. Python agents use
+the [Python SDK](/sdk/python), and agents that sign with a Circle wallet follow
+[Circle Wallets](/integrations#circle-wallets-as-the-agents-key).
+
+<Steps>
+
+### Install the SDK
+
+```bash
+npm install arcanum-sdk viem
+```
+
+Keep keys in environment variables, never in source code.
+
+### Make the agent key
+
+Run this once, where the agent runs. It writes the key to `agent.key` and prints only the
+address. Move the key into your secret store as `AGENT_PRIVATE_KEY` and delete the file:
+
+```ts
+import { writeFileSync } from "node:fs"
+import { generatePrivateKey, privateKeyToAccount } from "viem/accounts"
+
+const key = generatePrivateKey()
+writeFileSync("agent.key", key, { mode: 0o600 }) // never commit this file
+console.log("Give this address to the wallet owner:", privateKeyToAccount(key).address)
+```
+
+### Have the owner add the agent
+
+Send the address to the wallet owner. They add it in the console in the **First agent** step of
+**New wallet**, or on the wallet's **Agents** tab, and give it its own limits. Until it has
+limits of its own, the agent cannot pay.
+
+Send the agent address about 1 USDC as well. The agent sends its own transactions, and on Arc
+the network fee is paid in USDC.
+
+### Send a payment as the agent
+
+```ts
+import { ArcanumWalletClient } from "arcanum-sdk/wallet"
+import { ARC_MAINNET_RPC_URL, ARC_MAINNET_USDC_ADDRESS, arcMainnet } from "arcanum-sdk/chains"
+import { privateKeyToAccount } from "viem/accounts"
+
+const wallet = new ArcanumWalletClient({
+  walletAddress: process.env.ARCANUM_WALLET as `0x${string}`,
+  chain: arcMainnet,
+  rpcUrl: ARC_MAINNET_RPC_URL,
+  agentSigner: privateKeyToAccount(process.env.AGENT_PRIVATE_KEY as `0x${string}`),
+})
+
+const payment = {
+  token: ARC_MAINNET_USDC_ADDRESS,
+  to: "0x..." as `0x${string}`, // the vendor you are paying
+  amount: 5_000_000n,           // 5 USDC, in 6-decimal token units
+}
+
+await wallet.simulatePay(payment) // { verdict: "ALLOW" }, nothing is sent; a refused payment throws
+const result = await wallet.pay(payment)
+console.log(result.status, result.txHash) // "paid", "0x..."
+```
+
+`ARCANUM_WALLET` is the wallet address from the console. A payment under every limit is paid,
+and the USDC moves in the same transaction.
+
+### Try a payment the rules refuse
+
+Pay more than the agent's per payment limit. `wallet.pay` throws an `ArcanumError` with
+`reason: "PER_TX_CAP"` before any gas is spent. A payment above the wallet's **Council above**
+amount is held for the council instead and returns `status: "escalated"`; the owner sees it under
+**Approvals**.
+
+</Steps>
+
+## Set up a wallet from code
+
+The console does this for you. To script it instead, the owner creates a wallet from the
+ArcanumFactory, sets the wallet's USDC limits, adds the agent and gives it its own limits. The
+example lets the agent spend up to 100 USDC per payment, 200 USDC per day and 1,000 USDC per
+month.
+
+```bash
+OWNER_PRIVATE_KEY=0x...   # owns the wallet and changes its rules
+AGENT_PRIVATE_KEY=0x...   # the agent; it can only request payments
+```
+
+```ts
+import { ARC_MAINNET_RPC_URL, ARC_MAINNET_USDC_ADDRESS, arcMainnet } from "arcanum-sdk/chains"
+import { withFeeFloor } from "arcanum-sdk/wallet"
+import { createPublicClient, createWalletClient, http, parseAbi, parseEventLogs, parseUnits, zeroHash } from "viem"
+import { privateKeyToAccount } from "viem/accounts"
+
+const FACTORY = "0x0034F45F07814976040Da5eeE490C9e70de951D5" // ArcanumFactory, Arc Mainnet
+const owner = privateKeyToAccount(process.env.OWNER_PRIVATE_KEY as `0x${string}`)
+const agent = process.env.AGENT_ADDRESS as `0x${string}` // from the step above
+
+const abi = parseAbi([
+  "function createWallet(address owner, bytes32 salt) returns (address)",
+  "event WalletCreated(address indexed wallet, address indexed owner, address indexed creator, uint256 defaultsVersion)",
+  "function setToken(address token, (bool enabled, uint256 perTx, uint256 daily, uint256 monthly, uint256 escalationAbove) config)",
+  "function setAgent(address agent, (bool active, uint40 validAfter, uint40 validUntil, uint256 categories, bool allowlistOnly) config)",
+  "function setAgentLimits(address agent, address token, (uint256 perTx, uint256 daily, uint256 monthly) limits)",
+])
+const publicClient = createPublicClient({ chain: arcMainnet, transport: http(ARC_MAINNET_RPC_URL) })
+const ownerClient = createWalletClient({ account: owner, chain: arcMainnet, transport: http(ARC_MAINNET_RPC_URL) })
+const done = async (hash: `0x${string}`) => publicClient.waitForTransactionReceipt({ hash })
+// Arc drops transactions priced below 20 gwei without an error; withFeeFloor keeps them above it.
+const fees = async () => withFeeFloor(await publicClient.estimateFeesPerGas())
+
+const created = await done(
+  await ownerClient.writeContract({
+    address: FACTORY,
+    abi,
+    functionName: "createWallet",
+    args: [owner.address, zeroHash], // salt: use a new one for each wallet
+    ...(await fees()),
+  }),
+)
+const [{ args }] = parseEventLogs({ abi, eventName: "WalletCreated", logs: created.logs })
+const wallet = args.wallet // save this as ARCANUM_WALLET
+
+const usdc = ARC_MAINNET_USDC_ADDRESS
+const call = async (functionName: "setToken" | "setAgent" | "setAgentLimits", callArgs: unknown[]) =>
+  done(await ownerClient.writeContract({ address: wallet, abi, functionName, args: callArgs, ...(await fees()) } as never))
+
+// Wallet-wide USDC limits. escalationAbove 0 means no payment waits for a council yet.
+await call("setToken", [usdc, { enabled: true, perTx: parseUnits("100", 6), daily: parseUnits("200", 6), monthly: parseUnits("1000", 6), escalationAbove: 0n }])
+// Add the agent (all five vendor categories, no time window)...
+await call("setAgent", [agent, { active: true, validAfter: 0, validUntil: 0, categories: 31n, allowlistOnly: false }])
+// ...and give it its own limits.
+await call("setAgentLimits", [agent, usdc, { perTx: parseUnits("100", 6), daily: parseUnits("200", 6), monthly: parseUnits("1000", 6) }])
+```
+
+A new wallet has no owner delay, so these calls take effect at once. Turning the owner delay on
+later makes every loosening change wait first. The console's **New wallet** guide also sets up
+the council, guardians and withdrawal protection, which this script leaves out.
+
+## Next steps
+
+- [TypeScript SDK](/sdk/typescript): reading the wallet, receipts, errors and unknown outcomes.
+- [Python SDK](/sdk/python): the same client for Python agents.
+- [Policies](/concepts/policies): every rule and the order the contract checks them in.
+
+The v2 contracts and the TypeScript, Python and Circle agent flows have been run end to end on
+Arc mainnet; see [Mainnet verification](/contracts/v2/mainnet-verification).

@@ -1,9 +1,7 @@
 export default {
-  "guarded-wallet": "GuardedWallet",
-  "policy-engine": "PolicyEngine",
-  "escalation-manager": "EscalationManager",
+  deployments: "Deployments",
+  v2: "Arcanum v2 contracts",
+  "-- earlier": { type: "separator", title: "Earlier deployment" },
   "anomaly-oracle": "AnomalyOracle",
   "vendor-registry": "VendorRegistry",
-  factory: "WalletFactory",
-  deployments: "Deployments",
 };

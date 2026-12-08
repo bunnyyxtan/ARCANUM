@@ -1,0 +1,197 @@
+---
+title: ArcanumFactory and ArcanumWallet
+description: The factory that creates Arcanum wallets, and the wallet contract every owner gets.
+---
+
+import { Callout } from "../../../components/callout"
+
+# ArcanumFactory and ArcanumWallet
+
+The factory creates wallets. The wallet is where the USDC sits and where every rule is
+enforced. They are described together because each wallet reads its starting modules from the
+factory that created it.
+
+| | |
+| --- | --- |
+| ArcanumFactory | [`0x0034F45F07814976040Da5eeE490C9e70de951D5`](https://explorer.arc.io/address/0x0034F45F07814976040Da5eeE490C9e70de951D5?tab=contract) |
+| Deploy block | 33,804,865 |
+| Owner | TimelockController `0xA04c…6002` (two-step transfer, no pending owner on 30 November 2026) |
+| ArcanumWallet | One contract per wallet, created by `createWallet`. Not at a fixed address. |
+
+## ArcanumFactory in plain English
+
+Anyone can ask the factory for a wallet for any owner. The factory deploys a fresh, complete
+wallet contract with `CREATE2`. The wallet does not depend on the factory afterwards, except to
+ask it which adapters and modules are approved. The factory is owned by the timelock, so changing
+which modules new wallets start with, or which adapters are approved, takes 48 hours in public.
+
+### Key functions
+
+```solidity
+function createWallet(address owner, bytes32 salt) external returns (address wallet);
+function predictWallet(address creator, address owner, bytes32 salt) external view returns (address);
+function setDefaults(Defaults calldata nextDefaults) external;          // owner only
+function setApproved(bytes32 kind, address target, bool approved) external; // owner only
+function isApproved(bytes32 kind, address target) external view returns (bool);
+function wasWithdrawn(bytes32 kind, address target) external view returns (bool);
+```
+
+- The wallet address depends on the caller, the owner and the salt. It does not change when the
+  defaults change, so nobody can take another creator's address.
+- `setDefaults` chooses the council, vendor registry, anomaly oracle and guardian module that new
+  wallets start with. Every default is approved for its role when it is set.
+- `setApproved` approves or withdraws an adapter or module for one role. The roles are
+  `ARCANUM_ESCALATION_MANAGER`, `ARCANUM_VENDOR_REGISTRY`, `ARCANUM_ANOMALY_ORACLE`,
+  `ARCANUM_GUARDIAN_MODULE` and `ARCANUM_SIGNATURE_ADAPTER` (hashed with `keccak256`).
+- **Withdrawing is permanent.** Once an approval is withdrawn it can never be given again for
+  that role, so withdrawing is a kill switch. A withdrawn signature adapter stops working in
+  every wallet at once. A withdrawn module stays in wallets that already use it until their
+  owners rotate it, but no wallet can rotate to it.
+
+### Events and errors
+
+```txt
+WalletCreated(wallet, owner, creator, defaultsVersion)
+DefaultsUpdated(version, escalationManager, vendorRegistry, anomalyOracle, guardianModule)
+ApprovalSet(kind, target, approved)
+
+ZeroAddress, NotContract, ApprovalWithdrawn, DefaultWithdrawn
+```
+
+`createWallet` reverts with `ZeroAddress` for a zero owner and with `DefaultWithdrawn` if any of
+the four default modules has had its approval withdrawn, until the timelock sets a replacement.
+
+### Current defaults
+
+Read from the chain on 30 November 2026:
+
+| Role | Address |
+| --- | --- |
+| Council | [`0xe8a6…e91b`](https://explorer.arc.io/address/0xe8a62D218135312609De498703BDDd21dF3Fe91b) |
+| Vendor registry | [`0x8F7a…209f`](https://explorer.arc.io/address/0x8F7a734Aa6C8f7e9eEd6e4568b4153F4Eb8a209f) |
+| Anomaly oracle | [`0xFD16…9898`](https://explorer.arc.io/address/0xFD16dcfFB9141BE56E5b52Ed1c3963d142209898) |
+| Guardian module | [`0xc7e8…1DBC`](https://explorer.arc.io/address/0xc7e850C67b3812fad6FddE5b084B16fe59441DBC) |
+| Fee controller | [`0xd1C6…0517`](https://explorer.arc.io/address/0xd1C69f659aE5feFc5D8653eb252Dc9e0Fea00517) |
+
+The two adapters are approved for the signature-adapter role.
+
+## ArcanumWallet
+
+The wallet is a non-custodial smart contract. There is no proxy, no `delegatecall` and no
+upgrade path. Money leaves through four fixed paths only:
+
+1. **Agent payments:** `pay` and `payBatch`.
+2. **Council-released payments:** `releaseEscalated`, callable only by the council contract.
+3. **Signed authorizations:** a hash approved through an installed adapter (ERC-1271).
+4. **Owner exits:** `withdraw` and `ownerCall`.
+
+Every agent path runs the same checks and is counted against the same rolling limits before funds
+move.
+
+### The checks, in order
+
+1. The wallet is not frozen. Otherwise `Frozen`.
+2. The token is enabled for the wallet. Otherwise `TOKEN_DISABLED`.
+3. The vendor is not blocked (`BLOCKED_VENDOR`, or a freeze when `freezeOnBlockedVendor` is on).
+4. If `requireAllowlist` is on, or the agent is allowlist-only, the vendor must be listed
+   (`ALLOWLIST_REQUIRED`).
+5. A listed vendor must fit one of the agent's allowed categories (`CATEGORY_DISABLED`) and its
+   per-vendor cap, when one is set (`PER_VENDOR_CAP`).
+6. The fee is quoted by the fee controller. A failing fee controller never blocks a payment, and
+   the fee is clamped to 0.3% of the amount.
+7. Limits, with the fee included: per payment (`PER_TX_CAP`), wallet daily and monthly
+   (`WALLET_DAILY_CAP`, `WALLET_MONTHLY_CAP`), agent daily and monthly (`AGENT_DAILY_CAP`,
+   `AGENT_MONTHLY_CAP`). Daily means the last 24 hours, monthly the last 30 days. An agent with
+   no limits for a token has a zero per-payment limit and cannot pay.
+8. If the amount is above the wallet's escalation threshold, the payment is held for the council
+   (verdict `ESCALATE`). With no council the council contract refuses it as a normal denial.
+9. Up to eight rule hooks can only make the result stricter (deny, escalate or freeze), never looser.
+
+A payment returns `ALLOW` (paid), `ESCALATE` (held) or `FREEZE`. A denied payment reverts with
+`PaymentDenied(reason)`. `payBatch` pays all items or none, except that an item that triggers a
+freeze freezes the wallet and ends the batch without reverting, so the freeze sticks and the
+items before it stay paid.
+
+### Tightening is immediate, loosening is delayed
+
+If the owner delay is off (`ownerDelay` is 0), the owner acts directly. If it is on (between 1
+hour and 30 days), anything that weakens security must go through `schedule` and `execute`, and
+guardians reaching their threshold can veto it.
+
+| Change | Immediate | Delayed (when the owner delay is on) |
+| --- | --- | --- |
+| Token limits (`setToken`) | Lower limits, disable, lower the council line | Enable, raise any limit, loosen the council line |
+| Agent limits (`setAgentLimits`) | Lower | Raise |
+| Agents | `removeAgent` | `setAgent` (add or edit) |
+| Vendors | `blockVendor` | Allow-list entries, through `ownerCall` |
+| Flags (`setFlags`) | Turn a switch on | Turn a switch off |
+| Anomaly line | Lower the threshold | Raise it |
+| Adapters | Uninstall | Install (and the factory must have approved it) |
+| Hooks | `addHook` (stricter only) | `removeHook` |
+| Modules (`rotateModule`) | None | Always delayed; the factory must have approved the target |
+| Owner delay | Turn on or lengthen | Shorten or turn off |
+| Instant allowance | Lower | Raise |
+
+`execute` can be called by anyone after the delay, but not while a matured guardian recovery
+is waiting, so a recovery always lands first.
+
+### Owner exits
+
+- `withdraw(token, to, amount)`: while the owner delay is on, a direct call is limited to the
+  token's instant allowance per rolling 24 hours (`AllowanceExceeded`); larger amounts are scheduled.
+- `ownerCall(target, data)`: any other call the owner needs, such as changing the council,
+  guardians or vendor entries. Always delayed while the owner delay is on. It cannot target the
+  wallet itself or the fee controller, and agents can never reach it. Every `ownerCall` also
+  retires outstanding signed authorizations.
+
+### Freezing
+
+- The owner freezes directly. A single guardian freezes through the guardian module. The anomaly
+  oracle can freeze a wallet that uses it (new wallets start with it on).
+- `unfreeze` is for the owner. A freeze that came only from the anomaly oracle clears at once;
+  any other freeze waits for the owner delay, like a loosening.
+
+### Signed authorizations
+
+An agent calls `approveSignature(adapter, params)`. The wallet checks the same rules as a payment,
+counts the spend and the fee now, and stores the hash for at most one hour. The hash is valid
+through ERC-1271 only while the wallet is not frozen, the agent is still valid, the adapter is
+still installed and approved by the factory, the token is still enabled, the recipient is not
+blocked and no rule has changed since. Changing limits, agents, flags, hooks, modules or vendor
+entries retires every approved hash.
+
+### Recovery
+
+When guardians finish a recovery, the guardian module calls `recoverOwnership`. The wallet cancels
+every queued action, pauses every agent and signature, and switches the owner delay off, so the
+recovered owner can undo at once anything the old key set up. See
+[GuardianModule](/contracts/v2/guardian-module).
+
+### Defaults and bounds
+
+| Setting | Value |
+| --- | --- |
+| Owner delay | Off, or 1 hour to 30 days |
+| Signed authorization lifetime | At most 1 hour |
+| Rule hooks | Up to 8, each limited to 300,000 gas |
+| Vendor categories | 5: API, compute, data, subcontracting, other |
+| Anomaly freeze line at creation | 500 basis points |
+| Fee transfer gas | 200,000, fixed |
+
+### Main events
+
+```txt
+PaymentExecuted(agent, token, to, amount, fee, memo, escalationId)
+PaymentEscalated(escalationId, agent, token, to, amount, memo)
+WalletFrozen(source, reason, by, data)    WalletUnfrozen()
+ActionScheduled(id, nonce, eta, data)     ActionExecuted(id)
+ActionCancelled(id)    ActionVetoed(id)   QueueCancelled(epoch)
+TokenConfigured    AgentConfigured    AgentLimitsConfigured    AgentRemoved
+SignatureApproved    SignatureRevoked    SignaturesRetired
+OwnershipTransferStarted    OwnershipTransferred
+```
+
+<Callout type="info">
+The wallet is not at a fixed address, so it has no explorer page of its own in this list.
+`walletCodeHash` on the factory is the hash of the creation code every wallet is built from.
+</Callout>

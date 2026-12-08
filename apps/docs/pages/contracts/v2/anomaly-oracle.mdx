@@ -1,0 +1,76 @@
+---
+title: AnomalyOracle
+description: Signed risk scores that can freeze a wallet that uses the oracle. It can only freeze, never move money.
+---
+
+# AnomalyOracle
+
+| | |
+| --- | --- |
+| Address | [`0xFD16dcfFB9141BE56E5b52Ed1c3963d142209898`](https://explorer.arc.io/address/0xFD16dcfFB9141BE56E5b52Ed1c3963d142209898?tab=contract) |
+| Deploy block | 33,804,843 |
+| Owner | The Safe `0x4b93…bf3f` (two-step transfer, no pending owner on 30 November 2026). Not behind the timelock. |
+| Score signer | `0x84b69e7e9Bf3FcE435043A4B991D15f3F6a779ef` |
+| Score freshness | 86,400 seconds (24 hours), read on 30 November 2026 |
+
+## In plain English
+
+Risk scores are produced offchain and signed. A score is only useful if the chain can trust it,
+so it is signed by one key, the signer. New wallets start with this oracle switched on. If a
+wallet uses it and its latest fresh score is above the wallet's line, anyone can ask the oracle to
+freeze the wallet. A freeze stops agent payments. It does not move or take money, and a
+freeze that came only from the oracle can be cleared by the owner at once.
+
+If you do not want to depend on Arcanum for this, switch the oracle off for your wallet with
+`rotateModule`, setting the oracle module to zero.
+
+## How it works
+
+1. The signer signs a score for a wallet. The signed message includes the chain ID, the oracle
+   address, the wallet, the score (in basis points), a per-wallet nonce and a deadline.
+2. Anyone submits it with `submitScore`. The oracle checks the deadline and the signature and
+   records the score and its time.
+3. Anyone calls `triggerFreeze(wallet, reason)`. The oracle checks that:
+   - the wallet uses this oracle (`OracleOptOut` otherwise);
+   - the score is above the wallet's `anomalyFreezeThresholdBps` (`ThresholdNotMet`), 500 by default;
+   - the score is no older than `maxScoreAge` (`ScoreStale`);
+   - the wallet has not been frozen by this oracle in the last hour (`FreezeCooldown`).
+4. The score is consumed, so one signed score cannot refreeze the wallet after the owner clears it.
+
+## Who controls what
+
+- **Safe (owner):** `setSigner` and `setMaxScoreAge`. If the signing key were ever exposed, the
+  Safe can replace it at once, with no delay.
+- **Signer:** signs scores. It can never become the owner, and the oracle refuses an owner who is
+  also the signer (`SignerIsOwner`).
+- **Wallet owners:** choose whether to use the oracle at all, and the line at which it may freeze.
+  Lowering the line is immediate, raising it waits for the owner delay.
+
+## Key functions
+
+```solidity
+function submitScore(address wallet, uint256 sigmaBps, uint256 deadline, bytes calldata signature) external;
+function triggerFreeze(address wallet, bytes calldata reason) external;
+function setSigner(address newSigner) external;          // owner only
+function setMaxScoreAge(uint256 maxScoreAge_) external;   // owner only, must be above 0
+function latestSigmaBps(address wallet) external view returns (uint256);
+function scoreNonce(address wallet) external view returns (uint256);
+```
+
+## Events and errors
+
+```txt
+AnomalyScoreSubmitted(wallet, sigmaBps, timestamp)
+OracleSignerRotated(previousSigner, newSigner)
+MaxScoreAgeUpdated(maxScoreAgeSeconds)
+
+ZeroAddress, SignatureExpired, SignatureInvalid, ThresholdNotMet, ScoreStale,
+OracleOptOut, FreezeCooldown, SignerIsOwner, InvalidExpiry
+```
+
+## Limits
+
+- The cooldown is 1 hour per wallet. It starts only when this oracle really froze the wallet, not
+  when the wallet was already frozen by someone else.
+- A freeze that came only from the oracle clears at once for the owner. A freeze started by the
+  owner, a guardian or a payment rule waits for the owner delay.

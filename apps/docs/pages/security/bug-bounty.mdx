@@ -1,25 +1,29 @@
-# Bug Bounty
+---
+title: Bug bounty
+description: How to report a security issue in Arcanum, and what is in scope.
+---
 
-The public bug bounty program is pending funding. The scope is already public so researchers know where to focus.
+# Bug bounty
+
+## How to report
+
+Report security issues privately, never with details in a public issue. Email
+[security@thearcanum.in](mailto:security@thearcanum.in). You can also open the
+[Security tab](https://github.com/bunnyyxtan/ARCANUM/security) of the repository and use
+"Report a vulnerability". Do not share exploit details anywhere public until the issue is fixed.
 
 ## In scope
 
-- GuardedWallet custody guarantees
-- PolicyEngine verdict correctness
-- EscalationManager quorum and expiry behavior
-- AnomalyOracle freeze authorization
-- VendorRegistry namespace isolation
-- WalletFactory permissionless deployment
-- SIWE session isolation
-- Tenant isolation in the tRPC API
+- ArcanumWallet: anything that lets someone other than the owner move funds or change rules.
+- EscalationCouncil: approval counting, expiry and council changes.
+- GuardianModule: freezing, vetoing or recovering outside the owner's setup.
+- AnomalyOracle: freezing without a valid, fresh score.
+- VendorRegistry: one wallet affecting another wallet's vendor list.
+- ArcanumFactory: wallet creation and defaults.
+- FeeController: a fee above the cap or a discount nobody approved.
+- The hosted app: sign-in sessions and access to another workspace's data.
 
 ## Rewards
 
-Reward amounts will be published once the program is funded.
-
-- Critical, high, medium: pending funding
-- Low: public contributor credit
-
-Report privately through GitHub private vulnerability reporting when available.
-If private reporting is unavailable, contact the maintainer privately before
-sharing exploit details in public issues.
+Paid rewards will start once the program is funded. Until then, valid reports receive public
+credit, with your permission.

@@ -1,0 +1,628 @@
+/* Arcanum docs theme: same surfaces as the app (apps/web globals.css --wl-* tokens),
+   Geist type, Arcanum signal orange as the one accent. */
+
+:root {
+  --arc-paper: #faf6f1;
+  --arc-surface: #f3ede7;
+  --arc-ink: #292522;
+  --arc-body: #4f4842;
+  --arc-muted: #776f68;
+  --arc-line: #e3dcd5;
+  --arc-line-strong: #d8d0c8;
+  --arc-signal: #ff3c00;
+  --arc-signal-deep: #d63200;
+  --arc-signal-rgb: 255, 60, 0;
+  --arc-ink-rgb: 41, 37, 34;
+  --arc-link: #c22d00;
+  --arc-code-bg: #fbf8f4;
+  --arc-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark {
+  --arc-paper: #121419;
+  --arc-surface: #181b21;
+  --arc-ink: #edf0f3;
+  --arc-body: #aab0b9;
+  --arc-muted: #8a909b;
+  --arc-line: #20242b;
+  --arc-line-strong: #343a44;
+  --arc-signal: #ff5a1f;
+  --arc-signal-deep: #e04a12;
+  --arc-signal-rgb: 255, 90, 31;
+  --arc-ink-rgb: 237, 240, 243;
+  --arc-link: #ff7a45;
+  --arc-code-bg: #16181d;
+}
+
+/* The app's dark-mode foundry grid. */
+html.dark body {
+  background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0 1px,
+      transparent 1px 38px
+    ), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 38px);
+}
+
+html,
+body {
+  background: var(--arc-paper);
+  color: var(--arc-body);
+  font-family: var(--arc-font-body), system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body,
+.nextra-nav-container-blur,
+.nextra-sidebar-container,
+.nextra-content pre,
+footer {
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .nextra-nav-container-blur,
+  .nextra-sidebar-container,
+  .nextra-content pre,
+  footer {
+    transition: none;
+  }
+}
+
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--arc-font-mono), ui-monospace, monospace;
+}
+
+/* Header */
+.nextra-nav-container .nextra-nav-container-blur {
+  background: rgb(var(--nextra-bg) / 0.85);
+  backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: inset 0 -1px 0 var(--arc-line);
+}
+
+.arcanum-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--arc-ink);
+}
+
+.arcanum-logo-name {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.arcanum-logo-section {
+  padding-left: 10px;
+  border-left: 1px solid var(--arc-line-strong);
+  color: var(--arc-muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+/* Icon and small controls: the ghost pill from the landing page (outline, ink fill rises on
+   hover). Header GitHub and theme toggle, sidebar theme switch and collapse button. */
+.arcanum-theme-toggle,
+.nextra-nav-container a[href*="github.com"],
+.nextra-sidebar-footer button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--arc-line-strong);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--arc-body);
+  transition: transform 220ms var(--arc-ease), box-shadow 320ms var(--arc-ease), color 220ms ease,
+    border-color 220ms ease;
+}
+
+.arcanum-theme-toggle,
+.nextra-nav-container a[href*="github.com"],
+.nextra-sidebar-footer button:not([title]) {
+  width: 36px;
+  height: 36px;
+}
+
+.nextra-nav-container a[href*="github.com"] svg {
+  width: 18px;
+  height: 18px;
+}
+
+html .nextra-sidebar-footer button[title] {
+  height: 32px;
+  padding: 0 14px;
+  color: var(--arc-body);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.arcanum-theme-toggle::before,
+.nextra-nav-container a[href*="github.com"]::before,
+.nextra-sidebar-footer button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--arc-ink);
+  transform: translateY(102%);
+  transition: transform 320ms var(--arc-ease);
+}
+
+.arcanum-theme-toggle:hover,
+.nextra-nav-container a[href*="github.com"]:hover,
+html .nextra-sidebar-footer button:hover {
+  border-color: var(--arc-ink);
+  background: transparent;
+  color: var(--arc-paper);
+  box-shadow: 0 10px 28px -10px rgba(var(--arc-ink-rgb), 0.4);
+}
+
+.arcanum-theme-toggle:hover::before,
+.nextra-nav-container a[href*="github.com"]:hover::before,
+.nextra-sidebar-footer button:hover::before {
+  transform: translateY(0);
+}
+
+.arcanum-theme-toggle:active,
+.nextra-nav-container a[href*="github.com"]:active,
+.nextra-sidebar-footer button:active {
+  transform: translateY(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arcanum-theme-toggle,
+  .arcanum-theme-toggle::before,
+  .nextra-nav-container a[href*="github.com"],
+  .nextra-nav-container a[href*="github.com"]::before,
+  .nextra-sidebar-footer button,
+  .nextra-sidebar-footer button::before {
+    transition: none;
+  }
+}
+
+/* Sidebar */
+.nextra-sidebar-container {
+  border-right: 1px solid var(--arc-line);
+}
+
+.nextra-sidebar-container li > a,
+.nextra-sidebar-container li > button {
+  color: var(--arc-muted);
+  font-size: 14px;
+  border-radius: 6px;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nextra-sidebar-container li > a:hover,
+.nextra-sidebar-container li > button:hover {
+  background: var(--arc-surface);
+  color: var(--arc-ink);
+}
+
+/* nextra-theme-docs 3.3.1 bug: "Show sidebar" measures the menu while it is still collapsed
+   and leaves an inline width (about 47px) on it, so every label wraps letter by letter. */
+.nextra-sidebar-container ._transform-gpu._opacity-100,
+.nextra-sidebar-container ._transform-gpu._opacity-100 > div {
+  width: auto !important;
+}
+
+.nextra-sidebar-container li.active > a {
+  background: var(--arc-surface);
+  color: var(--arc-ink);
+  font-weight: 500;
+}
+
+/* Article */
+.nextra-content {
+  color: var(--arc-body);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.nextra-content h1 {
+  margin-top: 0.5rem;
+  color: var(--arc-ink);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.nextra-content h2 {
+  margin-top: 3rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--arc-ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.nextra-content h3 {
+  margin-top: 2.25rem;
+  color: var(--arc-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.nextra-content p,
+.nextra-content li {
+  max-width: 70ch;
+}
+
+.nextra-content a:not(.nextra-card):not([class*="subheading"]) {
+  color: var(--arc-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--arc-link) 35%, transparent);
+  transition: text-decoration-color 150ms ease;
+}
+
+.nextra-content a:not(.nextra-card):hover {
+  text-decoration-color: currentColor;
+}
+
+.nextra-content strong {
+  color: var(--arc-ink);
+  font-weight: 600;
+}
+
+.nextra-content :not(pre) > code {
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--arc-line);
+  border-radius: 6px;
+  background: var(--arc-surface);
+  color: var(--arc-ink);
+  font-size: 0.85em;
+}
+
+.nextra-content pre {
+  border: 1px solid var(--arc-line);
+  border-radius: 12px;
+  background: var(--arc-code-bg) !important;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.nextra-content blockquote {
+  border-left: 2px solid var(--arc-signal);
+  color: var(--arc-body);
+  font-style: normal;
+}
+
+.nextra-content table th {
+  color: var(--arc-ink);
+  font-weight: 600;
+  text-align: left;
+}
+
+html .nextra-content table tr {
+  background: transparent;
+}
+
+html .nextra-content table tr:nth-child(even) {
+  background: var(--arc-surface);
+}
+
+.nextra-content table td,
+.nextra-content table th,
+.nextra-content hr {
+  border-color: var(--arc-line);
+}
+
+/* Notes (components/callout.tsx): neutral surface, even hairline, line icon. */
+.arc-note {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--arc-line);
+  border-radius: 12px;
+  background: var(--arc-surface);
+  color: var(--arc-body);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.arc-note-icon {
+  flex: none;
+  margin-top: 5px;
+  color: var(--arc-muted);
+}
+
+.arc-note[data-type="warning"] .arc-note-icon {
+  color: var(--arc-link);
+}
+
+.arc-note-body {
+  min-width: 0;
+}
+
+.arc-note-body > :first-child {
+  margin-top: 0;
+}
+
+.arc-note-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* On this page */
+.nextra-toc a {
+  color: var(--arc-muted);
+  transition: color 150ms ease;
+}
+
+.nextra-toc a:hover {
+  color: var(--arc-ink);
+}
+
+/* Buttons: same as the landing page (apps/web globals.css .warm-pill / .warm-pill-ghost).
+   A deeper fill rises from the bottom on hover; the arrow nudges right. */
+.arc-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 24px;
+  border-radius: 9999px;
+  background: var(--arc-signal);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgba(var(--arc-ink-rgb), 0.06);
+  transition: transform 220ms var(--arc-ease), box-shadow 320ms var(--arc-ease), color 220ms ease,
+    border-color 220ms ease;
+}
+
+.arc-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--arc-signal-deep);
+  transform: translateY(102%);
+  transition: transform 320ms var(--arc-ease);
+}
+
+.arc-btn:hover {
+  box-shadow: 0 10px 28px -8px rgba(var(--arc-signal-rgb), 0.45), 0 2px 6px
+    rgba(var(--arc-ink-rgb), 0.08);
+}
+
+.arc-btn:hover::before {
+  transform: translateY(0);
+}
+
+.arc-btn:active {
+  transform: translateY(2px);
+}
+
+.arc-btn-arrow {
+  display: inline-block;
+  margin-left: 8px;
+  transition: transform 220ms ease;
+}
+
+.arc-btn:hover .arc-btn-arrow {
+  transform: translateX(4px);
+}
+
+.arc-btn-ghost {
+  border: 1px solid var(--arc-line-strong);
+  background: transparent;
+  color: var(--arc-ink);
+}
+
+.arc-btn-ghost::before {
+  background: var(--arc-ink);
+}
+
+.arc-btn-ghost:hover {
+  border-color: var(--arc-ink);
+  color: var(--arc-paper);
+  box-shadow: 0 10px 28px -10px rgba(var(--arc-ink-rgb), 0.4);
+}
+
+@media (hover: none) {
+  .arc-btn:active::before {
+    transform: translateY(0);
+  }
+
+  .arc-btn-ghost:active {
+    border-color: var(--arc-ink);
+    color: var(--arc-paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-btn,
+  .arc-btn::before,
+  .arc-btn-arrow {
+    transition: none;
+  }
+}
+
+/* Footer (components/footer.tsx) */
+.arc-footer {
+  border-top: 1px solid var(--arc-line);
+  background: var(--arc-paper);
+  color: var(--arc-muted);
+  font-size: 14px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.arc-footer-inner {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 64px max(env(safe-area-inset-right), 24px) 32px max(env(safe-area-inset-left), 24px);
+}
+
+.arc-footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 48px;
+}
+
+.arc-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--arc-ink);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.arc-footer-brand p {
+  max-width: 34ch;
+  margin-top: 16px;
+  line-height: 1.65;
+}
+
+.arc-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.arc-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.arc-footer-nav h2 {
+  color: var(--arc-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.arc-footer-nav ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.arc-footer-nav a,
+.arc-footer-github {
+  color: var(--arc-muted);
+  transition: color 150ms ease;
+}
+
+.arc-footer-nav a:hover,
+.arc-footer-github:hover {
+  color: var(--arc-ink);
+}
+
+.arc-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--arc-line);
+  font-size: 13px;
+}
+
+.arc-footer-bottom p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.arc-footer-sep {
+  width: 1px;
+  height: 12px;
+  margin: 0 4px;
+  background: var(--arc-line-strong);
+}
+
+.arc-footer-legal {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+.arc-footer-github {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Landing page .warm-link: a signal underline sweeps in from the left. */
+.arc-footer-github::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--arc-signal);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 220ms var(--arc-ease);
+}
+
+.arc-footer-github:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 767px) {
+  .arc-footer-inner {
+    padding-top: 48px;
+  }
+
+  .arc-footer-top {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .arc-footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 32px;
+  }
+
+  .arc-footer-bottom {
+    margin-top: 40px;
+  }
+
+  .arc-footer-sep {
+    display: none;
+  }
+}
+
+@media print {
+  .arc-footer {
+    display: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--arc-signal);
+  outline-offset: 2px;
+}

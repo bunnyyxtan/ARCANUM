@@ -1,5 +1,6 @@
 export default {
+  quickstart: "Agent quickstart",
   typescript: "TypeScript",
   python: "Python",
-  recipes: "Recipes",
+  errors: "Errors and reason codes",
 };

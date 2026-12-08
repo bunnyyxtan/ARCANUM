@@ -1,49 +1,48 @@
-# Security
+---
+title: Security model
+description: What Arcanum protects against, what it relies on, and how it is tested.
+---
 
-Arcanum's security posture starts with the custody boundary: user-deployed GuardedWallet contracts hold USDC and enforce policy. The indexer, API, dashboard, and SDK are operational tools around that boundary.
+import { Callout } from "../../components/callout"
 
-## Threat model
+# Security model
 
-- Agent signer compromise: mitigated by spend caps, vendor allowlists, escalation thresholds, and owner-controlled signer rotation.
-- Vendor compromise: mitigated by per-payment caps, blocklists, and category controls.
-- Anomaly detection failure: mitigated by onchain policy remaining active at execution time.
-- Dashboard outage: operators can continue using direct contract calls and SDK clients.
+The security of Arcanum rests on one boundary: **the wallet contract holds the funds and
+enforces the rules**. Everything else (the indexer, API, console and SDKs) helps you see
+and operate that boundary but cannot change what it allows.
 
-## Telemetry
+## What happens if something goes wrong
 
-Telemetry is off by default. Enable it only after reviewing what your deployment
-emits and where the data is sent:
+| If this is compromised or fails | What protects you |
+| --- | --- |
+| The agent's key | The policy limits how much it can spend per payment, per day and per month, and who it can pay. The owner removes the agent with `removeAgent`. |
+| A vendor | Per-vendor caps, blocking, and categories limit the damage. |
+| An approver | One approver cannot release a payment alone if you require more than one, and every approved payment is re-checked against the current limits. |
+| Arcanum's servers | The contracts keep enforcing the same rules. You can use the SDKs or the explorer directly. |
+| Arcanum's admin keys | They cannot move funds or change existing wallets. See [Admin and governance](/governance). |
+| The wallet owner's key | This is the one key that controls everything. Use a hardware wallet or a Safe multisig as the owner. |
 
-```txt
-NEXT_PUBLIC_ARCANUM_TELEMETRY=on
-ARCANUM_TELEMETRY=on
-NEXT_PUBLIC_POSTHOG_KEY=...
-NEXT_PUBLIC_POSTHOG_HOST=...
-NEXT_PUBLIC_SENTRY_DSN_WEB=...
-SENTRY_DSN_WEB=...
-```
+## Testing
 
-Both halves are required: the switch on its own emits nothing, and a key on its
-own is ignored. The client reads the `NEXT_PUBLIC_` values, so they are baked in
-at build time.
+- Foundry unit, fuzz and invariant tests for every contract.
+- Attack tests that try specific exploits, such as double approval, replayed risk scores,
+  approver-set changes and owner handovers.
+- See [How it works](/architecture#rules-the-contracts-keep) for the list of guarantees
+  and the tests that check them.
 
-Telemetry is never required for protocol operation. Do not send private keys,
-service-role keys, seed phrases, or sensitive user secrets to telemetry tools.
+<Callout type="warning">
+**Audit status:** tested and open source. Not independently audited. Keep wallet limits small.
+</Callout>
 
-## Rate limits
+## The hosted app
 
-Every API procedure is rate limited. With `UPSTASH_REDIS_REST_URL` and
-`UPSTASH_REDIS_REST_TOKEN` configured the limit is shared across instances;
-without them the API falls back to a per-process ceiling and logs that it did
-so. Set `ARCANUM_REQUIRE_RATE_LIMIT_BACKEND=true` to refuse requests instead of
-accepting the weaker guarantee.
+- Sign-in uses Sign-In with Ethereum (SIWE). Sessions are scoped to your workspace, and
+  the API never lets a request choose another workspace's data.
+- Every API endpoint is rate limited.
+- The app never sends a transaction without you signing it in your wallet.
+- Telemetry is off by default.
 
-Wallet transactions are still explicit user actions; the app must not
-auto-submit contract writes on page load.
+## Reporting a vulnerability
 
-## Audit status
-
-No formal audit has been published. Foundry unit, fuzz, and invariant tests ship
-in the repository.
-
-Continue to [bug bounty scope](/security/bug-bounty).
+See the [bug bounty](/security/bug-bounty) page. Please report privately before sharing
+details in public.

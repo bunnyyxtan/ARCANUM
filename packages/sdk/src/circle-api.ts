@@ -42,7 +42,7 @@ export class CircleSignerError extends Error {
 }
 
 export interface CircleWalletsApiConfig {
-  /** Circle API key (testnet or mainnet). Sent as a bearer token, never stored elsewhere. */
+  /** Circle API key. Sent as a bearer token, never stored elsewhere. */
   apiKey: string;
   /** The registered entity secret: 32 bytes as 64 hex characters, with or without 0x. */
   entitySecret: string;

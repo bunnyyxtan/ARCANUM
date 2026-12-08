@@ -3,7 +3,7 @@ import { privateKeyToAccount } from "viem/accounts";
 import { createPaymentIntentMessage } from "../schemas/payment-intents";
 import { paymentRequestDigest } from "./digest";
 import type { PaymentReceiptIssuer } from "./issuers";
-import { PAYMENT_RECEIPT_SCHEMA_V1, type PaymentReceiptBody } from "./schema";
+import { PAYMENT_RECEIPT_SCHEMA_V2, type PaymentReceiptBody } from "./schema";
 import { signPaymentReceipt } from "./sign";
 
 // Throwaway keys for tests only.
@@ -17,7 +17,7 @@ export const testAgentAccount = privateKeyToAccount(
 export const testIssuer: PaymentReceiptIssuer = {
   keyId: "test-2026",
   address: testIssuerAccount.address.toLowerCase() as `0x${string}`,
-  chainId: 5042002,
+  chainId: 5042,
   validFrom: "2026-01-01T00:00:00Z",
   retiredAt: null,
 };
@@ -29,7 +29,7 @@ const MODULE = "0x4000000000000000000000000000000000000004";
 
 export async function signedTestRequest(overrides: Partial<PaymentReceiptBody["request"]> = {}) {
   const intent = {
-    chainId: 5042002,
+    chainId: 5042,
     governedWalletAddress: WALLET,
     agentSignerAddress: testAgentAccount.address.toLowerCase(),
     vendorAddress: VENDOR,
@@ -51,7 +51,7 @@ export async function testReceiptBody(
 ): Promise<PaymentReceiptBody> {
   const request = overrides.request ?? (await signedTestRequest());
   return {
-    schema: PAYMENT_RECEIPT_SCHEMA_V1,
+    schema: PAYMENT_RECEIPT_SCHEMA_V2,
     receiptId: "8d2b4d6e-1e5a-4b7f-9c1d-0a2b3c4d5e6f",
     issuedAt: "2026-09-10T10:00:00.000Z",
     issuer: { keyId: testIssuer.keyId, address: testIssuer.address },
@@ -60,40 +60,17 @@ export async function testReceiptBody(
     amountBaseUnits: "12500000",
     decision: {
       verdict: "allow",
-      reasonCode: "ALLOW",
-      explanation: "Within policy caps and the vendor is allowlisted.",
+      reasonCode: "NONE",
+      explanation: "Within the wallet and agent limits; the vendor is permitted.",
     },
     evaluation: {
       blockNumber: "61000000",
       blockHash: `0x${"ab".repeat(32)}`,
       blockTimestamp: 1_789_000_000,
       evaluatedAt: "2026-09-10T09:59:59.000Z",
-      policyVersion: "3",
-      policyEngine: MODULE,
-      vendorRegistry: MODULE,
       escalationManager: MODULE,
-      policy: {
-        perTxCap: "100000000",
-        daily24hCap: "500000000",
-        monthlyCap: "5000000000",
-        allowedCategories: "6",
-        escalationThreshold: "50000000",
-        requireAllowlist: true,
-        freezeOnBlockedVendor: true,
-      },
-      signerAuthorized: true,
+      agentActive: true,
       frozen: false,
-      vendor: { allowed: true, blocked: false, category: 1, perVendorCap: "0" },
-      spend: {
-        spendDay: "20705",
-        spendMonth: "690",
-        dailySpent: "1000000",
-        monthlySpent: "1000000",
-        blockDay: "20705",
-        blockMonth: "690",
-        effectiveDailySpent: "1000000",
-        effectiveMonthlySpent: "1000000",
-      },
       usdcBalance: "250000000",
     },
     ...overrides,

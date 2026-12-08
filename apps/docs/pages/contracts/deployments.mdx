@@ -1,72 +1,100 @@
+---
+title: Deployments
+description: Contract addresses on Arc Mainnet for Arcanum v2, and the earlier deployment.
+---
+
+import { Callout } from "../../components/callout"
+
 # Deployments
 
-The committed network manifests are the source of truth for contract consumers, one per
-network:
+## Arcanum v2 (current)
+
+Arcanum v2 is a new generation of the protocol, governed from day one. A 48-hour timelock
+controls every protocol change.
+
+What is new:
+
+- An escalation council with approve and reject votes for large payments.
+- Guardians that can freeze a wallet, veto owner changes and recover ownership.
+- An anomaly oracle that can freeze a wallet that uses it, and nothing more.
+- A fee controller with a hard ceiling of 0.3%.
+- Adapters for EIP-3009 transfer authorizations and for Circle Gateway burn intents.
+- Per-agent limits (per payment, daily, monthly) and a vendor allowlist with categories.
+
+Network: Arc Mainnet, chain ID `5042`. Deployed on 29 November 2026, from block 33,804,762
+to block 33,804,865. Explorer: [explorer.arc.io](https://explorer.arc.io). Every contract is
+verified there as an exact source match: see [Verify the source](/contracts/v2/verify-source).
+
+| Contract | Address | Block | Deployment transaction |
+| --- | --- | --- | --- |
+| [TimelockController](/contracts/v2/timelock-controller) | [`0xA04c059Aa3ed4196E5d803a3e3d6709acd096002`](https://explorer.arc.io/address/0xA04c059Aa3ed4196E5d803a3e3d6709acd096002?tab=contract) | 33,804,762 | [`0x0322…d092`](https://explorer.arc.io/tx/0x0322448349cf8154f1e495895eaebb7667adf278cb6c3d0e250758685c22d092) |
+| [VendorRegistry](/contracts/v2/vendor-registry) | [`0x8F7a734Aa6C8f7e9eEd6e4568b4153F4Eb8a209f`](https://explorer.arc.io/address/0x8F7a734Aa6C8f7e9eEd6e4568b4153F4Eb8a209f?tab=contract) | 33,804,778 | [`0x36fd…970e`](https://explorer.arc.io/tx/0x36fd2802f6a40766acfc3e5fc5946d3194eb1d7215fb3d1a1eed2735747c970e) |
+| [EscalationCouncil](/contracts/v2/escalation-council) | [`0xe8a62D218135312609De498703BDDd21dF3Fe91b`](https://explorer.arc.io/address/0xe8a62D218135312609De498703BDDd21dF3Fe91b?tab=contract) | 33,804,796 | [`0xf318…0b21`](https://explorer.arc.io/tx/0xf318feab2c40da2b7ee25d24261e8a0b0d51b2366daa1cb95ea9a047c8980b21) |
+| [GuardianModule](/contracts/v2/guardian-module) | [`0xc7e850C67b3812fad6FddE5b084B16fe59441DBC`](https://explorer.arc.io/address/0xc7e850C67b3812fad6FddE5b084B16fe59441DBC?tab=contract) | 33,804,805 | [`0x0022…307f`](https://explorer.arc.io/tx/0x00225077cfd650023f4137562681157e21b36c4cd4aecfa28c745082b130307f) |
+| [TransferAuthorizationAdapter](/contracts/v2/transfer-authorization-adapter) | [`0xB7A6B87a7943fF7a55380B9D6A9b1d75CAC1B8D6`](https://explorer.arc.io/address/0xB7A6B87a7943fF7a55380B9D6A9b1d75CAC1B8D6?tab=contract) | 33,804,816 | [`0x76bb…763c`](https://explorer.arc.io/tx/0x76bb9d74ee28cd98d43017eb06413d93176da27c939a27e2e1e0a38335b7763c) |
+| [GatewayBurnIntentAdapter](/contracts/v2/gateway-burn-intent-adapter) | [`0x2462294377C0836988DB7244A7110e116DCb10E6`](https://explorer.arc.io/address/0x2462294377C0836988DB7244A7110e116DCb10E6?tab=contract) | 33,804,826 | [`0x033b…b1f9`](https://explorer.arc.io/tx/0x033be1d13e1a6d58c8b5d1d685bd473473340694f12eecab1ac809a8329cb1f9) |
+| [AnomalyOracle](/contracts/v2/anomaly-oracle) | [`0xFD16dcfFB9141BE56E5b52Ed1c3963d142209898`](https://explorer.arc.io/address/0xFD16dcfFB9141BE56E5b52Ed1c3963d142209898?tab=contract) | 33,804,843 | [`0x3528…b73e`](https://explorer.arc.io/tx/0x3528f7a36ca9cdb277e9232da7ec8d28068e0ec73c37627495cfadb92625b73e) |
+| [FeeController](/contracts/v2/fee-controller) | [`0xd1C69f659aE5feFc5D8653eb252Dc9e0Fea00517`](https://explorer.arc.io/address/0xd1C69f659aE5feFc5D8653eb252Dc9e0Fea00517?tab=contract) | 33,804,854 | [`0x3309…ce74`](https://explorer.arc.io/tx/0x3309957f042258acb7636cdbf92e38b600f44ea3383c7c23460f14d355a6ce74) |
+| [ArcanumFactory](/contracts/v2/factory-and-wallet) | [`0x0034F45F07814976040Da5eeE490C9e70de951D5`](https://explorer.arc.io/address/0x0034F45F07814976040Da5eeE490C9e70de951D5?tab=contract) | 33,804,865 | [`0x1228…1dc4`](https://explorer.arc.io/tx/0x12288308e6e0b45c6093e57d4b12f4aa0671c802426cc495baa3fb9127701dc4) |
+
+Every wallet is an `ArcanumWallet` created by the factory. USDC on Arc is
+[`0x3600000000000000000000000000000000000000`](https://explorer.arc.io/address/0x3600000000000000000000000000000000000000).
+
+### Build settings
+
+| Setting | Value |
+| --- | --- |
+| Solidity compiler | 0.8.24 |
+| EVM version | shanghai |
+| Optimizer | On, 200 runs |
+| viaIR | On |
+| Licence | Apache-2.0 |
+
+### Admin addresses
+
+Read from the chain on 30 November 2026. The full picture is on
+[Admin and governance](/governance).
+
+| Role | Address |
+| --- | --- |
+| Deployer | [`0xBd563E04E0290c3Ac1EFd8C57591085c45B88d57`](https://explorer.arc.io/address/0xBd563E04E0290c3Ac1EFd8C57591085c45B88d57) |
+| Safe: timelock proposer and canceller, AnomalyOracle owner, fee manager and fee recipient | [`0x4b93cEfa2A953628452Fbc36B9979516Ff96bf3f`](https://explorer.arc.io/address/0x4b93cEfa2A953628452Fbc36B9979516Ff96bf3f) |
+| AnomalyOracle score signer | [`0x84b69e7e9Bf3FcE435043A4B991D15f3F6a779ef`](https://explorer.arc.io/address/0x84b69e7e9Bf3FcE435043A4B991D15f3F6a779ef) |
+| Timelock delay | 48 hours, executor role open to anyone, admin role held by the timelock itself |
+
+<Callout type="warning">
+No external audit of the contracts has been published. Read the source and the
+[Verify the source](/contracts/v2/verify-source) steps, and start with small limits.
+</Callout>
+
+### Manifest file
+
+Every address above comes from the committed manifest, which is the source of truth for the app,
+indexer and SDKs:
 
 ```txt
-packages/contracts/deployments/arc-mainnet.json
-packages/contracts/deployments/arc-testnet.json
+packages/contracts/deployments/protocol-arc-mainnet-v2.json
 ```
 
-Each runtime serves one network, selected by `NEXT_PUBLIC_ARC_NETWORK` in the
-client and `ARC_NETWORK` on the server (`mainnet`, which is what thearcanum.in
-runs, or `testnet`, the default when neither is set for development), and reads
-only the matching manifest. Set both explicitly when they are configured so they
-cannot disagree. A mainnet manifest must carry the broadcast
-evidence (`deployedAt` and every `txHashes` entry) or the consumers refuse to start, so a dry-run
-manifest with predicted addresses can never bind a mainnet build.
+The manifest records the chain, every contract address, the admin addresses, the start block, the
+runtime code hash of each contract, and the deployment transaction hashes. A manifest without
+deployment transaction evidence is rejected at startup, so a build can never point at addresses
+that were only predicted.
 
-## Arc Mainnet (chain 5042)
+## Earlier deployment, no longer maintained
 
-Deployed 16 September 2026, indexed from block 21,141,720. Explorer:
-[explorer.arc.io](https://explorer.arc.io). The contracts are unaudited; the hosted deployment
-runs as a limited pilot with small per-wallet caps.
+The first Arcanum contracts, deployed on 16 September 2026 from block 21,141,720 on chain ID
+`5042`. They are not maintained: the app and the SDKs target Arcanum v2, and the contract
+reference above is for v2. The contracts stay on chain and keep working for the wallets that already use them.
+The [AnomalyOracle](/contracts/anomaly-oracle) and [VendorRegistry](/contracts/vendor-registry) pages describe
+the two that v2 still uses.
 
-| Module | Address |
+| Contract | Address |
 | --- | --- |
-| WalletFactory | `0x7077A28C003D9274d45263b04Ac9cB9a58Ab5342` |
-| PolicyEngine | `0xb74De5aD09a75dea03f5ddD77A25e1Ca11724483` |
-| EscalationManager | `0x2a653D3d90BFA13bE9d8F9eB2Cc87578967128EF` |
-| AnomalyOracle | `0xb2ae97dB77c8fdF8D9CE00743A4B095E4f2AdD8F` |
-| VendorRegistry | `0x722C2f83ca55503Cf3104bABeb3EaA9d676B1469` |
+| WalletFactory | [`0x7077A28C003D9274d45263b04Ac9cB9a58Ab5342`](https://explorer.arc.io/address/0x7077A28C003D9274d45263b04Ac9cB9a58Ab5342) |
+| PolicyEngine | [`0xb74De5aD09a75dea03f5ddD77A25e1Ca11724483`](https://explorer.arc.io/address/0xb74De5aD09a75dea03f5ddD77A25e1Ca11724483) |
+| EscalationManager | [`0x2a653D3d90BFA13bE9d8F9eB2Cc87578967128EF`](https://explorer.arc.io/address/0x2a653D3d90BFA13bE9d8F9eB2Cc87578967128EF) |
+| AnomalyOracle | [`0xb2ae97dB77c8fdF8D9CE00743A4B095E4f2AdD8F`](https://explorer.arc.io/address/0xb2ae97dB77c8fdF8D9CE00743A4B095E4f2AdD8F) |
+| VendorRegistry | [`0x722C2f83ca55503Cf3104bABeb3EaA9d676B1469`](https://explorer.arc.io/address/0x722C2f83ca55503Cf3104bABeb3EaA9d676B1469) |
+| USDC (Arc native) | [`0x3600000000000000000000000000000000000000`](https://explorer.arc.io/address/0x3600000000000000000000000000000000000000) |
 
-## Arc Testnet (chain 5042002)
-
-Deployed 7 September 2026, indexed from block 60,951,839. Explorer:
-[testnet.arcscan.app](https://testnet.arcscan.app).
-
-| Module | Address |
-| --- | --- |
-| WalletFactory | `0xbE1bC48F26e7166D872828d40e82A6407dbD350C` |
-| PolicyEngine | `0x7777ac24A19202E619bF67B92375E714e72033A4` |
-| EscalationManager | `0xb5907700Df79B9030FafDaA48C26AE355512cCcd` |
-| AnomalyOracle | `0x2eae369C3f93ebf5Bbe62FBE6d2CD976977f7AE8` |
-| VendorRegistry | `0xeA4597b02Ea2958A80afc47c417422598b9c548C` |
-
-## Manifest contents
-
-A v2 manifest contains:
-
-- identity: `chainId`, `network`, `deployer`, `protocolAdmin`, `oracleSigner`
-- deterministic deployment input: `create2Salt`
-- indexing boundary: `startBlock`
-- token and modules: `usdc`, `policyEngine`, `escalationManager`, `anomalyOracle`,
-  `vendorRegistry`, `walletFactory`
-- verification evidence: `codeHashes`, `deployedAt`, `compiler`, `evmVersion`, `txHashes`
-
-The Forge deployment writes addresses, principals, salt, start block, and code hashes. After
-broadcast, the operator must finalize the manifest:
-
-```bash
-cd packages/contracts
-node scripts/finalize-manifest.mjs arc-testnet https://rpc.testnet.arc.network
-# or, for mainnet:
-node scripts/finalize-manifest.mjs arc-mainnet https://rpc.mainnet.arc.io
-```
-
-Finalization matches deployment transactions to manifest addresses, checks runtime code hashes
-against the RPC, and adds compiler, EVM, timestamp, and transaction metadata. Commit the
-finalized file before restarting consumers.
-
-Self-hosted indexers load addresses and `startBlock` from this manifest. A missing `startBlock`
-is invalid deployment metadata; consumers must fail rather than silently backfill from genesis.

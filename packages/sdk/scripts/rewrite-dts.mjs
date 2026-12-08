@@ -10,12 +10,18 @@ const targets = [
   ["index.d.ts", ".js"],
   ["chains.d.ts", ".js"],
   ["circle.d.ts", ".js"],
-  ["cctp.d.ts", ".js"],
+  ["wallet.d.ts", ".js"],
   ["index.d.cts", ".cjs"],
   ["chains.d.cts", ".cjs"],
   ["circle.d.cts", ".cjs"],
-  ["cctp.d.cts", ".cjs"],
+  ["wallet.d.cts", ".cjs"],
 ];
+
+// tsup also writes shared declaration chunks with hashed names (wallet-XXXX.d.ts); rewrite those too.
+for (const file of readdirSync(dir)) {
+  const m = /^(?!_arcanum-).+-[A-Za-z0-9_]{6,}\.d\.(ts|cts)$/.exec(file);
+  if (m) targets.push([file, m[1] === "cts" ? ".cjs" : ".js"]);
+}
 
 for (const [name, ext] of targets) {
   const path = join(dir, name);
@@ -41,6 +47,9 @@ const rootManifest = JSON.parse(readFileSync(join(packageDir, "..", "..", "packa
 for (const file of ["README.md", "LICENSE", "CHANGELOG.md"]) {
   copyFileSync(join(packageDir, file), join(dir, file));
 }
+const sharedManifest = JSON.parse(
+  readFileSync(join(packageDir, "..", "shared", "package.json"), "utf8"),
+);
 const publishManifest = {
   name: "arcanum-sdk",
   version: workspaceManifest.version,
@@ -64,12 +73,14 @@ const publishManifest = {
       import: { types: "./circle.d.ts", default: "./circle.js" },
       require: { types: "./circle.d.cts", default: "./circle.cjs" },
     },
-    "./cctp": {
-      import: { types: "./cctp.d.ts", default: "./cctp.js" },
-      require: { types: "./cctp.d.cts", default: "./cctp.cjs" },
+    "./wallet": {
+      import: { types: "./wallet.d.ts", default: "./wallet.js" },
+      require: { types: "./wallet.d.cts", default: "./wallet.cjs" },
     },
     "./package.json": "./package.json",
   },
+  // The bundled receipt types (z.infer) import zod types; the JS bundle already inlines zod itself.
+  dependencies: { zod: sharedManifest.dependencies.zod },
   peerDependencies: workspaceManifest.peerDependencies,
 };
 writeFileSync(join(dir, "package.json"), `${JSON.stringify(publishManifest, null, 2)}\n`);

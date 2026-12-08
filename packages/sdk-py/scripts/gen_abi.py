@@ -9,30 +9,28 @@ ABI_DIR = ROOT / "contracts" / "abis"
 OUTPUT = Path(__file__).resolve().parents[1] / "src" / "arcanum_sdk" / "abi.py"
 
 SELECTIONS = {
-    "GUARDED_WALLET_ABI": (
-        "GuardedWallet.json",
+    "ARCANUM_WALLET_ABI": (
+        "ArcanumWallet.json",
         {
             ("function", name)
             for name in (
-                "agentSigners",
-                "dailySpent",
-                "escalationManager",
-                "executeUSDC",
+                "agentConfig",
+                "agentLimits",
+                "agentSpent",
                 "frozen",
-                "monthlySpent",
-                "policy",
-                "policyEngine",
-                "vendorRegistry",
+                "owner",
+                "pay",
+                "payBatch",
+                "walletSpent",
             )
         }
-        | {("event", "TransferEscalated")}
-        | {("error", "*")},
-    ),
-    "POLICY_ENGINE_ABI": ("PolicyEngine.json", {("function", "evaluate")}),
-    "VENDOR_REGISTRY_ABI": ("VendorRegistry.json", {("function", "getVendorFor")}),
-    "ESCALATION_MANAGER_ABI": (
-        "EscalationManager.json",
-        {("function", "getEscalation"), ("function", "statusOf")},
+        | {
+            ("event", "PaymentExecuted"),
+            ("event", "PaymentEscalated"),
+            ("event", "WalletFrozen"),
+            ("event", "SignaturesRetired"),
+            ("error", "*"),
+        },
     ),
 }
 
@@ -63,7 +61,7 @@ def main() -> None:
         fragment = [entry for entry in source if selected(entry, wanted)]
         sections.extend((f"{constant} = {pprint.pformat(fragment, width=100)}", ""))
     sections.append(f"ERC20_ABI = {pprint.pformat(ERC20_ABI, width=100)}")
-    OUTPUT.write_text("\n".join(sections) + "\n")
+    OUTPUT.write_text("\n".join(sections) + "\n", newline="\n")
 
 
 if __name__ == "__main__":

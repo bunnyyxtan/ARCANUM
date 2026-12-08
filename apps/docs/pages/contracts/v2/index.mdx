@@ -1,0 +1,69 @@
+---
+title: Arcanum v2 contracts
+description: The nine contracts of Arcanum v2 on Arc Mainnet, what each one does and who controls it.
+---
+
+import { Callout } from "../../../components/callout"
+
+# Arcanum v2 contracts
+
+Arcanum v2 is a new generation of the protocol, governed from day one. A 48-hour timelock
+controls every protocol change. Nine contracts make up the set, and every one is verified on
+[explorer.arc.io](https://explorer.arc.io) as an exact source match. Each wallet a user creates
+is another contract, the `ArcanumWallet`, deployed by the factory.
+
+Addresses, deploy blocks and transaction hashes are on [Deployments](/contracts/deployments).
+New to Arcanum? Start with [What is Arcanum](/what-is-arcanum).
+
+## The nine contracts
+
+| Contract | One-line job | Controlled by |
+| --- | --- | --- |
+| [ArcanumFactory](/contracts/v2/factory-and-wallet) | Creates wallets and lists which adapters and modules wallets may use. | The timelock |
+| [TimelockController](/contracts/v2/timelock-controller) | Holds protocol ownership and makes every change wait 48 hours. | Itself (it holds its own admin role) |
+| [VendorRegistry](/contracts/v2/vendor-registry) | Each wallet's vendor allow and block lists. | Each wallet, in its own space |
+| [EscalationCouncil](/contracts/v2/escalation-council) | Holds large payments until a wallet's council decides. | Each wallet's owner, per wallet |
+| [GuardianModule](/contracts/v2/guardian-module) | Per-wallet guardians: freeze, veto, recover. | Each wallet's owner, per wallet |
+| [TransferAuthorizationAdapter](/contracts/v2/transfer-authorization-adapter) | Builds checked EIP-3009 transfer approvals. | No owner |
+| [GatewayBurnIntentAdapter](/contracts/v2/gateway-burn-intent-adapter) | Builds checked Circle Gateway burn intent approvals. | No owner |
+| [AnomalyOracle](/contracts/v2/anomaly-oracle) | Accepts signed risk scores and can freeze a wallet that uses it. | The Safe |
+| [FeeController](/contracts/v2/fee-controller) | The protocol fee, hard-capped at 0.3%. | The timelock (discounts: the Safe) |
+
+## How they fit together
+
+```txt
+Safe (2 of 3) --proposes--> TimelockController --48 hours--> owns ArcanumFactory
+                                                          \-> owns FeeController
+
+ArcanumFactory --creates--> ArcanumWallet --uses--> VendorRegistry
+                                          --uses--> EscalationCouncil
+                                          --uses--> GuardianModule
+                                          --uses--> AnomalyOracle (on by default, the owner can switch it off)
+                                          --uses--> FeeController (reads the fee)
+                                          --uses--> adapters (optional, must be approved)
+```
+
+The factory hands each new wallet four modules by default: the council, the vendor registry,
+the anomaly oracle and the guardian module. It also keeps a list of the adapters and modules a
+wallet may install. A wallet can only install what the factory has approved, and approval is
+set through the timelock.
+
+<Callout type="info">
+The three modules that keep per-wallet state (VendorRegistry, EscalationCouncil, GuardianModule)
+use the caller's address as the key. A wallet can only change its own entries. A wallet owner
+changes them through the wallet's `ownerCall`, which waits for the owner delay when one is on.
+</Callout>
+
+## Shared facts
+
+| Fact | Value |
+| --- | --- |
+| Network | Arc Mainnet, chain ID `5042` |
+| USDC | [`0x3600000000000000000000000000000000000000`](https://explorer.arc.io/address/0x3600000000000000000000000000000000000000) |
+| Deployer | [`0xBd563E04E0290c3Ac1EFd8C57591085c45B88d57`](https://explorer.arc.io/address/0xBd563E04E0290c3Ac1EFd8C57591085c45B88d57) |
+| Safe (timelock proposer and canceller, oracle owner, fee manager and fee recipient) | [`0x4b93cEfa2A953628452Fbc36B9979516Ff96bf3f`](https://explorer.arc.io/address/0x4b93cEfa2A953628452Fbc36B9979516Ff96bf3f) |
+| Anomaly oracle score signer | [`0x84b69e7e9Bf3FcE435043A4B991D15f3F6a779ef`](https://explorer.arc.io/address/0x84b69e7e9Bf3FcE435043A4B991D15f3F6a779ef) |
+| Licence | Apache-2.0 |
+
+Role assignments above were read from the chain on 30 November 2026. Anything that can change,
+such as a signer or a fee setting, is stated with that date on its own page.

@@ -1,41 +1,76 @@
-# Open, non-custodial governance for autonomous AI money on Arc.
+---
+title: Overview
+description: Arcanum gives AI agents governed USDC wallets on Arc. The owner sets the rules onchain, and the wallet contract checks every payment before any USDC moves.
+---
 
-Arcanum is Arc-native protocol infrastructure for teams that want AI agents to hold and move USDC with real onchain guardrails. Operators deploy GuardedWallets, define policy envelopes, approve escalations with their own signers, and observe every event in the Arcanum dashboard and public explorer.
+import { Cards } from "nextra/components"
+import { Callout } from "../components/callout"
 
-```ts
-import { ArcanumClient } from "arcanum-sdk"
-import { ARC_MAINNET_RPC_URL, arcMainnet } from "arcanum-sdk/chains"
-import { privateKeyToAccount } from "viem/accounts"
+# Arcanum
 
-const arc = new ArcanumClient({
-  walletAddress: "0x0000000000000000000000000000000000000001",
-  agentSigner: privateKeyToAccount(process.env.AGENT_PRIVATE_KEY as `0x${string}`),
-  chain: arcMainnet,
-  rpcUrl: process.env.ARC_MAINNET_RPC_URL ?? ARC_MAINNET_RPC_URL,
-})
-```
+Arcanum gives AI agents their own USDC wallets on Arc. You set the rules, and the wallet
+contract checks every payment against them before any USDC moves.
 
-The example targets Arc Mainnet, where the hosted product runs and wallets hold
-real USDC; the contracts are unaudited, so keep pilot caps small. For
-development, import `arcTestnet` and `ARC_TESTNET_RPC_URL` instead. Never
-hard-code private keys or commit `.env` files; production operators should use
-managed signer infrastructure or user-controlled wallets.
-
-## Built for Arc builders
-
-- DAO treasuries can give keeper agents explicit USDC envelopes.
-- DeFi protocols can run liquidator and rebalancer agents with enforced caps.
-- DePIN networks can let agents subcontract compute and data through vendor allowlists.
-- Onchain agent builders can add spend governance without giving a server custody.
-
-<div className="callout green">
-Arcanum's protocol (contracts, SDKs and the receipt verifier) is open source for audit, and it is designed to remain verifiable even when every hosted service is offline.
-</div>
+Each wallet is a contract that you own. Arcanum never holds your funds, and no Arcanum address
+can move money out of a wallet.
 
 ## Start here
 
-1. [Open the hosted app on Arc Mainnet](https://thearcanum.in)
-2. [Run the 10-minute TreasuryRebalancer tutorial](/getting-started)
-3. [Read the architecture commitments](/architecture)
-4. [Read the contracts reference](/contracts)
-5. [Integrate the TypeScript SDK](/sdk/typescript)
+<Cards>
+  <Cards.Card title="Set up a wallet in the console" href="/getting-started" arrow />
+  <Cards.Card title="Connect your agent" href="/sdk/quickstart" arrow />
+</Cards>
+
+- **Owners and teams** create wallets, set limits and approve payments in the console at
+  [thearcanum.in](https://thearcanum.in). No code is needed. Start with
+  [Get started](/getting-started).
+- **Developers** connect the agent that spends from the wallet with the TypeScript or Python
+  SDK. Start with the [Agent quickstart](/sdk/quickstart).
+- **Reviewers and auditors** read [How it works](/architecture), the
+  [Security model](/security) and [Admin and governance](/governance).
+
+## How a payment is decided
+
+The agent asks its wallet to pay a recipient an amount. In the same transaction, the contract
+compares the payment with the wallet's rules: its per payment, daily and monthly limits, the
+agent's own limits, the vendor list and the spending categories. Then it decides:
+
+| Outcome | What happens |
+| --- | --- |
+| Allow | The USDC moves in the same transaction. |
+| Escalate | The payment is held until enough members of the owner's council approve it. |
+| Deny | The transaction reverts. No USDC moves. |
+| Freeze | The wallet stops all payments until the owner reviews it. |
+
+The console and the SDKs only read the chain and submit transactions. Neither can override a
+decision.
+
+## What protects a wallet
+
+- **Limits** per payment, per day and per month, for the wallet and for each agent.
+- **Vendors**: an allowed and blocked list, with categories and caps per vendor.
+- **An approvals council** for payments above a line you choose, approved from the console or a
+  link.
+- **Guardians** who can freeze the wallet and recover it if the owner key is lost.
+- **An owner delay** that makes every loosening change wait in public before it takes effect.
+- **Signed receipts** that agents can request before they pay: a record of the policy's decision,
+  signed by the Arcanum receipt issuer, which anyone can check at
+  [thearcanum.in/verify](https://thearcanum.in/verify).
+
+## Network and status
+
+- **Network:** Arc Mainnet, chain 5042. Arcanum has run on mainnet since 16 September 2026. The
+  current governed contracts were deployed on 29 November 2026; see
+  [Deployments](/contracts/deployments).
+- **Token:** native Arc USDC. Network fees on Arc are also paid in USDC.
+- **Protocol fee:** off at launch. The contracts cap it at 0.3% of a payment, and it can only be
+  changed through the 48-hour timelock; see [FeeController](/contracts/v2/fee-controller).
+- **SDKs:** `arcanum-sdk` 4.0.0 on npm and PyPI.
+- **Source:** contracts, SDKs and these docs are public on
+  [GitHub](https://github.com/bunnyyxtan/ARCANUM).
+- **Live status:** [status.thearcanum.in](https://status.thearcanum.in).
+
+<Callout type="warning">
+The contracts are covered by Foundry unit, fuzz, invariant and attack tests, but have not had an
+external audit. Keep wallet limits small.
+</Callout>

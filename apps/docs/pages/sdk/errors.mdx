@@ -1,0 +1,96 @@
+---
+title: Errors and reason codes
+description: Every error the Arcanum SDK throws, every reason the wallet gives for refusing a payment, and what to do about each one.
+---
+
+import { Callout } from "../../components/callout"
+
+# Errors and reason codes
+
+A governed wallet answers every payment request with a **verdict**: allow, escalate (hold for the
+council), deny or freeze. When the answer is not "allow", it also gives a **reason**. The SDK turns
+that into an error you can handle.
+
+There are two families, and they mean opposite things:
+
+- An **`ArcanumError`** means the wallet refused or held the payment. Nothing was paid. The rules
+  worked as set.
+- A **`TransactionRecoveryError`** means the SDK sent a transaction and could not confirm what
+  happened. **The payment may have gone through.**
+
+## Reason codes
+
+A reason tells you which rule applied. Rules are checked in a fixed order and the first one that
+applies wins. See [Policies](/concepts/policies#the-order-of-checks) for the order.
+
+| Reason | Verdict | What it means | What to do |
+| --- | --- | --- | --- |
+| `AGENT_INACTIVE` | deny | This key is not an active agent of the wallet right now. | The owner adds the agent, or checks its start and end time. |
+| `TOKEN_DISABLED` | deny | USDC payments are not turned on for this wallet. | The owner turns USDC payments on. |
+| `BLOCKED_VENDOR` | deny, or freeze | The recipient is on the blocked list. With **Freeze on a blocked vendor** on, the wallet freezes. | Do not pay this recipient. If the wallet froze, the owner decides when to unfreeze. |
+| `ALLOWLIST_REQUIRED` | deny | The wallet or this agent only pays approved vendors, and the recipient is not approved. | The owner approves the vendor, or you pay a different one. |
+| `CATEGORY_DISABLED` | deny | The recipient's category is not allowed for this agent. | The owner changes the agent's categories. |
+| `PER_TX_CAP` | deny | The payment is above the per payment limit of the wallet or of this agent. | Send a smaller payment, or ask the owner to raise the limit. |
+| `PER_VENDOR_CAP` | deny | The payment is above this vendor's own per payment cap. | Send a smaller payment, or ask the owner to change the vendor's cap. |
+| `WALLET_DAILY_CAP` | deny | The wallet would spend more than its daily limit. | Wait for the 24 hour window to move, or ask the owner to raise the limit. |
+| `WALLET_MONTHLY_CAP` | deny | The wallet would spend more than its monthly limit. | Wait for the 30 day window to move, or ask the owner to raise the limit. |
+| `AGENT_DAILY_CAP` | deny | This agent would spend more than its own daily limit. | Wait, or ask the owner to raise the agent's limit. |
+| `AGENT_MONTHLY_CAP` | deny | This agent would spend more than its own monthly limit. | Wait, or ask the owner to raise the agent's limit. |
+| `ESCALATION_THRESHOLD` | escalate | The payment is above **Council above**, so it waits for the council. | Wait for the council to approve or reject. A payment nobody decides expires and pays nothing. |
+| `NO_COUNCIL` | escalate | The payment needs the council, but the wallet has no council. The SDK throws this as `EscalationRequiredError`. | The owner sets up a council. |
+| `NOT_AGENT` | deny | The key that signed is not an agent of this wallet. | Use the agent key the owner added. |
+| `HOOK` | any | A module on the wallet raised the verdict. | Ask the owner which module applies. |
+
+The windows are rolling: "daily" is the last 24 hours and "monthly" is the last 30 days.
+
+## SDK errors
+
+A refused payment is thrown before any gas is spent.
+
+| Error | Code | Meaning | What to do |
+| --- | --- | --- | --- |
+| `PolicyDeniedError` | `POLICY_DENIED` | A rule refused the payment. `reason` says which one. | Read `error.reason` and the table above. Do not retry the same payment unchanged. |
+| `EscalationRequiredError` | `ESCALATION_REQUIRED` | The payment needs council approval. | Wait. The owner and council see it under **Approvals**. |
+| `WalletFrozenError` | `WALLET_FROZEN` | The wallet is frozen. Nothing can be paid. | Stop sending. The owner or a guardian decides when to unfreeze. |
+| `AgentNotAuthorizedError` | `AGENT_NOT_AUTHORIZED` | The signing key is not an active agent of this wallet. | Check you use the right key and wallet. The owner may need to add the agent. |
+| `InsufficientUSDCError` | `INSUFFICIENT_USDC` | The wallet does not hold enough USDC for the payment and any fee. | Fund the wallet, or send a smaller payment. |
+| `TransferRevertedError` | `TRANSFER_REVERTED` | The transaction was sent and reverted onchain. `customErrorName` says why when the contract gave a reason. | Look the transaction up on the explorer before you try again. |
+| `ArcanumError` | `AGENT_SIGNER_REQUIRED` | The action needs a signing key, and the client has none. | Create `ArcanumWalletClient` with `agentSigner`. |
+| `ArcanumError` | `RECEIPT_UNVERIFIED` | The receipt failed verification against the published issuer keys. | Do not pay. Request the receipt again, and report it if it keeps failing. |
+| `ArcanumError` | `RECEIPT_MISMATCH` | The receipt describes a different payment than the one requested. | Do not pay. Request a fresh receipt for this payment. |
+
+All of these extend `ArcanumError`, which has `code`, `verdict` and `reason`. Receipt requests the
+service refuses throw `ReceiptRequestError`, with the HTTP `status` and a `code`. See
+[Receipts](/concepts/receipts).
+
+## When the outcome is unknown
+
+`TransactionRecoveryError` is deliberately **not** an `ArcanumError`. "Unknown" is not the same as
+"denied". The error carries `txHash` and a `code`.
+
+<Callout type="warning">
+Never retry automatically, and never retry with a new reference. The first transaction may have
+paid. Find out what happened to `txHash` first.
+</Callout>
+
+| Code | What happened |
+| --- | --- |
+| `CONFIRMATION_UNAVAILABLE` | The transaction was sent, but the SDK could not confirm it, for example because the RPC dropped. |
+| `OUTCOME_MISSING` | The transaction was mined, but its receipt has no payment event. |
+| `OUTCOME_INCONSISTENT` | The transaction was mined, but it holds a different number of payments than the SDK sent. |
+
+The error type also defines `SUBMISSION_PERSISTENCE_FAILED` and `OUTCOME_AMBIGUOUS`. Treat every
+code the same way:
+
+1. Take `error.txHash`.
+2. Look it up on the [explorer](https://explorer.arc.io) or through your RPC.
+3. Only when you know it did not pay, make a new payment.
+
+The Python SDK raises the same `TransactionRecoveryError`, with the hash in `tx_hash`. See
+[Python SDK](/sdk/python).
+
+## Next steps
+
+- [TypeScript SDK](/sdk/typescript) for how to pay and read the wallet.
+- [Policies](/concepts/policies) for every rule and the order of checks.
+- [Security model](/security) for what to do if a key is lost.

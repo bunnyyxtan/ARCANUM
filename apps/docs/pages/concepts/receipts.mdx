@@ -1,17 +1,49 @@
+---
+title: Receipts
+description: Signed records of what the policy decided about a payment, verifiable by anyone.
+---
+
 # Receipts
 
-A payment decision receipt is what the policy said about one agent-signed payment intent, at one pinned Arc block, before anything was sent. The Arcanum issuer signs it; anyone can verify it offline against the published issuer registry.
+A **payment decision receipt** is a signed record of what a wallet's policy said about one
+payment request, checked against one specific Arc block, before anything was sent.
+
+Receipts are useful when you need proof for an audit or a customer: what the agent asked
+for, what the rules said, and what actually happened onchain.
+
+## What a receipt contains
+
+- The payment request: wallet, recipient, amount and purpose.
+- The decision: allow, escalate, deny or freeze.
+- The Arc block the decision was checked against.
+- A signature from the Arcanum receipt issuer.
+
+## Getting and checking a receipt
 
 ```ts
+import { verifyPaymentReceipt } from "arcanum-sdk"
+
 const { receipt } = await arc.requestPaymentReceipt(intent)
-console.log(receipt.receipt.decision.verdict) // allow | escalate | deny | freeze
+console.log(receipt.receipt.decision.verdict) // "allow" | "escalate" | "deny" | "freeze"
 
 const check = await verifyPaymentReceipt(receipt)
-console.log(check.ok, check.issuer.status, check.request.status)
+console.log(check.ok)
 ```
 
-A receipt is a record of a preflight, not an authorization. The contract decides again at execution time. `executePaymentIntentWithReceipt` puts the receipt id into the `executeUSDC` calldata and links the transaction back to the receipt afterwards, so the decision and what the chain did about it sit side by side, including the cases where they disagree.
+Anyone can verify a receipt against the published list of issuer keys, without trusting
+Arcanum's servers.
 
-Denied intents never reach the chain, so the receipt is the only durable record of a denial.
+Receipts are issued for wallets created in the [console](/console), which belong to a
+workspace. For a wallet deployed straight from code, the request is refused with
+`WALLET_NOT_REGISTERED`, and the agent requesting a receipt must be an active agent of the
+wallet.
 
-The full format, trust model and limitations are in the repository's `docs/PAYMENT-RECEIPTS.md`.
+## Receipts and real payments
+
+A receipt is a record of a check, not permission to pay. The contract decides again when the
+payment is sent. `executePaymentIntentWithReceipt` sends the payment and links the
+transaction to the receipt, so you can see the decision and the onchain result side by side,
+including the rare case where they differ.
+
+A denied request never reaches the chain, so its receipt is the only lasting record of the
+denial.

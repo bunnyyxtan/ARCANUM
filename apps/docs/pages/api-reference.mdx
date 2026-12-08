@@ -1,20 +1,44 @@
-# API Reference
+---
+title: API reference
+description: The read API behind the hosted app, and the REST endpoints for payment receipts.
+---
 
-The tRPC API serves indexed observability data. It never signs or broadcasts user transactions.
+# API reference
 
-Procedure groups:
+The Arcanum API serves the data the hosted app shows: wallets, payments, approvals and
+events indexed from Arc. It **never signs or sends transactions**. The app builds each change
+as a transaction in your browser and you sign it in your wallet.
 
-- `auth`: SIWE session helpers.
-- `org`: current organization and members.
-- `wallets`: GuardedWallet records, policies, and agents.
-- `agents`: agent detail, transfers, and anomalies.
-- `transfers`: filtered ledger records.
-- `escalations`: queue reads plus unsigned approve/reject calldata preparation.
-- `vendors`: registry reads plus unsigned vendor mutation preparation.
-- `policies`: unsigned policy-update preparation and tx recording.
-- `anomalies`: anomaly reads and acknowledgment state.
-- `events`: indexed event stream.
-- `analytics`: posture, value governed, active agents, threats blocked, and pending escalations.
-- `receipts`: payment decision receipt issuance, evidence linkage, history and the issuer registry. Issuance and evidence are also served over REST at `POST /api/receipts`, `POST /api/receipts/{id}/evidence`, `POST /api/receipts/verify` and `GET /api/receipts/issuers` for agent runtimes.
+Agents do not need the API to pay; the [SDKs](/sdk/typescript) talk to Arc directly.
 
-Every protected procedure derives `tenantId` from the SIWE session. Inputs never choose tenant scope.
+## Access
+
+Every protected request uses a Sign-In with Ethereum (SIWE) session. Your workspace is
+taken from the session, never from the request, so a request cannot read another
+workspace's data.
+
+## Areas
+
+| Area | What it covers |
+| --- | --- |
+| `org` | Your workspace, its members and your display name. |
+| `wallets` | Registering a wallet with your workspace and its public badge. |
+| `protocol` | What the indexer read from Arc: wallets, agents and their limits, vendors, payments, held payments, queued owner changes and activity. |
+| `receipts` | Payment decision receipts. |
+| `paymentIntents` | A read-only check of a signed payment intent against a wallet's rules. |
+| `health` | Whether the API and its data are reachable. |
+
+Sign-in itself is not part of these areas: it uses the `/api/auth/*` routes.
+
+## Receipt endpoints
+
+Agent runtimes can use these REST endpoints directly:
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/receipts` | Request a receipt for a payment intent. |
+| `POST` | `/api/receipts/{id}/evidence` | Link a transaction to a receipt. |
+| `POST` | `/api/receipts/verify` | Verify a receipt. |
+| `GET` | `/api/receipts/issuers` | List the receipt issuer keys. |
+
+See [Receipts](/concepts/receipts) for what a receipt contains.

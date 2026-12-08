@@ -1,40 +1,30 @@
 from .chains import (
     ARC_MAINNET_USDC_ADDRESS,
-    ARC_TESTNET_USDC_ADDRESS,
     arc_mainnet,
-    arc_testnet,
-    resolve_chain,
 )
-from .client import ArcanumClient, AsyncArcanumClient
 from .errors import (
     AgentNotAuthorizedError,
     ArcanumError,
     EscalationRequiredError,
     InsufficientUSDCError,
     PolicyDeniedError,
+    TransactionRecoveryError,
     TransferRevertedError,
     WalletFrozenError,
 )
-from .types import Escalation, ExecuteUSDCResult, PolicyEnvelope, SimulationResult, VendorInfo
+from .wallet import ArcanumWalletClient, WalletPayResult
 
 __all__ = [
     "ARC_MAINNET_USDC_ADDRESS",
-    "ARC_TESTNET_USDC_ADDRESS",
     "AgentNotAuthorizedError",
-    "ArcanumClient",
     "ArcanumError",
-    "AsyncArcanumClient",
-    "Escalation",
+    "ArcanumWalletClient",
     "EscalationRequiredError",
-    "ExecuteUSDCResult",
     "InsufficientUSDCError",
     "PolicyDeniedError",
-    "PolicyEnvelope",
-    "SimulationResult",
+    "TransactionRecoveryError",
     "TransferRevertedError",
-    "VendorInfo",
     "WalletFrozenError",
+    "WalletPayResult",
     "arc_mainnet",
-    "arc_testnet",
-    "resolve_chain",
 ]

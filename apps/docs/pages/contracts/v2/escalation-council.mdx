@@ -1,0 +1,121 @@
+---
+title: EscalationCouncil
+description: Holds large payments until a wallet's council approves them, with approve and reject votes.
+---
+
+# EscalationCouncil
+
+| | |
+| --- | --- |
+| Address | [`0xe8a62D218135312609De498703BDDd21dF3Fe91b`](https://explorer.arc.io/address/0xe8a62D218135312609De498703BDDd21dF3Fe91b?tab=contract) |
+| Deploy block | 33,804,796 |
+| Controlled by | No owner. Each wallet configures its own council. |
+
+## In plain English
+
+You pick a line, for example 500 USDC. A payment above it does not go out. It is held, and the
+people on your council decide. Each member votes once: approve or reject. When enough approve, the
+wallet pays, after checking every rule again. If too many reject, the payment is closed. No money
+moves while a payment waits, and it does not count against any limit until it is released.
+
+## How the council works
+
+- **Setting it up:** the wallet's owner calls `configureWallet(members, threshold, expirySeconds)`
+  through the wallet's `ownerCall`, so it waits for the owner delay when one is on. A wallet also
+  needs a non-zero escalation line on its token settings, below the per-payment limit.
+- **Holding:** when the wallet's rules say ESCALATE, the wallet calls `hold`. The council records
+  the payment, its expiry and the council as it stands now (its version).
+- **Approving:** each member calls `approve(id)`. When approvals reach the threshold, the council
+  tells the wallet to release. The wallet re-checks every rule except the escalation line itself.
+  If a rule now denies it, the hold settles as DENIED.
+- **Rejecting:** each member can instead call `reject(id)`. The hold closes as REJECTED once
+  rejections reach `members - threshold + 1`, the point where approval can no longer reach the
+  threshold. With a 2-of-3 council that is 2 rejections. If the threshold equals the number of
+  members, a single rejection closes it. Fewer rejections leave it open for the others to approve.
+- **One vote each:** a member who has approved or rejected cannot vote again (`AlreadySigned`).
+- **Cancelling:** the wallet's owner can cancel a pending hold with `cancelEscalation`.
+- **Expiry:** after the expiry anyone can call `sweepExpired`, and a late vote settles the hold as
+  EXPIRED instead of counting.
+- **Council changes:** if the council is reconfigured while a payment waits, that payment is
+  voided. See [Changing the council voids held payments](#changing-the-council-voids-held-payments).
+
+## Changing the council voids held payments
+
+Every call to `configureWallet` starts a new council version, even if the member list is the
+same. A held payment is tied to the version it was held under. After the switch, that payment can
+no longer be approved or rejected by anyone.
+
+What happens on chain:
+
+1. The hold stays `PENDING` until somebody touches it. Nothing changes at the moment of the switch.
+2. The first call to `approve` or `reject` for that hold, from any address, settles it as
+   `INVALIDATED` and emits `EscalationSettled`. The check runs before the membership check, so it
+   does not matter whether the caller is on the old council, the new council or neither.
+3. That call **succeeds** and releases nothing. It does not revert, no vote is recorded, and the
+   payment is not paid. A successful transaction here is not a successful payment. Look for
+   `EscalationSettled` with status `INVALIDATED`, not for the transaction status.
+4. Once it is `INVALIDATED` the hold is closed. `approve`, `reject` and `cancel` revert with
+   `EscalationNotPending`.
+
+No funds are at risk. A hold never moves money out of the wallet, and it does not count against
+any limit until it is released.
+
+Expiry works the same way. A hold past its expiry settles as `EXPIRED` the first time `approve`
+or `reject` touches it, and `sweepExpired` does it without a vote. When both apply, expiry wins:
+the stale check looks at the expiry first.
+
+**What the owner should do before changing the council**
+
+1. Let every pending hold be approved or rejected, or cancel it with the wallet's
+   `cancelEscalation`. Cancelling works while the hold is still `PENDING`, including after the
+   switch if nobody has touched it yet.
+2. Change the council.
+3. Have the agent ask for the payment again. The new hold is bound to the new council, which can
+   approve it normally.
+
+Reject votes already cast do not carry over either. They belong to the old version.
+
+## Statuses
+
+`PENDING`, `EXECUTED`, `DENIED`, `REJECTED`, `CANCELLED`, `EXPIRED`, `INVALIDATED`.
+
+## Key functions
+
+```solidity
+function configureWallet(address[] calldata council, uint8 threshold, uint64 expirySeconds) external;
+function hold(address agent, address token, address to, uint256 amount, bytes32 memo) external returns (bytes32);
+function approve(bytes32 escalationId) external;
+function reject(bytes32 escalationId) external;
+function cancel(bytes32 escalationId) external;       // the wallet only
+function sweepExpired(bytes32 escalationId) external;  // anyone, after expiry
+function getEscalation(bytes32 escalationId) external view returns (Escalation memory);
+function councilOf(address wallet) external view returns (address[] memory, uint8, uint64);
+function isMember(address wallet, address account) external view returns (bool);
+```
+
+## Events
+
+```txt
+CouncilConfigured(wallet, version, council, threshold, expiry)
+EscalationHeld(escalationId, wallet, agent, token, to, amount, expiresAt)
+EscalationApproved(escalationId, member, count)
+EscalationRejectVoted(escalationId, member, count)
+EscalationSettled(escalationId, status, reason)
+```
+
+## Limits and errors
+
+| Rule | Value or error |
+| --- | --- |
+| Council size | 1 to 16 members (`InvalidCouncil`) |
+| Threshold | 1 up to the number of members (`InvalidThreshold`) |
+| Expiry | Above 0 and at most 30 days (`InvalidExpiry`) |
+| Members | Not zero, not the wallet, no duplicates (`InvalidCouncil`) |
+| Who votes | Council members of the version the hold opened under (`NotCouncil`) |
+| Already voted | `AlreadySigned` |
+| Closed holds | `EscalationNotPending`, `EscalationMissing` |
+| Early sweep | `EscalationNotExpired` |
+| No council set | A payment above the line is refused as a normal denial (`PaymentDenied`, reason `ESCALATION_THRESHOLD`) |
+
+A final approval that the wallet cannot pay, for example because the wallet is frozen or the
+balance is too low, reverts and the hold stays open for a later try.

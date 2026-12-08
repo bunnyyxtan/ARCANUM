@@ -84,7 +84,7 @@ describe("verifyPaymentReceipt", () => {
     const envelope = await signedTestReceipt();
     const otherChain = { ...testIssuer, chainId: 1 };
     const result = await verifyPaymentReceipt(envelope, { issuers: [otherChain] });
-    expect(result.issuer).toMatchObject({ status: "issuer_chain_mismatch", chainId: 5042002 });
+    expect(result.issuer).toMatchObject({ status: "issuer_chain_mismatch", chainId: 5042 });
   });
 
   it("detects a request whose agent signature does not match its fields", async () => {

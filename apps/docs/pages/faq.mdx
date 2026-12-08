@@ -1,0 +1,118 @@
+---
+title: FAQ
+description: Short answers to the questions people ask first about Arcanum, from custody and fees to what happens when something goes wrong.
+---
+
+import { Callout } from "../components/callout"
+
+# FAQ
+
+Short answers, with a link to the page that has the detail.
+
+## The basics
+
+### What is Arcanum?
+
+Arcanum gives an AI agent a USDC wallet on Arc with rules the owner sets. The wallet contract
+checks every payment against those rules before any money moves. See
+[What is Arcanum](/what-is-arcanum).
+
+### Does Arcanum hold my money or my keys?
+
+No. The wallet is a contract that you own. Arcanum holds no key to it, and the console can only
+send what your own wallet signs. See [Get started](/getting-started).
+
+### Is this real money?
+
+Yes. Arcanum runs on Arc Mainnet, so every payment moves real USDC. Start with small limits and a
+small balance.
+
+### Has Arcanum been audited?
+
+Not by an outside firm. The contracts have unit, fuzz and invariant tests and static analysis, but
+no external audit has been published. Keep wallet limits small. See
+[Security model](/security).
+
+## Using it
+
+### What do I need to start?
+
+A browser wallet such as MetaMask or Rabby, a little USDC on Arc, and your agent's address. See
+[Get started](/getting-started).
+
+### How does my agent pay?
+
+The agent signs its own payments with its own key, using the [TypeScript SDK](/sdk/typescript) or
+the [Python SDK](/sdk/python). The agent never needs the Arcanum API to pay. See the
+[agent quickstart](/sdk/quickstart).
+
+### What happens to a payment above my council line?
+
+It is held. The council members approve or reject it, and when enough approve, the USDC moves.
+A held payment that nobody decides in time expires and pays nothing. See
+[Escalations](/concepts/escalations).
+
+### What happens when a payment is refused?
+
+Nothing moves, and the agent gets a reason such as `PER_TX_CAP`. See
+[Errors and reason codes](/sdk/errors).
+
+### My agent got "outcome unknown". Should it retry?
+
+No. The payment may already have gone through. Look up the transaction hash first, and pay again
+only when you know it did not. See
+[Errors and reason codes](/sdk/errors#when-the-outcome-is-unknown).
+
+## Costs
+
+### What does it cost?
+
+Creating a wallet costs a small network fee. On Arc the network fee is paid in USDC, and your
+wallet shows the exact amount before you sign.
+Arcanum's own protocol fee is off at launch. The contracts cap it at 0.3% of a payment, and any
+change to it waits 48 hours in public before it can run. See [Admin and governance](/governance).
+
+## When something goes wrong
+
+### What if my agent's key is stolen?
+
+The thief can only spend inside the limits you set. Remove the agent with the owner key, and the
+key stops working. See [Security model](/security).
+
+### What if I lose my owner key?
+
+Your guardians can vote to move the wallet to a new owner. After the recovery delay, anyone can run
+it. Until then the owner and one guardian together can cancel it. See
+[Using the console](/console#recover-a-wallet).
+
+### Who can freeze my wallet?
+
+You, and any single guardian. A freeze stops every agent payment and never moves funds. Only the
+owner can unfreeze, and unfreezing usually waits out the owner delay. See [Using the console](/console#freeze-and-unfreeze).
+
+### What if Arcanum's servers go down?
+
+The contracts keep enforcing the same rules, and your agent can keep paying through the SDK.
+Balances and rules stay on Arc. The console may show old data until the app is back. Check
+[status.thearcanum.in](https://status.thearcanum.in).
+
+### Who can change the protocol, and can they touch my wallet?
+
+Changes to the factory and the fee controller wait 48 hours in public. None of them can move funds
+out of your wallet or change its limits. See [Admin and governance](/governance).
+
+## Data and reporting
+
+### What data does Arcanum keep?
+
+You sign in with a wallet, not an account, and there is no email or password. See the
+[privacy policy](https://thearcanum.in/privacy).
+
+### How do I report a security problem?
+
+Privately, never in a public issue. Email
+[security@thearcanum.in](mailto:security@thearcanum.in). See [Bug bounty](/security/bug-bounty).
+
+<Callout type="info">
+Something not covered here? Ask in the [community](/community).
+</Callout>

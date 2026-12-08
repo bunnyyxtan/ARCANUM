@@ -1,0 +1,72 @@
+---
+title: VendorRegistry
+description: Each wallet's own vendor allow list and block list, with categories and per-vendor caps.
+---
+
+# VendorRegistry
+
+| | |
+| --- | --- |
+| Address | [`0x8F7a734Aa6C8f7e9eEd6e4568b4153F4Eb8a209f`](https://explorer.arc.io/address/0x8F7a734Aa6C8f7e9eEd6e4568b4153F4Eb8a209f?tab=contract) |
+| Deploy block | 33,804,778 |
+| Controlled by | No owner. Each wallet writes only to its own entries. |
+
+## In plain English
+
+The registry is a shared address book. Every wallet gets a separate page in it, keyed by the
+wallet's own address. A vendor is just an address your agents may pay. You can list a vendor as
+allowed, label it with a category, cap how much any single payment to it may be, or block it.
+
+## How the wallet uses it
+
+On every agent payment the wallet looks up the recipient in its own page:
+
+- **Blocked:** refused (`BLOCKED_VENDOR`), or the wallet freezes if `freezeOnBlockedVendor` is on.
+- **Not listed, and the allowlist is required** (wallet-wide switch or the agent's own
+  allowlist-only flag): refused (`ALLOWLIST_REQUIRED`).
+- **Listed:** its category must be one the agent is allowed (`CATEGORY_DISABLED`), and the payment
+  must not exceed the per-vendor cap if one is set (`PER_VENDOR_CAP`). A cap of 0 means no cap.
+- **Not listed, allowlist not required:** the other rules apply, and the vendor can be paid.
+
+## Categories
+
+| Value | Category |
+| --- | --- |
+| 0 | API |
+| 1 | Compute |
+| 2 | Data |
+| 3 | Subcontracting |
+| 4 | Other |
+
+An agent's configuration holds a bitmask of the categories it may pay.
+
+## Key functions
+
+```solidity
+function addVendor(address vendor, uint8 category, uint256 perVendorCap, bytes32 metadataHash) external;
+function blockVendor(address vendor) external;
+function removeVendor(address vendor) external;
+function isAllowedFor(address wallet, address vendor) external view returns (bool);
+function isBlockedFor(address wallet, address vendor) external view returns (bool);
+function getVendorFor(address wallet, address vendor) external view returns (Vendor memory);
+```
+
+The `msg.sender` is the namespace. A wallet's owner reaches `addVendor` and `removeVendor`
+through the wallet's `ownerCall`, which waits for the owner delay when one is on. Blocking goes
+through the wallet's `blockVendor`, which is always immediate for the owner.
+
+`metadataHash` is a 32-byte value the owner chooses, for example the hash of a note about the vendor.
+
+## Events
+
+```txt
+VendorAdded(wallet, vendor, category, perVendorCap, metadataHash)
+VendorBlocked(wallet, vendor)
+VendorRemoved(wallet, vendor)
+```
+
+## Limits and errors
+
+- `ZeroAddress`: the vendor address is zero.
+- `InvalidCategory`: the category is above 4.
+- Blocking a vendor also clears its allowed flag, and adding a vendor again clears a block.
