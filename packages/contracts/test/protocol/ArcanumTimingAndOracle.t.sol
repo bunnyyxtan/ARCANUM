@@ -8,9 +8,9 @@ import { ArcanumWallet } from "../../src/protocol/ArcanumWallet.sol";
 import { GuardianModule } from "../../src/protocol/GuardianModule.sol";
 import { ArcanumBase } from "./ArcanumBase.sol";
 
-/// @notice PoCs for the two findings the shipped tests miss: the same-block tie at the end of the
-///         guardian reaction margin, and the compromised-oracle-signer freeze loop.
-contract ArcanumAuditRound2Test is ArcanumBase {
+/// @notice Edge cases: the same-block tie at the end of the guardian reaction margin, and the
+///         compromised-oracle-signer freeze loop.
+contract ArcanumTimingAndOracleTest is ArcanumBase {
     address internal thief = address(0xBAD1);
     address internal newOwner = address(0xC0FFEE);
     uint256 internal constant RECOVERY = 3 days;
@@ -111,7 +111,7 @@ contract ArcanumAuditRound2Test is ArcanumBase {
         wallet.rotateModule(oracleKey_, address(0));
 
         // The signer tries to freeze again at once, and again after every unfreeze: the oracle's
-        // per-wallet cooldown refuses (changed from the audit's expectation that it succeeds).
+        // per-wallet cooldown refuses.
         uint256 deadline = block.timestamp + 1 hours;
         oracle.submitScore(address(wallet), 900, deadline, _signScore(900, deadline));
         vm.expectRevert(AnomalyOracle.FreezeCooldown.selector);

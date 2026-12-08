@@ -2,5727 +2,5727 @@
 
 export const AnomalyOracleAbi = [
   {
-    type: "constructor",
-    inputs: [
+    "type": "constructor",
+    "inputs": [
       {
-        name: "owner_",
-        type: "address",
-        internalType: "address",
+        "name": "owner_",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "oracleSigner_",
-        type: "address",
-        internalType: "address",
+        "name": "oracleSigner_",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "maxScoreAge_",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "maxScoreAge_",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "nonpayable",
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "FREEZE_COOLDOWN",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "FREEZE_COOLDOWN",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "acceptOwnership",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "type": "function",
+    "name": "acceptOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "lastFreezeAt",
-    inputs: [
+    "type": "function",
+    "name": "lastFreezeAt",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "timestamp",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "timestamp",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "latestScoreAt",
-    inputs: [
+    "type": "function",
+    "name": "latestScoreAt",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "timestamp",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "timestamp",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "latestSigmaBps",
-    inputs: [
+    "type": "function",
+    "name": "latestSigmaBps",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "sigmaBps",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "sigmaBps",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "maxScoreAge",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "maxScoreAge",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "oracleSigner",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "oracleSigner",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "owner",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "owner",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "pendingOwner",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "pendingOwner",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "renounceOwnership",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "type": "function",
+    "name": "renounceOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "scoreNonce",
-    inputs: [
+    "type": "function",
+    "name": "scoreNonce",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "nonce",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "nonce",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "setMaxScoreAge",
-    inputs: [
+    "type": "function",
+    "name": "setMaxScoreAge",
+    "inputs": [
       {
-        name: "maxScoreAge_",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "maxScoreAge_",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "setSigner",
-    inputs: [
+    "type": "function",
+    "name": "setSigner",
+    "inputs": [
       {
-        name: "newSigner",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "newSigner",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "submitScore",
-    inputs: [
+    "type": "function",
+    "name": "submitScore",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "sigmaBps",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "sigmaBps",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "deadline",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "deadline",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "signature",
-        type: "bytes",
-        internalType: "bytes",
-      },
+        "name": "signature",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "transferOwnership",
-    inputs: [
+    "type": "function",
+    "name": "transferOwnership",
+    "inputs": [
       {
-        name: "newOwner",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "triggerFreeze",
-    inputs: [
+    "type": "function",
+    "name": "triggerFreeze",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "reason",
-        type: "bytes",
-        internalType: "bytes",
-      },
+        "name": "reason",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "event",
-    name: "AnomalyScoreSubmitted",
-    inputs: [
+    "type": "event",
+    "name": "AnomalyScoreSubmitted",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "sigmaBps",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
+        "name": "sigmaBps",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
       },
       {
-        name: "timestamp",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "timestamp",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "MaxScoreAgeUpdated",
-    inputs: [
+    "type": "event",
+    "name": "MaxScoreAgeUpdated",
+    "inputs": [
       {
-        name: "maxScoreAgeSeconds",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "maxScoreAgeSeconds",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "OracleSignerRotated",
-    inputs: [
+    "type": "event",
+    "name": "OracleSignerRotated",
+    "inputs": [
       {
-        name: "previousSigner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "previousSigner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "newSigner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "newSigner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "OwnershipTransferStarted",
-    inputs: [
+    "type": "event",
+    "name": "OwnershipTransferStarted",
+    "inputs": [
       {
-        name: "previousOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "newOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "OwnershipTransferred",
-    inputs: [
+    "type": "event",
+    "name": "OwnershipTransferred",
+    "inputs": [
       {
-        name: "previousOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "newOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "error",
-    name: "ECDSAInvalidSignature",
-    inputs: [],
+    "type": "error",
+    "name": "ECDSAInvalidSignature",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "ECDSAInvalidSignatureLength",
-    inputs: [
+    "type": "error",
+    "name": "ECDSAInvalidSignatureLength",
+    "inputs": [
       {
-        name: "length",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
+        "name": "length",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "ECDSAInvalidSignatureS",
-    inputs: [
+    "type": "error",
+    "name": "ECDSAInvalidSignatureS",
+    "inputs": [
       {
-        name: "s",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
+        "name": "s",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "FreezeCooldown",
-    inputs: [],
+    "type": "error",
+    "name": "FreezeCooldown",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "InvalidExpiry",
-    inputs: [],
+    "type": "error",
+    "name": "InvalidExpiry",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "OracleOptOut",
-    inputs: [],
+    "type": "error",
+    "name": "OracleOptOut",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "OwnableInvalidOwner",
-    inputs: [
+    "type": "error",
+    "name": "OwnableInvalidOwner",
+    "inputs": [
       {
-        name: "owner",
-        type: "address",
-        internalType: "address",
-      },
-    ],
+        "name": "owner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "OwnableUnauthorizedAccount",
-    inputs: [
+    "type": "error",
+    "name": "OwnableUnauthorizedAccount",
+    "inputs": [
       {
-        name: "account",
-        type: "address",
-        internalType: "address",
-      },
-    ],
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "ScoreStale",
-    inputs: [],
+    "type": "error",
+    "name": "ScoreStale",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "SignatureExpired",
-    inputs: [],
+    "type": "error",
+    "name": "SignatureExpired",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "SignatureInvalid",
-    inputs: [],
+    "type": "error",
+    "name": "SignatureInvalid",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "SignerIsOwner",
-    inputs: [],
+    "type": "error",
+    "name": "SignerIsOwner",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "ThresholdNotMet",
-    inputs: [],
+    "type": "error",
+    "name": "ThresholdNotMet",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "ZeroAddress",
-    inputs: [],
-  },
+    "type": "error",
+    "name": "ZeroAddress",
+    "inputs": []
+  }
 ] as const;
 
 export const VendorRegistryAbi = [
   {
-    type: "function",
-    name: "addVendor",
-    inputs: [
+    "type": "function",
+    "name": "addVendor",
+    "inputs": [
       {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "category",
-        type: "uint8",
-        internalType: "uint8",
+        "name": "category",
+        "type": "uint8",
+        "internalType": "uint8"
       },
       {
-        name: "perVendorCap",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "perVendorCap",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "metadataHash",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "metadataHash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "blockVendor",
-    inputs: [
+    "type": "function",
+    "name": "blockVendor",
+    "inputs": [
       {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "getVendor",
-    inputs: [
+    "type": "function",
+    "name": "getVendor",
+    "inputs": [
       {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "vendorData",
-        type: "tuple",
-        internalType: "struct IVendorRegistry.Vendor",
-        components: [
+        "name": "vendorData",
+        "type": "tuple",
+        "internalType": "struct IVendorRegistry.Vendor",
+        "components": [
           {
-            name: "allowed",
-            type: "bool",
-            internalType: "bool",
+            "name": "allowed",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "blocked",
-            type: "bool",
-            internalType: "bool",
+            "name": "blocked",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "category",
-            type: "uint8",
-            internalType: "uint8",
+            "name": "category",
+            "type": "uint8",
+            "internalType": "uint8"
           },
           {
-            name: "perVendorCap",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "perVendorCap",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "metadataHash",
-            type: "bytes32",
-            internalType: "bytes32",
-          },
-        ],
-      },
+            "name": "metadataHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ]
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "getVendorFor",
-    inputs: [
+    "type": "function",
+    "name": "getVendorFor",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "vendorData",
-        type: "tuple",
-        internalType: "struct IVendorRegistry.Vendor",
-        components: [
+        "name": "vendorData",
+        "type": "tuple",
+        "internalType": "struct IVendorRegistry.Vendor",
+        "components": [
           {
-            name: "allowed",
-            type: "bool",
-            internalType: "bool",
-          },
-          {
-            name: "blocked",
-            type: "bool",
-            internalType: "bool",
+            "name": "allowed",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "category",
-            type: "uint8",
-            internalType: "uint8",
+            "name": "blocked",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "perVendorCap",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "category",
+            "type": "uint8",
+            "internalType": "uint8"
           },
           {
-            name: "metadataHash",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "perVendorCap",
+            "type": "uint256",
+            "internalType": "uint256"
           },
-        ],
-      },
+          {
+            "name": "metadataHash",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ]
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "isAllowed",
-    inputs: [
+    "type": "function",
+    "name": "isAllowed",
+    "inputs": [
       {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "isAllowedFor",
-    inputs: [
+    "type": "function",
+    "name": "isAllowedFor",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "isBlocked",
-    inputs: [
+    "type": "function",
+    "name": "isBlocked",
+    "inputs": [
       {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "isBlockedFor",
-    inputs: [
+    "type": "function",
+    "name": "isBlockedFor",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "removeVendor",
-    inputs: [
+    "type": "function",
+    "name": "removeVendor",
+    "inputs": [
       {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "event",
-    name: "VendorAdded",
-    inputs: [
+    "type": "event",
+    "name": "VendorAdded",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "vendor",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "vendor",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "category",
-        type: "uint8",
-        indexed: false,
-        internalType: "uint8",
+        "name": "category",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "uint8"
       },
       {
-        name: "perVendorCap",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
+        "name": "perVendorCap",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
       },
       {
-        name: "metadataHash",
-        type: "bytes32",
-        indexed: false,
-        internalType: "bytes32",
-      },
+        "name": "metadataHash",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "VendorBlocked",
-    inputs: [
+    "type": "event",
+    "name": "VendorBlocked",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "vendor",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "VendorRemoved",
-    inputs: [
+    "type": "event",
+    "name": "VendorRemoved",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "vendor",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "vendor",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "error",
-    name: "InvalidCategory",
-    inputs: [],
+    "type": "error",
+    "name": "InvalidCategory",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "ZeroAddress",
-    inputs: [],
-  },
+    "type": "error",
+    "name": "ZeroAddress",
+    "inputs": []
+  }
 ] as const;
 
 export const ArcanumWalletAbi = [
   {
-    type: "constructor",
-    inputs: [
+    "type": "constructor",
+    "inputs": [
       {
-        name: "owner_",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "owner_",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "nonpayable",
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "ANOMALY_ORACLE",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "ANOMALY_ORACLE",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "ESCALATION_MANAGER",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "ESCALATION_MANAGER",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "GUARDIAN_MODULE",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "GUARDIAN_MODULE",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "SIGNATURE_ADAPTER",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "SIGNATURE_ADAPTER",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "VENDOR_REGISTRY",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "VENDOR_REGISTRY",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "acceptOwnership",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "type": "function",
+    "name": "acceptOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "addHook",
-    inputs: [
+    "type": "function",
+    "name": "addHook",
+    "inputs": [
       {
-        name: "hook",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "hook",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "agentConfig",
-    inputs: [
+    "type": "function",
+    "name": "agentConfig",
+    "inputs": [
       {
-        name: "agent",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "agent",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "config",
-        type: "tuple",
-        internalType: "struct AgentConfig",
-        components: [
+        "name": "config",
+        "type": "tuple",
+        "internalType": "struct AgentConfig",
+        "components": [
           {
-            name: "active",
-            type: "bool",
-            internalType: "bool",
+            "name": "active",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "validAfter",
-            type: "uint40",
-            internalType: "uint40",
+            "name": "validAfter",
+            "type": "uint40",
+            "internalType": "uint40"
           },
           {
-            name: "validUntil",
-            type: "uint40",
-            internalType: "uint40",
+            "name": "validUntil",
+            "type": "uint40",
+            "internalType": "uint40"
           },
           {
-            name: "categories",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "categories",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "allowlistOnly",
-            type: "bool",
-            internalType: "bool",
-          },
-        ],
+            "name": "allowlistOnly",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ]
       },
       {
-        name: "valid",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "valid",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "agentEpoch",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "agentEpoch",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "agentLimits",
-    inputs: [
+    "type": "function",
+    "name": "agentLimits",
+    "inputs": [
       {
-        name: "agent",
-        type: "address",
-        internalType: "address",
+        "name": "agent",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "tuple",
-        internalType: "struct AgentLimits",
-        components: [
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct AgentLimits",
+        "components": [
           {
-            name: "perTx",
-            type: "uint256",
-            internalType: "uint256",
-          },
-          {
-            name: "daily",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "perTx",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "monthly",
-            type: "uint256",
-            internalType: "uint256",
-          },
-        ],
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "agentSpent",
-    inputs: [
-      {
-        name: "agent",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [
-      {
-        name: "day",
-        type: "uint256",
-        internalType: "uint256",
-      },
-      {
-        name: "month",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "anomalyFreezeThresholdBps",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "anomalyOracle",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "approveSignature",
-    inputs: [
-      {
-        name: "adapter",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "params",
-        type: "bytes",
-        internalType: "bytes",
-      },
-    ],
-    outputs: [
-      {
-        name: "hash",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "blockVendor",
-    inputs: [
-      {
-        name: "vendor",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "cancel",
-    inputs: [
-      {
-        name: "id",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "cancelEscalation",
-    inputs: [
-      {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "cancelQueued",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "escalationManager",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address",
-        internalType: "contract IEscalationCouncil",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "execute",
-    inputs: [
-      {
-        name: "nonce",
-        type: "uint256",
-        internalType: "uint256",
-      },
-      {
-        name: "data",
-        type: "bytes",
-        internalType: "bytes",
-      },
-    ],
-    outputs: [
-      {
-        name: "result",
-        type: "bytes",
-        internalType: "bytes",
-      },
-    ],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "factory",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address",
-        internalType: "contract IArcanumFactory",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "feeController",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address",
-        internalType: "contract IFeeController",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "freeze",
-    inputs: [
-      {
-        name: "reason",
-        type: "bytes",
-        internalType: "bytes",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "freezeOnBlockedVendor",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "frozen",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "guardianModule",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address",
-        internalType: "contract IGuardianModule",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "hooks",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address[]",
-        internalType: "address[]",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "instantAllowance",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [
-      {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "isAdapter",
-    inputs: [
-      {
-        name: "adapter",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [
-      {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "isValidSignature",
-    inputs: [
-      {
-        name: "hash",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-      {
-        name: "",
-        type: "bytes",
-        internalType: "bytes",
-      },
-    ],
-    outputs: [
-      {
-        name: "",
-        type: "bytes4",
-        internalType: "bytes4",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "oracleFrozen",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "owner",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "ownerCall",
-    inputs: [
-      {
-        name: "target",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "data",
-        type: "bytes",
-        internalType: "bytes",
-      },
-    ],
-    outputs: [
-      {
-        name: "result",
-        type: "bytes",
-        internalType: "bytes",
-      },
-    ],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "ownerDelay",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "ownerWithdrawn",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [
-      {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "pay",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "to",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "amount",
-        type: "uint256",
-        internalType: "uint256",
-      },
-      {
-        name: "memo",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    outputs: [
-      {
-        name: "verdict",
-        type: "uint8",
-        internalType: "enum Verdict",
-      },
-      {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "payBatch",
-    inputs: [
-      {
-        name: "payments",
-        type: "tuple[]",
-        internalType: "struct Payment[]",
-        components: [
-          {
-            name: "token",
-            type: "address",
-            internalType: "address",
+            "name": "daily",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "to",
-            type: "address",
-            internalType: "address",
+            "name": "monthly",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "agentSpent",
+    "inputs": [
+      {
+        "name": "agent",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "day",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "month",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "anomalyFreezeThresholdBps",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "anomalyOracle",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "approveSignature",
+    "inputs": [
+      {
+        "name": "adapter",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "params",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "hash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "blockVendor",
+    "inputs": [
+      {
+        "name": "vendor",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "cancel",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "cancelEscalation",
+    "inputs": [
+      {
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "cancelQueued",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "escalationManager",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IEscalationCouncil"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "execute",
+    "inputs": [
+      {
+        "name": "nonce",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "data",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "result",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "factory",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IArcanumFactory"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "feeController",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IFeeController"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "freeze",
+    "inputs": [
+      {
+        "name": "reason",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "freezeOnBlockedVendor",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "frozen",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "guardianModule",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IGuardianModule"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "hooks",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address[]",
+        "internalType": "address[]"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "instantAllowance",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "isAdapter",
+    "inputs": [
+      {
+        "name": "adapter",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "isValidSignature",
+    "inputs": [
+      {
+        "name": "hash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "oracleFrozen",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "owner",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "ownerCall",
+    "inputs": [
+      {
+        "name": "target",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "data",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "result",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "ownerDelay",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "ownerWithdrawn",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "pay",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "to",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "memo",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "verdict",
+        "type": "uint8",
+        "internalType": "enum Verdict"
+      },
+      {
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "payBatch",
+    "inputs": [
+      {
+        "name": "payments",
+        "type": "tuple[]",
+        "internalType": "struct Payment[]",
+        "components": [
+          {
+            "name": "token",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "amount",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "to",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "memo",
-            type: "bytes32",
-            internalType: "bytes32",
-          },
-        ],
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "pendingOwner",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "queueEpoch",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "queueNonce",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "queuedEta",
-    inputs: [
-      {
-        name: "id",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    outputs: [
-      {
-        name: "eta",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "recoverOwnership",
-    inputs: [
-      {
-        name: "newOwner",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "releaseEscalated",
-    inputs: [
-      {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-      {
-        name: "agent",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "to",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "amount",
-        type: "uint256",
-        internalType: "uint256",
-      },
-      {
-        name: "memo",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    outputs: [
-      {
-        name: "executed",
-        type: "bool",
-        internalType: "bool",
-      },
-      {
-        name: "reason",
-        type: "uint8",
-        internalType: "enum Reason",
-      },
-    ],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "removeAgent",
-    inputs: [
-      {
-        name: "agent",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "removeHook",
-    inputs: [
-      {
-        name: "hook",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "requireAllowlist",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "revokeAllSignatures",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "revokeSignature",
-    inputs: [
-      {
-        name: "hash",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "rotateModule",
-    inputs: [
-      {
-        name: "module",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-      {
-        name: "newModule",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "schedule",
-    inputs: [
-      {
-        name: "data",
-        type: "bytes",
-        internalType: "bytes",
-      },
-    ],
-    outputs: [
-      {
-        name: "id",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-      {
-        name: "eta",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "setAdapter",
-    inputs: [
-      {
-        name: "adapter",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "installed",
-        type: "bool",
-        internalType: "bool",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "setAgent",
-    inputs: [
-      {
-        name: "agent",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "config",
-        type: "tuple",
-        internalType: "struct AgentConfig",
-        components: [
-          {
-            name: "active",
-            type: "bool",
-            internalType: "bool",
+            "name": "amount",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "validAfter",
-            type: "uint40",
-            internalType: "uint40",
+            "name": "memo",
+            "type": "bytes32",
+            "internalType": "bytes32"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "pendingOwner",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "queueEpoch",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "queueNonce",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "queuedEta",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "eta",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "recoverOwnership",
+    "inputs": [
+      {
+        "name": "newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "releaseEscalated",
+    "inputs": [
+      {
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "agent",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "to",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "memo",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "executed",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "reason",
+        "type": "uint8",
+        "internalType": "enum Reason"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "removeAgent",
+    "inputs": [
+      {
+        "name": "agent",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "removeHook",
+    "inputs": [
+      {
+        "name": "hook",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "requireAllowlist",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "revokeAllSignatures",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "revokeSignature",
+    "inputs": [
+      {
+        "name": "hash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "rotateModule",
+    "inputs": [
+      {
+        "name": "module",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "newModule",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "schedule",
+    "inputs": [
+      {
+        "name": "data",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "id",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      },
+      {
+        "name": "eta",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setAdapter",
+    "inputs": [
+      {
+        "name": "adapter",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "installed",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setAgent",
+    "inputs": [
+      {
+        "name": "agent",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "config",
+        "type": "tuple",
+        "internalType": "struct AgentConfig",
+        "components": [
+          {
+            "name": "active",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "validUntil",
-            type: "uint40",
-            internalType: "uint40",
+            "name": "validAfter",
+            "type": "uint40",
+            "internalType": "uint40"
           },
           {
-            name: "categories",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "validUntil",
+            "type": "uint40",
+            "internalType": "uint40"
           },
           {
-            name: "allowlistOnly",
-            type: "bool",
-            internalType: "bool",
-          },
-        ],
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "setAgentLimits",
-    inputs: [
-      {
-        name: "agent",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "limits",
-        type: "tuple",
-        internalType: "struct AgentLimits",
-        components: [
-          {
-            name: "perTx",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "categories",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "daily",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "allowlistOnly",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setAgentLimits",
+    "inputs": [
+      {
+        "name": "agent",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "limits",
+        "type": "tuple",
+        "internalType": "struct AgentLimits",
+        "components": [
+          {
+            "name": "perTx",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "monthly",
-            type: "uint256",
-            internalType: "uint256",
-          },
-        ],
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "setAnomalyFreezeThresholdBps",
-    inputs: [
-      {
-        name: "thresholdBps",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "setFlags",
-    inputs: [
-      {
-        name: "requireAllowlist_",
-        type: "bool",
-        internalType: "bool",
-      },
-      {
-        name: "freezeOnBlockedVendor_",
-        type: "bool",
-        internalType: "bool",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "setInstantAllowance",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "amount",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "setOwnerDelay",
-    inputs: [
-      {
-        name: "delay",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "setToken",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "config",
-        type: "tuple",
-        internalType: "struct TokenConfig",
-        components: [
-          {
-            name: "enabled",
-            type: "bool",
-            internalType: "bool",
+            "name": "daily",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "perTx",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "monthly",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setAnomalyFreezeThresholdBps",
+    "inputs": [
+      {
+        "name": "thresholdBps",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setFlags",
+    "inputs": [
+      {
+        "name": "requireAllowlist_",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "freezeOnBlockedVendor_",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setInstantAllowance",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setOwnerDelay",
+    "inputs": [
+      {
+        "name": "delay",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "setToken",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "config",
+        "type": "tuple",
+        "internalType": "struct TokenConfig",
+        "components": [
+          {
+            "name": "enabled",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "daily",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "perTx",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "monthly",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "daily",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "escalationAbove",
-            type: "uint256",
-            internalType: "uint256",
-          },
-        ],
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "signatureEpoch",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "signedAuthorizations",
-    inputs: [
-      {
-        name: "hash",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    outputs: [
-      {
-        name: "agent",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "expiry",
-        type: "uint40",
-        internalType: "uint40",
-      },
-      {
-        name: "epoch",
-        type: "uint48",
-        internalType: "uint48",
-      },
-      {
-        name: "adapter",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "recipient",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "verifier",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "supportsInterface",
-    inputs: [
-      {
-        name: "interfaceId",
-        type: "bytes4",
-        internalType: "bytes4",
-      },
-    ],
-    outputs: [
-      {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
-    ],
-    stateMutability: "pure",
-  },
-  {
-    type: "function",
-    name: "tokenConfig",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [
-      {
-        name: "",
-        type: "tuple",
-        internalType: "struct TokenConfig",
-        components: [
-          {
-            name: "enabled",
-            type: "bool",
-            internalType: "bool",
+            "name": "monthly",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "perTx",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "escalationAbove",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "signatureEpoch",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "signedAuthorizations",
+    "inputs": [
+      {
+        "name": "hash",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "agent",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "expiry",
+        "type": "uint40",
+        "internalType": "uint40"
+      },
+      {
+        "name": "epoch",
+        "type": "uint48",
+        "internalType": "uint48"
+      },
+      {
+        "name": "adapter",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "recipient",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "verifier",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "supportsInterface",
+    "inputs": [
+      {
+        "name": "interfaceId",
+        "type": "bytes4",
+        "internalType": "bytes4"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
+    ],
+    "stateMutability": "pure"
+  },
+  {
+    "type": "function",
+    "name": "tokenConfig",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct TokenConfig",
+        "components": [
+          {
+            "name": "enabled",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "daily",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "perTx",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "monthly",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "daily",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "escalationAbove",
-            type: "uint256",
-            internalType: "uint256",
-          },
-        ],
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "transferOwnership",
-    inputs: [
-      {
-        name: "newOwner",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "triggerFreeze",
-    inputs: [
-      {
-        name: "reason",
-        type: "bytes",
-        internalType: "bytes",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "unfreeze",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "vendorRegistry",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address",
-        internalType: "contract IVendorRegistry",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "vetoAction",
-    inputs: [
-      {
-        name: "id",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "walletSpent",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [
-      {
-        name: "day",
-        type: "uint256",
-        internalType: "uint256",
-      },
-      {
-        name: "month",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "withdraw",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "to",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "amount",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "event",
-    name: "ActionCancelled",
-    inputs: [
-      {
-        name: "id",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "ActionExecuted",
-    inputs: [
-      {
-        name: "id",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "ActionScheduled",
-    inputs: [
-      {
-        name: "id",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
-      },
-      {
-        name: "nonce",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-      {
-        name: "eta",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-      {
-        name: "data",
-        type: "bytes",
-        indexed: false,
-        internalType: "bytes",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "ActionVetoed",
-    inputs: [
-      {
-        name: "id",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "AdapterSet",
-    inputs: [
-      {
-        name: "adapter",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "installed",
-        type: "bool",
-        indexed: false,
-        internalType: "bool",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "AgentConfigured",
-    inputs: [
-      {
-        name: "agent",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "config",
-        type: "tuple",
-        indexed: false,
-        internalType: "struct AgentConfig",
-        components: [
-          {
-            name: "active",
-            type: "bool",
-            internalType: "bool",
+            "name": "monthly",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "validAfter",
-            type: "uint40",
-            internalType: "uint40",
+            "name": "escalationAbove",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "transferOwnership",
+    "inputs": [
+      {
+        "name": "newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "triggerFreeze",
+    "inputs": [
+      {
+        "name": "reason",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "unfreeze",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "vendorRegistry",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "contract IVendorRegistry"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "vetoAction",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "walletSpent",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "day",
+        "type": "uint256",
+        "internalType": "uint256"
+      },
+      {
+        "name": "month",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "withdraw",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "to",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "event",
+    "name": "ActionCancelled",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionExecuted",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionScheduled",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "eta",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "data",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionVetoed",
+    "inputs": [
+      {
+        "name": "id",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "AdapterSet",
+    "inputs": [
+      {
+        "name": "adapter",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "installed",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "AgentConfigured",
+    "inputs": [
+      {
+        "name": "agent",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "config",
+        "type": "tuple",
+        "indexed": false,
+        "internalType": "struct AgentConfig",
+        "components": [
+          {
+            "name": "active",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "validUntil",
-            type: "uint40",
-            internalType: "uint40",
+            "name": "validAfter",
+            "type": "uint40",
+            "internalType": "uint40"
           },
           {
-            name: "categories",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "validUntil",
+            "type": "uint40",
+            "internalType": "uint40"
           },
           {
-            name: "allowlistOnly",
-            type: "bool",
-            internalType: "bool",
-          },
-        ],
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "AgentLimitsConfigured",
-    inputs: [
-      {
-        name: "agent",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "token",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "limits",
-        type: "tuple",
-        indexed: false,
-        internalType: "struct AgentLimits",
-        components: [
-          {
-            name: "perTx",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "categories",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "daily",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "allowlistOnly",
+            "type": "bool",
+            "internalType": "bool"
+          }
+        ]
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "AgentLimitsConfigured",
+    "inputs": [
+      {
+        "name": "agent",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "limits",
+        "type": "tuple",
+        "indexed": false,
+        "internalType": "struct AgentLimits",
+        "components": [
+          {
+            "name": "perTx",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "monthly",
-            type: "uint256",
-            internalType: "uint256",
-          },
-        ],
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "AgentRemoved",
-    inputs: [
-      {
-        name: "agent",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "AnomalyThresholdSet",
-    inputs: [
-      {
-        name: "thresholdBps",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "FlagsSet",
-    inputs: [
-      {
-        name: "requireAllowlist",
-        type: "bool",
-        indexed: false,
-        internalType: "bool",
-      },
-      {
-        name: "freezeOnBlockedVendor",
-        type: "bool",
-        indexed: false,
-        internalType: "bool",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "HookAdded",
-    inputs: [
-      {
-        name: "hook",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "HookRemoved",
-    inputs: [
-      {
-        name: "hook",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "InstantAllowanceSet",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "amount",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "ModuleRotated",
-    inputs: [
-      {
-        name: "module",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
-      },
-      {
-        name: "module_",
-        type: "address",
-        indexed: false,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "OwnerCall",
-    inputs: [
-      {
-        name: "target",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "selector",
-        type: "bytes4",
-        indexed: false,
-        internalType: "bytes4",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "OwnerDelaySet",
-    inputs: [
-      {
-        name: "delay",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "OwnerWithdrawal",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "to",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "amount",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "OwnershipTransferStarted",
-    inputs: [
-      {
-        name: "newOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "OwnershipTransferred",
-    inputs: [
-      {
-        name: "previousOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "newOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "PaymentEscalated",
-    inputs: [
-      {
-        name: "escalationId",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
-      },
-      {
-        name: "agent",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "token",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "to",
-        type: "address",
-        indexed: false,
-        internalType: "address",
-      },
-      {
-        name: "amount",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-      {
-        name: "memo",
-        type: "bytes32",
-        indexed: false,
-        internalType: "bytes32",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "PaymentExecuted",
-    inputs: [
-      {
-        name: "agent",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "token",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "to",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "amount",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-      {
-        name: "fee",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-      {
-        name: "memo",
-        type: "bytes32",
-        indexed: false,
-        internalType: "bytes32",
-      },
-      {
-        name: "escalationId",
-        type: "bytes32",
-        indexed: false,
-        internalType: "bytes32",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "QueueCancelled",
-    inputs: [
-      {
-        name: "epoch",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "SignatureApproved",
-    inputs: [
-      {
-        name: "hash",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
-      },
-      {
-        name: "agent",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "token",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "recipient",
-        type: "address",
-        indexed: false,
-        internalType: "address",
-      },
-      {
-        name: "amount",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-      {
-        name: "fee",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-      {
-        name: "expiry",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "SignatureRevoked",
-    inputs: [
-      {
-        name: "hash",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "SignaturesRetired",
-    inputs: [
-      {
-        name: "epoch",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "TokenConfigured",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "config",
-        type: "tuple",
-        indexed: false,
-        internalType: "struct TokenConfig",
-        components: [
-          {
-            name: "enabled",
-            type: "bool",
-            internalType: "bool",
+            "name": "daily",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "perTx",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "monthly",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "AgentRemoved",
+    "inputs": [
+      {
+        "name": "agent",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "AnomalyThresholdSet",
+    "inputs": [
+      {
+        "name": "thresholdBps",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "FlagsSet",
+    "inputs": [
+      {
+        "name": "requireAllowlist",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
+      },
+      {
+        "name": "freezeOnBlockedVendor",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "HookAdded",
+    "inputs": [
+      {
+        "name": "hook",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "HookRemoved",
+    "inputs": [
+      {
+        "name": "hook",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "InstantAllowanceSet",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ModuleRotated",
+    "inputs": [
+      {
+        "name": "module",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "module_",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnerCall",
+    "inputs": [
+      {
+        "name": "target",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "selector",
+        "type": "bytes4",
+        "indexed": false,
+        "internalType": "bytes4"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnerDelaySet",
+    "inputs": [
+      {
+        "name": "delay",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnerWithdrawal",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "to",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnershipTransferStarted",
+    "inputs": [
+      {
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnershipTransferred",
+    "inputs": [
+      {
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PaymentEscalated",
+    "inputs": [
+      {
+        "name": "escalationId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "agent",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "to",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "memo",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PaymentExecuted",
+    "inputs": [
+      {
+        "name": "agent",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "to",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "fee",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "memo",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "escalationId",
+        "type": "bytes32",
+        "indexed": false,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "QueueCancelled",
+    "inputs": [
+      {
+        "name": "epoch",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "SignatureApproved",
+    "inputs": [
+      {
+        "name": "hash",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      },
+      {
+        "name": "agent",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "recipient",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      },
+      {
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "fee",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "expiry",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "SignatureRevoked",
+    "inputs": [
+      {
+        "name": "hash",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "SignaturesRetired",
+    "inputs": [
+      {
+        "name": "epoch",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "TokenConfigured",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "config",
+        "type": "tuple",
+        "indexed": false,
+        "internalType": "struct TokenConfig",
+        "components": [
+          {
+            "name": "enabled",
+            "type": "bool",
+            "internalType": "bool"
           },
           {
-            name: "daily",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "perTx",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "monthly",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "daily",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "escalationAbove",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "monthly",
+            "type": "uint256",
+            "internalType": "uint256"
           },
-        ],
-      },
+          {
+            "name": "escalationAbove",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "WalletFrozen",
-    inputs: [
+    "type": "event",
+    "name": "WalletFrozen",
+    "inputs": [
       {
-        name: "source",
-        type: "uint8",
-        indexed: false,
-        internalType: "enum FreezeSource",
+        "name": "source",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum FreezeSource"
       },
       {
-        name: "reason",
-        type: "uint8",
-        indexed: false,
-        internalType: "enum Reason",
+        "name": "reason",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum Reason"
       },
       {
-        name: "by",
-        type: "address",
-        indexed: false,
-        internalType: "address",
+        "name": "by",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
       },
       {
-        name: "data",
-        type: "bytes",
-        indexed: false,
-        internalType: "bytes",
-      },
+        "name": "data",
+        "type": "bytes",
+        "indexed": false,
+        "internalType": "bytes"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "WalletUnfrozen",
-    inputs: [],
-    anonymous: false,
+    "type": "event",
+    "name": "WalletUnfrozen",
+    "inputs": [],
+    "anonymous": false
   },
   {
-    type: "error",
-    name: "AdapterNotInstalled",
-    inputs: [],
+    "type": "error",
+    "name": "AdapterNotInstalled",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "AddressEmptyCode",
-    inputs: [
+    "type": "error",
+    "name": "AddressEmptyCode",
+    "inputs": [
       {
-        name: "target",
-        type: "address",
-        internalType: "address",
-      },
-    ],
+        "name": "target",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "AddressInsufficientBalance",
-    inputs: [
+    "type": "error",
+    "name": "AddressInsufficientBalance",
+    "inputs": [
       {
-        name: "account",
-        type: "address",
-        internalType: "address",
-      },
-    ],
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "AllowanceExceeded",
-    inputs: [],
+    "type": "error",
+    "name": "AllowanceExceeded",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "BatchItemRejected",
-    inputs: [
+    "type": "error",
+    "name": "BatchItemRejected",
+    "inputs": [
       {
-        name: "index",
-        type: "uint256",
-        internalType: "uint256",
-      },
-      {
-        name: "verdict",
-        type: "uint8",
-        internalType: "enum Verdict",
+        "name": "index",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "reason",
-        type: "uint8",
-        internalType: "enum Reason",
+        "name": "verdict",
+        "type": "uint8",
+        "internalType": "enum Verdict"
       },
-    ],
-  },
-  {
-    type: "error",
-    name: "FailedInnerCall",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "Frozen",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "InvalidConfig",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotAgent",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotAnomalyOracle",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotApproved",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotAuthorized",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotContract",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotEscalationManager",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotGuardian",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotOwner",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotQueued",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "NotReady",
-    inputs: [],
-  },
-  {
-    type: "error",
-    name: "PaymentDenied",
-    inputs: [
       {
-        name: "reason",
-        type: "uint8",
-        internalType: "enum Reason",
-      },
-    ],
+        "name": "reason",
+        "type": "uint8",
+        "internalType": "enum Reason"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "RecoveryMatured",
-    inputs: [],
+    "type": "error",
+    "name": "FailedInnerCall",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "Reentrancy",
-    inputs: [],
+    "type": "error",
+    "name": "Frozen",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "SafeERC20FailedOperation",
-    inputs: [
+    "type": "error",
+    "name": "InvalidConfig",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotAgent",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotAnomalyOracle",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotApproved",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotAuthorized",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotContract",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotEscalationManager",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotGuardian",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotOwner",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotQueued",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "NotReady",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "PaymentDenied",
+    "inputs": [
       {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-    ],
+        "name": "reason",
+        "type": "uint8",
+        "internalType": "enum Reason"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "SignatureExpiryInvalid",
-    inputs: [],
+    "type": "error",
+    "name": "RecoveryMatured",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "UnknownModule",
-    inputs: [],
+    "type": "error",
+    "name": "Reentrancy",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "UnsupportedToken",
-    inputs: [],
+    "type": "error",
+    "name": "SafeERC20FailedOperation",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "ZeroAddress",
-    inputs: [],
+    "type": "error",
+    "name": "SignatureExpiryInvalid",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "ZeroAmount",
-    inputs: [],
+    "type": "error",
+    "name": "UnknownModule",
+    "inputs": []
   },
+  {
+    "type": "error",
+    "name": "UnsupportedToken",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ZeroAddress",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "ZeroAmount",
+    "inputs": []
+  }
 ] as const;
 
 export const ArcanumFactoryAbi = [
   {
-    type: "constructor",
-    inputs: [
+    "type": "constructor",
+    "inputs": [
       {
-        name: "owner_",
-        type: "address",
-        internalType: "address",
+        "name": "owner_",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "feeController_",
-        type: "address",
-        internalType: "contract IFeeController",
+        "name": "feeController_",
+        "type": "address",
+        "internalType": "contract IFeeController"
       },
       {
-        name: "initialDefaults",
-        type: "tuple",
-        internalType: "struct ArcanumFactory.Defaults",
-        components: [
+        "name": "initialDefaults",
+        "type": "tuple",
+        "internalType": "struct ArcanumFactory.Defaults",
+        "components": [
           {
-            name: "escalationManager",
-            type: "address",
-            internalType: "contract IEscalationCouncil",
+            "name": "escalationManager",
+            "type": "address",
+            "internalType": "contract IEscalationCouncil"
           },
           {
-            name: "vendorRegistry",
-            type: "address",
-            internalType: "contract IVendorRegistry",
+            "name": "vendorRegistry",
+            "type": "address",
+            "internalType": "contract IVendorRegistry"
           },
           {
-            name: "anomalyOracle",
-            type: "address",
-            internalType: "address",
+            "name": "anomalyOracle",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "guardianModule",
-            type: "address",
-            internalType: "contract IGuardianModule",
-          },
-        ],
+            "name": "guardianModule",
+            "type": "address",
+            "internalType": "contract IGuardianModule"
+          }
+        ]
       },
       {
-        name: "adapters",
-        type: "address[]",
-        internalType: "address[]",
-      },
+        "name": "adapters",
+        "type": "address[]",
+        "internalType": "address[]"
+      }
     ],
-    stateMutability: "nonpayable",
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "ANOMALY_ORACLE",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "ANOMALY_ORACLE",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "ESCALATION_MANAGER",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "ESCALATION_MANAGER",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "GUARDIAN_MODULE",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "GUARDIAN_MODULE",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "SIGNATURE_ADAPTER",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "SIGNATURE_ADAPTER",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "VENDOR_REGISTRY",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "VENDOR_REGISTRY",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "acceptOwnership",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "type": "function",
+    "name": "acceptOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "createWallet",
-    inputs: [
+    "type": "function",
+    "name": "createWallet",
+    "inputs": [
       {
-        name: "owner",
-        type: "address",
-        internalType: "address",
+        "name": "owner",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "salt",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "salt",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "nonpayable",
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "defaults",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "defaults",
+    "inputs": [],
+    "outputs": [
       {
-        name: "escalationManager",
-        type: "address",
-        internalType: "contract IEscalationCouncil",
+        "name": "escalationManager",
+        "type": "address",
+        "internalType": "contract IEscalationCouncil"
       },
       {
-        name: "vendorRegistry",
-        type: "address",
-        internalType: "contract IVendorRegistry",
+        "name": "vendorRegistry",
+        "type": "address",
+        "internalType": "contract IVendorRegistry"
       },
       {
-        name: "anomalyOracle",
-        type: "address",
-        internalType: "address",
+        "name": "anomalyOracle",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "guardianModule",
-        type: "address",
-        internalType: "contract IGuardianModule",
-      },
+        "name": "guardianModule",
+        "type": "address",
+        "internalType": "contract IGuardianModule"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "defaultsVersion",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "defaultsVersion",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "feeController",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "feeController",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "contract IFeeController",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "contract IFeeController"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "isApproved",
-    inputs: [
+    "type": "function",
+    "name": "isApproved",
+    "inputs": [
       {
-        name: "kind",
-        type: "bytes32",
-        internalType: "bytes32",
+        "name": "kind",
+        "type": "bytes32",
+        "internalType": "bytes32"
       },
       {
-        name: "target",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "target",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "owner",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "owner",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "pendingOwner",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "pendingOwner",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "predictWallet",
-    inputs: [
+    "type": "function",
+    "name": "predictWallet",
+    "inputs": [
       {
-        name: "creator",
-        type: "address",
-        internalType: "address",
+        "name": "creator",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "owner",
-        type: "address",
-        internalType: "address",
+        "name": "owner",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "salt",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "salt",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "renounceOwnership",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "type": "function",
+    "name": "renounceOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "setApproved",
-    inputs: [
+    "type": "function",
+    "name": "setApproved",
+    "inputs": [
       {
-        name: "kind",
-        type: "bytes32",
-        internalType: "bytes32",
+        "name": "kind",
+        "type": "bytes32",
+        "internalType": "bytes32"
       },
       {
-        name: "target",
-        type: "address",
-        internalType: "address",
+        "name": "target",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "approved",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "approved",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "setDefaults",
-    inputs: [
+    "type": "function",
+    "name": "setDefaults",
+    "inputs": [
       {
-        name: "nextDefaults",
-        type: "tuple",
-        internalType: "struct ArcanumFactory.Defaults",
-        components: [
+        "name": "nextDefaults",
+        "type": "tuple",
+        "internalType": "struct ArcanumFactory.Defaults",
+        "components": [
           {
-            name: "escalationManager",
-            type: "address",
-            internalType: "contract IEscalationCouncil",
-          },
-          {
-            name: "vendorRegistry",
-            type: "address",
-            internalType: "contract IVendorRegistry",
+            "name": "escalationManager",
+            "type": "address",
+            "internalType": "contract IEscalationCouncil"
           },
           {
-            name: "anomalyOracle",
-            type: "address",
-            internalType: "address",
+            "name": "vendorRegistry",
+            "type": "address",
+            "internalType": "contract IVendorRegistry"
           },
           {
-            name: "guardianModule",
-            type: "address",
-            internalType: "contract IGuardianModule",
+            "name": "anomalyOracle",
+            "type": "address",
+            "internalType": "address"
           },
-        ],
-      },
+          {
+            "name": "guardianModule",
+            "type": "address",
+            "internalType": "contract IGuardianModule"
+          }
+        ]
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "transferOwnership",
-    inputs: [
+    "type": "function",
+    "name": "transferOwnership",
+    "inputs": [
       {
-        name: "newOwner",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "walletCode",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "walletCode",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "walletCodeHash",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "walletCodeHash",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "walletCodeTail",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "walletCodeTail",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "wasWithdrawn",
-    inputs: [
+    "type": "function",
+    "name": "wasWithdrawn",
+    "inputs": [
       {
-        name: "kind",
-        type: "bytes32",
-        internalType: "bytes32",
+        "name": "kind",
+        "type": "bytes32",
+        "internalType": "bytes32"
       },
       {
-        name: "target",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "target",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "event",
-    name: "ApprovalSet",
-    inputs: [
+    "type": "event",
+    "name": "ApprovalSet",
+    "inputs": [
       {
-        name: "kind",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
+        "name": "kind",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
       },
       {
-        name: "target",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "target",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "approved",
-        type: "bool",
-        indexed: false,
-        internalType: "bool",
-      },
+        "name": "approved",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "DefaultsUpdated",
-    inputs: [
+    "type": "event",
+    "name": "DefaultsUpdated",
+    "inputs": [
       {
-        name: "version",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
+        "name": "version",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
       },
       {
-        name: "escalationManager",
-        type: "address",
-        indexed: false,
-        internalType: "address",
+        "name": "escalationManager",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
       },
       {
-        name: "vendorRegistry",
-        type: "address",
-        indexed: false,
-        internalType: "address",
+        "name": "vendorRegistry",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
       },
       {
-        name: "anomalyOracle",
-        type: "address",
-        indexed: false,
-        internalType: "address",
+        "name": "anomalyOracle",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
       },
       {
-        name: "guardianModule",
-        type: "address",
-        indexed: false,
-        internalType: "address",
-      },
+        "name": "guardianModule",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "OwnershipTransferStarted",
-    inputs: [
+    "type": "event",
+    "name": "OwnershipTransferStarted",
+    "inputs": [
       {
-        name: "previousOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "newOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "OwnershipTransferred",
-    inputs: [
+    "type": "event",
+    "name": "OwnershipTransferred",
+    "inputs": [
       {
-        name: "previousOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "newOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "WalletCreated",
-    inputs: [
+    "type": "event",
+    "name": "WalletCreated",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "owner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "owner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "creator",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "creator",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "defaultsVersion",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "defaultsVersion",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "error",
-    name: "ApprovalWithdrawn",
-    inputs: [],
+    "type": "error",
+    "name": "ApprovalWithdrawn",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "DefaultWithdrawn",
-    inputs: [],
+    "type": "error",
+    "name": "DefaultWithdrawn",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "NotContract",
-    inputs: [],
+    "type": "error",
+    "name": "NotContract",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "OwnableInvalidOwner",
-    inputs: [
+    "type": "error",
+    "name": "OwnableInvalidOwner",
+    "inputs": [
       {
-        name: "owner",
-        type: "address",
-        internalType: "address",
-      },
-    ],
+        "name": "owner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "OwnableUnauthorizedAccount",
-    inputs: [
+    "type": "error",
+    "name": "OwnableUnauthorizedAccount",
+    "inputs": [
       {
-        name: "account",
-        type: "address",
-        internalType: "address",
-      },
-    ],
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "ZeroAddress",
-    inputs: [],
-  },
+    "type": "error",
+    "name": "ZeroAddress",
+    "inputs": []
+  }
 ] as const;
 
 export const FeeControllerAbi = [
   {
-    type: "constructor",
-    inputs: [
+    "type": "constructor",
+    "inputs": [
       {
-        name: "owner_",
-        type: "address",
-        internalType: "address",
+        "name": "owner_",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "usdc_",
-        type: "address",
-        internalType: "address",
+        "name": "usdc_",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "recipient_",
-        type: "address",
-        internalType: "address",
+        "name": "recipient_",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "feeManager_",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "feeManager_",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "nonpayable",
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "MAX_FEE_BPS",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "MAX_FEE_BPS",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "MAX_TIERS",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "MAX_TIERS",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "acceptOwnership",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "type": "function",
+    "name": "acceptOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "clearWalletRate",
-    inputs: [
+    "type": "function",
+    "name": "clearWalletRate",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "feeManager",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "feeManager",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "owner",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "owner",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "pendingOwner",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "pendingOwner",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "quote",
-    inputs: [
+    "type": "function",
+    "name": "quote",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "token",
-        type: "address",
-        internalType: "address",
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "amount",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "fee",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "fee",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "recipient_",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "recipient_",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "recipient",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "recipient",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "record",
-    inputs: [
+    "type": "function",
+    "name": "record",
+    "inputs": [
       {
-        name: "token",
-        type: "address",
-        internalType: "address",
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "amount",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "renounceOwnership",
-    inputs: [],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "type": "function",
+    "name": "renounceOwnership",
+    "inputs": [],
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "setFeeManager",
-    inputs: [
+    "type": "function",
+    "name": "setFeeManager",
+    "inputs": [
       {
-        name: "feeManager_",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "feeManager_",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "setRecipient",
-    inputs: [
+    "type": "function",
+    "name": "setRecipient",
+    "inputs": [
       {
-        name: "recipient_",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "recipient_",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "setTokenFee",
-    inputs: [
+    "type": "function",
+    "name": "setTokenFee",
+    "inputs": [
       {
-        name: "token",
-        type: "address",
-        internalType: "address",
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "freeAllowance",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "freeAllowance",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "maxPerPayment",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "maxPerPayment",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "tiers",
-        type: "tuple[]",
-        internalType: "struct FeeController.Tier[]",
-        components: [
+        "name": "tiers",
+        "type": "tuple[]",
+        "internalType": "struct FeeController.Tier[]",
+        "components": [
           {
-            name: "fromVolume",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "fromVolume",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "bps",
-            type: "uint256",
-            internalType: "uint256",
-          },
-        ],
-      },
+            "name": "bps",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "setWalletRate",
-    inputs: [
+    "type": "function",
+    "name": "setWalletRate",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "set",
-        type: "bool",
-        internalType: "bool",
+        "name": "set",
+        "type": "bool",
+        "internalType": "bool"
       },
       {
-        name: "bps",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "bps",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "tokenFee",
-    inputs: [
+    "type": "function",
+    "name": "tokenFee",
+    "inputs": [
       {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "freeAllowance",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "freeAllowance",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "maxPerPayment",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "maxPerPayment",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "tiers",
-        type: "tuple[]",
-        internalType: "struct FeeController.Tier[]",
-        components: [
+        "name": "tiers",
+        "type": "tuple[]",
+        "internalType": "struct FeeController.Tier[]",
+        "components": [
           {
-            name: "fromVolume",
-            type: "uint256",
-            internalType: "uint256",
-          },
-          {
-            name: "bps",
-            type: "uint256",
-            internalType: "uint256",
-          },
-        ],
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "transferOwnership",
-    inputs: [
-      {
-        name: "newOwner",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [],
-    stateMutability: "nonpayable",
-  },
-  {
-    type: "function",
-    name: "usdc",
-    inputs: [],
-    outputs: [
-      {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "volumeOf",
-    inputs: [
-      {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
-      {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [
-      {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "function",
-    name: "walletRates",
-    inputs: [
-      {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-    outputs: [
-      {
-        name: "set",
-        type: "bool",
-        internalType: "bool",
-      },
-      {
-        name: "bps",
-        type: "uint16",
-        internalType: "uint16",
-      },
-    ],
-    stateMutability: "view",
-  },
-  {
-    type: "event",
-    name: "FeeManagerSet",
-    inputs: [
-      {
-        name: "feeManager",
-        type: "address",
-        indexed: false,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "OwnershipTransferStarted",
-    inputs: [
-      {
-        name: "previousOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "newOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "OwnershipTransferred",
-    inputs: [
-      {
-        name: "previousOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "newOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "RecipientSet",
-    inputs: [
-      {
-        name: "recipient",
-        type: "address",
-        indexed: false,
-        internalType: "address",
-      },
-    ],
-    anonymous: false,
-  },
-  {
-    type: "event",
-    name: "TokenFeeSet",
-    inputs: [
-      {
-        name: "token",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
-      {
-        name: "freeAllowance",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-      {
-        name: "maxPerPayment",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
-      {
-        name: "tiers",
-        type: "tuple[]",
-        indexed: false,
-        internalType: "struct FeeController.Tier[]",
-        components: [
-          {
-            name: "fromVolume",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "fromVolume",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "bps",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "bps",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "transferOwnership",
+    "inputs": [
+      {
+        "name": "newOwner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [],
+    "stateMutability": "nonpayable"
+  },
+  {
+    "type": "function",
+    "name": "usdc",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "volumeOf",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      },
+      {
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "walletRates",
+    "inputs": [
+      {
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "set",
+        "type": "bool",
+        "internalType": "bool"
+      },
+      {
+        "name": "bps",
+        "type": "uint16",
+        "internalType": "uint16"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "event",
+    "name": "FeeManagerSet",
+    "inputs": [
+      {
+        "name": "feeManager",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnershipTransferStarted",
+    "inputs": [
+      {
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "OwnershipTransferred",
+    "inputs": [
+      {
+        "name": "previousOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "RecipientSet",
+    "inputs": [
+      {
+        "name": "recipient",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "TokenFeeSet",
+    "inputs": [
+      {
+        "name": "token",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      },
+      {
+        "name": "freeAllowance",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "maxPerPayment",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      },
+      {
+        "name": "tiers",
+        "type": "tuple[]",
+        "indexed": false,
+        "internalType": "struct FeeController.Tier[]",
+        "components": [
+          {
+            "name": "fromVolume",
+            "type": "uint256",
+            "internalType": "uint256"
           },
-        ],
-      },
+          {
+            "name": "bps",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "WalletRateSet",
-    inputs: [
+    "type": "event",
+    "name": "WalletRateSet",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "set",
-        type: "bool",
-        indexed: false,
-        internalType: "bool",
+        "name": "set",
+        "type": "bool",
+        "indexed": false,
+        "internalType": "bool"
       },
       {
-        name: "bps",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "bps",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "error",
-    name: "InvalidConfig",
-    inputs: [],
+    "type": "error",
+    "name": "InvalidConfig",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "NotFeeManager",
-    inputs: [],
+    "type": "error",
+    "name": "NotFeeManager",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "OwnableInvalidOwner",
-    inputs: [
+    "type": "error",
+    "name": "OwnableInvalidOwner",
+    "inputs": [
       {
-        name: "owner",
-        type: "address",
-        internalType: "address",
-      },
-    ],
+        "name": "owner",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
   },
   {
-    type: "error",
-    name: "OwnableUnauthorizedAccount",
-    inputs: [
+    "type": "error",
+    "name": "OwnableUnauthorizedAccount",
+    "inputs": [
       {
-        name: "account",
-        type: "address",
-        internalType: "address",
-      },
-    ],
-  },
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
+    ]
+  }
 ] as const;
 
 export const EscalationCouncilAbi = [
   {
-    type: "function",
-    name: "MAX_COUNCIL",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "MAX_COUNCIL",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "MAX_EXPIRY",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "MAX_EXPIRY",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint64",
-        internalType: "uint64",
-      },
+        "name": "",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "approve",
-    inputs: [
+    "type": "function",
+    "name": "approve",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "approvedBy",
-    inputs: [
+    "type": "function",
+    "name": "approvedBy",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
       },
       {
-        name: "member",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "member",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "cancel",
-    inputs: [
+    "type": "function",
+    "name": "cancel",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "configureWallet",
-    inputs: [
+    "type": "function",
+    "name": "configureWallet",
+    "inputs": [
       {
-        name: "council",
-        type: "address[]",
-        internalType: "address[]",
+        "name": "council",
+        "type": "address[]",
+        "internalType": "address[]"
       },
       {
-        name: "threshold",
-        type: "uint8",
-        internalType: "uint8",
+        "name": "threshold",
+        "type": "uint8",
+        "internalType": "uint8"
       },
       {
-        name: "expirySeconds",
-        type: "uint64",
-        internalType: "uint64",
-      },
+        "name": "expirySeconds",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "councilOf",
-    inputs: [
+    "type": "function",
+    "name": "councilOf",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "members",
-        type: "address[]",
-        internalType: "address[]",
+        "name": "members",
+        "type": "address[]",
+        "internalType": "address[]"
       },
       {
-        name: "threshold",
-        type: "uint8",
-        internalType: "uint8",
+        "name": "threshold",
+        "type": "uint8",
+        "internalType": "uint8"
       },
       {
-        name: "expirySeconds",
-        type: "uint64",
-        internalType: "uint64",
-      },
+        "name": "expirySeconds",
+        "type": "uint64",
+        "internalType": "uint64"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "councilVersion",
-    inputs: [
+    "type": "function",
+    "name": "councilVersion",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "getEscalation",
-    inputs: [
+    "type": "function",
+    "name": "getEscalation",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "tuple",
-        internalType: "struct EscalationCouncil.Escalation",
-        components: [
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct EscalationCouncil.Escalation",
+        "components": [
           {
-            name: "wallet",
-            type: "address",
-            internalType: "address",
+            "name": "wallet",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "agent",
-            type: "address",
-            internalType: "address",
+            "name": "agent",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "token",
-            type: "address",
-            internalType: "address",
+            "name": "token",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "to",
-            type: "address",
-            internalType: "address",
+            "name": "to",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "amount",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "amount",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "memo",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "memo",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "expiresAt",
-            type: "uint64",
-            internalType: "uint64",
+            "name": "expiresAt",
+            "type": "uint64",
+            "internalType": "uint64"
           },
           {
-            name: "threshold",
-            type: "uint8",
-            internalType: "uint8",
+            "name": "threshold",
+            "type": "uint8",
+            "internalType": "uint8"
           },
           {
-            name: "approvals",
-            type: "uint8",
-            internalType: "uint8",
+            "name": "approvals",
+            "type": "uint8",
+            "internalType": "uint8"
           },
           {
-            name: "status",
-            type: "uint8",
-            internalType: "enum EscalationCouncil.Status",
+            "name": "status",
+            "type": "uint8",
+            "internalType": "enum EscalationCouncil.Status"
           },
           {
-            name: "councilVersion",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "councilVersion",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "size",
-            type: "uint8",
-            internalType: "uint8",
+            "name": "size",
+            "type": "uint8",
+            "internalType": "uint8"
           },
           {
-            name: "rejections",
-            type: "uint8",
-            internalType: "uint8",
-          },
-        ],
-      },
+            "name": "rejections",
+            "type": "uint8",
+            "internalType": "uint8"
+          }
+        ]
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "hold",
-    inputs: [
+    "type": "function",
+    "name": "hold",
+    "inputs": [
       {
-        name: "agent",
-        type: "address",
-        internalType: "address",
+        "name": "agent",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "token",
-        type: "address",
-        internalType: "address",
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "to",
-        type: "address",
-        internalType: "address",
+        "name": "to",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "amount",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "amount",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "memo",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "memo",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "nonpayable",
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "isMember",
-    inputs: [
+    "type": "function",
+    "name": "isMember",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "account",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "nonces",
-    inputs: [
+    "type": "function",
+    "name": "nonces",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "reject",
-    inputs: [
+    "type": "function",
+    "name": "reject",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "rejectedBy",
-    inputs: [
+    "type": "function",
+    "name": "rejectedBy",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
       },
       {
-        name: "member",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "member",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "sweepExpired",
-    inputs: [
+    "type": "function",
+    "name": "sweepExpired",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "escalationId",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "event",
-    name: "CouncilConfigured",
-    inputs: [
+    "type": "event",
+    "name": "CouncilConfigured",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "version",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
+        "name": "version",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
       },
       {
-        name: "council",
-        type: "address[]",
-        indexed: false,
-        internalType: "address[]",
+        "name": "council",
+        "type": "address[]",
+        "indexed": false,
+        "internalType": "address[]"
       },
       {
-        name: "threshold",
-        type: "uint8",
-        indexed: false,
-        internalType: "uint8",
+        "name": "threshold",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "uint8"
       },
       {
-        name: "expiry",
-        type: "uint64",
-        indexed: false,
-        internalType: "uint64",
-      },
+        "name": "expiry",
+        "type": "uint64",
+        "indexed": false,
+        "internalType": "uint64"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "EscalationApproved",
-    inputs: [
+    "type": "event",
+    "name": "EscalationApproved",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
+        "name": "escalationId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
       },
       {
-        name: "member",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "member",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "count",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "count",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "EscalationHeld",
-    inputs: [
+    "type": "event",
+    "name": "EscalationHeld",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
+        "name": "escalationId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
       },
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "agent",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "agent",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "token",
-        type: "address",
-        indexed: false,
-        internalType: "address",
+        "name": "token",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
       },
       {
-        name: "to",
-        type: "address",
-        indexed: false,
-        internalType: "address",
+        "name": "to",
+        "type": "address",
+        "indexed": false,
+        "internalType": "address"
       },
       {
-        name: "amount",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
+        "name": "amount",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
       },
       {
-        name: "expiresAt",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "expiresAt",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "EscalationRejectVoted",
-    inputs: [
+    "type": "event",
+    "name": "EscalationRejectVoted",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
+        "name": "escalationId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
       },
       {
-        name: "member",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "member",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "count",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "count",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "EscalationSettled",
-    inputs: [
+    "type": "event",
+    "name": "EscalationSettled",
+    "inputs": [
       {
-        name: "escalationId",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
+        "name": "escalationId",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
       },
       {
-        name: "status",
-        type: "uint8",
-        indexed: false,
-        internalType: "enum EscalationCouncil.Status",
+        "name": "status",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum EscalationCouncil.Status"
       },
       {
-        name: "reason",
-        type: "uint8",
-        indexed: false,
-        internalType: "enum Reason",
-      },
+        "name": "reason",
+        "type": "uint8",
+        "indexed": false,
+        "internalType": "enum Reason"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "error",
-    name: "AlreadySigned",
-    inputs: [],
+    "type": "error",
+    "name": "AlreadySigned",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "EscalationMissing",
-    inputs: [],
+    "type": "error",
+    "name": "EscalationMissing",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "EscalationNotExpired",
-    inputs: [],
+    "type": "error",
+    "name": "EscalationNotExpired",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "EscalationNotPending",
-    inputs: [],
+    "type": "error",
+    "name": "EscalationNotPending",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "InvalidCouncil",
-    inputs: [],
+    "type": "error",
+    "name": "InvalidCouncil",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "InvalidExpiry",
-    inputs: [],
+    "type": "error",
+    "name": "InvalidExpiry",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "InvalidThreshold",
-    inputs: [],
+    "type": "error",
+    "name": "InvalidThreshold",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "NotCouncil",
-    inputs: [],
+    "type": "error",
+    "name": "NotCouncil",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "NotWallet",
-    inputs: [],
+    "type": "error",
+    "name": "NotWallet",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "PaymentDenied",
-    inputs: [
+    "type": "error",
+    "name": "PaymentDenied",
+    "inputs": [
       {
-        name: "reason",
-        type: "uint8",
-        internalType: "enum Reason",
-      },
-    ],
-  },
+        "name": "reason",
+        "type": "uint8",
+        "internalType": "enum Reason"
+      }
+    ]
+  }
 ] as const;
 
 export const GuardianModuleAbi = [
   {
-    type: "function",
-    name: "COUPLING_MARGIN",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "COUPLING_MARGIN",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "MAX_GUARDIANS",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "MAX_GUARDIANS",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "MAX_RECOVERY_DELAY",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "MAX_RECOVERY_DELAY",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "MIN_GUARDIANS",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "MIN_GUARDIANS",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "MIN_RECOVERY_DELAY",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "MIN_RECOVERY_DELAY",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "cancelQueued",
-    inputs: [
+    "type": "function",
+    "name": "cancelQueued",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "cancelRecovery",
-    inputs: [
+    "type": "function",
+    "name": "cancelRecovery",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "configure",
-    inputs: [
+    "type": "function",
+    "name": "configure",
+    "inputs": [
       {
-        name: "guardians_",
-        type: "address[]",
-        internalType: "address[]",
+        "name": "guardians_",
+        "type": "address[]",
+        "internalType": "address[]"
       },
       {
-        name: "threshold",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "threshold",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "delay",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "delay",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "executeRecovery",
-    inputs: [
+    "type": "function",
+    "name": "executeRecovery",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "freeze",
-    inputs: [
+    "type": "function",
+    "name": "freeze",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "reason",
-        type: "bytes",
-        internalType: "bytes",
-      },
+        "name": "reason",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "guardiansOf",
-    inputs: [
+    "type": "function",
+    "name": "guardiansOf",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "guardians",
-        type: "address[]",
-        internalType: "address[]",
+        "name": "guardians",
+        "type": "address[]",
+        "internalType": "address[]"
       },
       {
-        name: "threshold",
-        type: "uint256",
-        internalType: "uint256",
+        "name": "threshold",
+        "type": "uint256",
+        "internalType": "uint256"
       },
       {
-        name: "recoveryDelay",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "recoveryDelay",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "isGuardian",
-    inputs: [
+    "type": "function",
+    "name": "isGuardian",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "account",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "account",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "maturedRecovery",
-    inputs: [
+    "type": "function",
+    "name": "maturedRecovery",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "minOwnerDelay",
-    inputs: [
+    "type": "function",
+    "name": "minOwnerDelay",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "recoveries",
-    inputs: [
+    "type": "function",
+    "name": "recoveries",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "candidate",
-        type: "address",
-        internalType: "address",
+        "name": "candidate",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "eta",
-        type: "uint64",
-        internalType: "uint64",
+        "name": "eta",
+        "type": "uint64",
+        "internalType": "uint64"
       },
       {
-        name: "round",
-        type: "uint64",
-        internalType: "uint64",
+        "name": "round",
+        "type": "uint64",
+        "internalType": "uint64"
       },
       {
-        name: "epoch",
-        type: "uint64",
-        internalType: "uint64",
+        "name": "epoch",
+        "type": "uint64",
+        "internalType": "uint64"
       },
       {
-        name: "cancelledByOwner",
-        type: "bool",
-        internalType: "bool",
+        "name": "cancelledByOwner",
+        "type": "bool",
+        "internalType": "bool"
       },
       {
-        name: "cancelledByGuardian",
-        type: "bool",
-        internalType: "bool",
-      },
+        "name": "cancelledByGuardian",
+        "type": "bool",
+        "internalType": "bool"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "veto",
-    inputs: [
+    "type": "function",
+    "name": "veto",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "id",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "id",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "voteCount",
-    inputs: [
+    "type": "function",
+    "name": "voteCount",
+    "inputs": [
       {
-        name: "key",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "key",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "voteRecovery",
-    inputs: [
+    "type": "function",
+    "name": "voteRecovery",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "candidate",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "candidate",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    outputs: [],
-    stateMutability: "nonpayable",
+    "outputs": [],
+    "stateMutability": "nonpayable"
   },
   {
-    type: "event",
-    name: "GuardianFroze",
-    inputs: [
+    "type": "event",
+    "name": "GuardianFroze",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "guardian",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "guardian",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "GuardiansConfigured",
-    inputs: [
+    "type": "event",
+    "name": "GuardiansConfigured",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "epoch",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
+        "name": "epoch",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
       },
       {
-        name: "guardians",
-        type: "address[]",
-        indexed: false,
-        internalType: "address[]",
+        "name": "guardians",
+        "type": "address[]",
+        "indexed": false,
+        "internalType": "address[]"
       },
       {
-        name: "threshold",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
+        "name": "threshold",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
       },
       {
-        name: "delay",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "delay",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "QueueCancelVoted",
-    inputs: [
+    "type": "event",
+    "name": "QueueCancelVoted",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "guardian",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "guardian",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "votes",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "votes",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "RecoveryCancelled",
-    inputs: [
+    "type": "event",
+    "name": "RecoveryCancelled",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "RecoveryExecuted",
-    inputs: [
+    "type": "event",
+    "name": "RecoveryExecuted",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "newOwner",
-        type: "address",
-        indexed: true,
-        internalType: "address",
-      },
+        "name": "newOwner",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "RecoveryScheduled",
-    inputs: [
+    "type": "event",
+    "name": "RecoveryScheduled",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "candidate",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "candidate",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "eta",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "eta",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "RecoveryVoted",
-    inputs: [
+    "type": "event",
+    "name": "RecoveryVoted",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "guardian",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "guardian",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "candidate",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "candidate",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "votes",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "votes",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "event",
-    name: "VetoVoted",
-    inputs: [
+    "type": "event",
+    "name": "VetoVoted",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "id",
-        type: "bytes32",
-        indexed: true,
-        internalType: "bytes32",
+        "name": "id",
+        "type": "bytes32",
+        "indexed": true,
+        "internalType": "bytes32"
       },
       {
-        name: "guardian",
-        type: "address",
-        indexed: true,
-        internalType: "address",
+        "name": "guardian",
+        "type": "address",
+        "indexed": true,
+        "internalType": "address"
       },
       {
-        name: "votes",
-        type: "uint256",
-        indexed: false,
-        internalType: "uint256",
-      },
+        "name": "votes",
+        "type": "uint256",
+        "indexed": false,
+        "internalType": "uint256"
+      }
     ],
-    anonymous: false,
+    "anonymous": false
   },
   {
-    type: "error",
-    name: "AlreadyVoted",
-    inputs: [],
+    "type": "error",
+    "name": "AlreadyVoted",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "InvalidConfig",
-    inputs: [],
+    "type": "error",
+    "name": "InvalidConfig",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "NoRecovery",
-    inputs: [],
+    "type": "error",
+    "name": "NoRecovery",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "NotAuthorized",
-    inputs: [],
+    "type": "error",
+    "name": "NotAuthorized",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "NotGuardian",
-    inputs: [],
+    "type": "error",
+    "name": "NotGuardian",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "NotReady",
-    inputs: [],
+    "type": "error",
+    "name": "NotReady",
+    "inputs": []
   },
   {
-    type: "error",
-    name: "RecoveryPending",
-    inputs: [],
-  },
+    "type": "error",
+    "name": "RecoveryPending",
+    "inputs": []
+  }
 ] as const;
 
 export const TransferAuthorizationAdapterAbi = [
   {
-    type: "function",
-    name: "RECEIVE_WITH_AUTHORIZATION_TYPEHASH",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "RECEIVE_WITH_AUTHORIZATION_TYPEHASH",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "TRANSFER_WITH_AUTHORIZATION_TYPEHASH",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "TRANSFER_WITH_AUTHORIZATION_TYPEHASH",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "build",
-    inputs: [
+    "type": "function",
+    "name": "build",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "params",
-        type: "bytes",
-        internalType: "bytes",
-      },
+        "name": "params",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "authorization",
-        type: "tuple",
-        internalType: "struct ISignatureAdapter.Authorization",
-        components: [
+        "name": "authorization",
+        "type": "tuple",
+        "internalType": "struct ISignatureAdapter.Authorization",
+        "components": [
           {
-            name: "hash",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "hash",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "token",
-            type: "address",
-            internalType: "address",
+            "name": "token",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "recipient",
-            type: "address",
-            internalType: "address",
+            "name": "recipient",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "amount",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "amount",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "expiry",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "expiry",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "verifier",
-            type: "address",
-            internalType: "address",
-          },
-        ],
-      },
+            "name": "verifier",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "error",
-    name: "InvalidParams",
-    inputs: [],
-  },
+    "type": "error",
+    "name": "InvalidParams",
+    "inputs": []
+  }
 ] as const;
 
 export const GatewayBurnIntentAdapterAbi = [
   {
-    type: "constructor",
-    inputs: [
+    "type": "constructor",
+    "inputs": [
       {
-        name: "gatewayWallet_",
-        type: "address",
-        internalType: "address",
+        "name": "gatewayWallet_",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "gatewayMinter_",
-        type: "address",
-        internalType: "address",
+        "name": "gatewayMinter_",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "usdc_",
-        type: "address",
-        internalType: "address",
+        "name": "usdc_",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "sourceDomain_",
-        type: "uint32",
-        internalType: "uint32",
+        "name": "sourceDomain_",
+        "type": "uint32",
+        "internalType": "uint32"
       },
       {
-        name: "domains",
-        type: "uint32[]",
-        internalType: "uint32[]",
+        "name": "domains",
+        "type": "uint32[]",
+        "internalType": "uint32[]"
       },
       {
-        name: "tokens",
-        type: "address[]",
-        internalType: "address[]",
-      },
+        "name": "tokens",
+        "type": "address[]",
+        "internalType": "address[]"
+      }
     ],
-    stateMutability: "nonpayable",
+    "stateMutability": "nonpayable"
   },
   {
-    type: "function",
-    name: "BURN_INTENT_TYPEHASH",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "BURN_INTENT_TYPEHASH",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "DOMAIN_SEPARATOR",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "DOMAIN_SEPARATOR",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "EIP712_DOMAIN_TYPEHASH",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "EIP712_DOMAIN_TYPEHASH",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "MAX_BLOCKS_AHEAD",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "MAX_BLOCKS_AHEAD",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint256",
-        internalType: "uint256",
-      },
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "TRANSFER_SPEC_TYPEHASH",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "TRANSFER_SPEC_TYPEHASH",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "TRANSFER_SPEC_VERSION",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "TRANSFER_SPEC_VERSION",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint32",
-        internalType: "uint32",
-      },
+        "name": "",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "build",
-    inputs: [
+    "type": "function",
+    "name": "build",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "params",
-        type: "bytes",
-        internalType: "bytes",
-      },
+        "name": "params",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "authorization",
-        type: "tuple",
-        internalType: "struct ISignatureAdapter.Authorization",
-        components: [
+        "name": "authorization",
+        "type": "tuple",
+        "internalType": "struct ISignatureAdapter.Authorization",
+        "components": [
           {
-            name: "hash",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "hash",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "token",
-            type: "address",
-            internalType: "address",
+            "name": "token",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "recipient",
-            type: "address",
-            internalType: "address",
+            "name": "recipient",
+            "type": "address",
+            "internalType": "address"
           },
           {
-            name: "amount",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "amount",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "expiry",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "expiry",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "verifier",
-            type: "address",
-            internalType: "address",
-          },
-        ],
-      },
+            "name": "verifier",
+            "type": "address",
+            "internalType": "address"
+          }
+        ]
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "destinationToken",
-    inputs: [
+    "type": "function",
+    "name": "destinationToken",
+    "inputs": [
       {
-        name: "domain",
-        type: "uint32",
-        internalType: "uint32",
-      },
+        "name": "domain",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "token",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "token",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "digest",
-    inputs: [
+    "type": "function",
+    "name": "digest",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "intent",
-        type: "tuple",
-        internalType: "struct GatewayBurnIntentAdapter.Intent",
-        components: [
+        "name": "intent",
+        "type": "tuple",
+        "internalType": "struct GatewayBurnIntentAdapter.Intent",
+        "components": [
           {
-            name: "maxBlockHeight",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "maxBlockHeight",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "maxFee",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "maxFee",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "destinationDomain",
-            type: "uint32",
-            internalType: "uint32",
+            "name": "destinationDomain",
+            "type": "uint32",
+            "internalType": "uint32"
           },
           {
-            name: "destinationContract",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "destinationContract",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "destinationToken",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "destinationToken",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "destinationRecipient",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "destinationRecipient",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "destinationCaller",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "destinationCaller",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "value",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "value",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "salt",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "salt",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "expiry",
-            type: "uint256",
-            internalType: "uint256",
-          },
-        ],
-      },
+            "name": "expiry",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bytes32",
-        internalType: "bytes32",
-      },
+        "name": "",
+        "type": "bytes32",
+        "internalType": "bytes32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "encode",
-    inputs: [
+    "type": "function",
+    "name": "encode",
+    "inputs": [
       {
-        name: "wallet",
-        type: "address",
-        internalType: "address",
+        "name": "wallet",
+        "type": "address",
+        "internalType": "address"
       },
       {
-        name: "intent",
-        type: "tuple",
-        internalType: "struct GatewayBurnIntentAdapter.Intent",
-        components: [
+        "name": "intent",
+        "type": "tuple",
+        "internalType": "struct GatewayBurnIntentAdapter.Intent",
+        "components": [
           {
-            name: "maxBlockHeight",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "maxBlockHeight",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "maxFee",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "maxFee",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "destinationDomain",
-            type: "uint32",
-            internalType: "uint32",
+            "name": "destinationDomain",
+            "type": "uint32",
+            "internalType": "uint32"
           },
           {
-            name: "destinationContract",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "destinationContract",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "destinationToken",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "destinationToken",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "destinationRecipient",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "destinationRecipient",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "destinationCaller",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "destinationCaller",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "value",
-            type: "uint256",
-            internalType: "uint256",
+            "name": "value",
+            "type": "uint256",
+            "internalType": "uint256"
           },
           {
-            name: "salt",
-            type: "bytes32",
-            internalType: "bytes32",
+            "name": "salt",
+            "type": "bytes32",
+            "internalType": "bytes32"
           },
           {
-            name: "expiry",
-            type: "uint256",
-            internalType: "uint256",
-          },
-        ],
-      },
+            "name": "expiry",
+            "type": "uint256",
+            "internalType": "uint256"
+          }
+        ]
+      }
     ],
-    outputs: [
+    "outputs": [
       {
-        name: "",
-        type: "bytes",
-        internalType: "bytes",
-      },
+        "name": "",
+        "type": "bytes",
+        "internalType": "bytes"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "gatewayMinter",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "gatewayMinter",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "gatewayWallet",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "gatewayWallet",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "sourceDomain",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "sourceDomain",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "uint32",
-        internalType: "uint32",
-      },
+        "name": "",
+        "type": "uint32",
+        "internalType": "uint32"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "function",
-    name: "usdc",
-    inputs: [],
-    outputs: [
+    "type": "function",
+    "name": "usdc",
+    "inputs": [],
+    "outputs": [
       {
-        name: "",
-        type: "address",
-        internalType: "address",
-      },
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
     ],
-    stateMutability: "view",
+    "stateMutability": "view"
   },
   {
-    type: "error",
-    name: "InvalidParams",
-    inputs: [],
-  },
+    "type": "error",
+    "name": "InvalidParams",
+    "inputs": []
+  }
 ] as const;

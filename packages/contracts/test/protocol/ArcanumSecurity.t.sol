@@ -109,9 +109,9 @@ contract GreedyFeeLegToken is ERC20 {
     }
 }
 
-/// @notice PoCs for F-1 and F-2. Every test asserts the property the documentation promises and
-///         fails on the code as shipped because the attack works.
-contract ArcanumAuditTest is ArcanumBase {
+/// @notice Security properties of limit accounting, the fee leg and council rejection. Every test
+///         asserts a property the documentation promises.
+contract ArcanumSecurityTest is ArcanumBase {
     function setUp() public {
         setUpProtocol();
         setUpWallet();
@@ -142,7 +142,7 @@ contract ArcanumAuditTest is ArcanumBase {
         vm.stopPrank();
     }
 
-    // ------------------------------------------------ F-1(a): counted more than was checked
+    // ------------------------------------------------ Limit accounting: counted more than was checked
 
     /// The caps are checked against `amount + quotedFee`; the ledger records
     /// `amount + actualFeeDelta`. A token that moves more than the quote on the fee leg puts the
@@ -154,7 +154,7 @@ contract ArcanumAuditTest is ArcanumBase {
 
         // Quoted fee: 30 bps of 99.5 = 298,500, which passes the cap check. The token would move
         // 4 x 298,500 out of the wallet on the fee leg, so the wallet refuses the whole payment
-        // (changed from the audit's expectation that it succeeds within the caps).
+        // rather than succeeding within the caps.
         vm.prank(agent);
         vm.expectRevert(ArcanumWallet.UnsupportedToken.selector);
         wallet.pay(address(tax), vendor, 99_500_000, bytes32("m")); // 99.5 USDC
@@ -172,8 +172,8 @@ contract ArcanumAuditTest is ArcanumBase {
         tax.mint(address(wallet), 10_000 * USDC);
         _armFeeToken(address(tax));
 
-        // Changed from the audit's expectation (payment succeeds): the wallet now refuses a fee
-        // leg that moves more than quoted, so nothing reaches the agent or the vendor.
+        // The wallet refuses a fee leg that moves more than quoted, so nothing reaches the agent or
+        // the vendor.
         vm.prank(agent);
         vm.expectRevert(ArcanumWallet.UnsupportedToken.selector);
         wallet.pay(address(tax), vendor, 99_500_000, bytes32("m"));
@@ -183,7 +183,7 @@ contract ArcanumAuditTest is ArcanumBase {
         assertEq(tax.balanceOf(agent), 0, "agent received value the caps never checked");
     }
 
-    // ------------------------------------------------ F-1(b): the fee leg forwards all the gas
+    // ------------------------------------------------ Fee leg: gas forwarding
 
     /// The fee leg is `call(gas(), ...)`, so 63/64 of the remaining gas goes into the token and
     /// 1/64 comes back. For a token whose fee-leg transfer is much more expensive than the rest
@@ -202,8 +202,8 @@ contract ArcanumAuditTest is ArcanumBase {
 
         // The fee leg now has a fixed stipend. A token whose honest fee transfer burns 100k gas fits
         // it, so every gas limit that lets the payment finish also pays the fee: no starving
-        // window (changed from the audit's 6M burn, which exceeds any stipend and then never
-        // pays a fee whatever the agent does; the second half of this test covers that).
+        // window. A burn above any stipend never pays a fee whatever the agent does; the second
+        // half of this test covers that.
         costly.setBurn(100_000);
         bytes memory callData =
             abi.encodeCall(ArcanumWallet.pay, (address(costly), vendor, 10 * USDC, bytes32("m")));
@@ -254,15 +254,14 @@ contract ArcanumAuditTest is ArcanumBase {
         assertTrue(ok, "the fee path must never block a payment");
     }
 
-    // ------------------------------------------------ F-2: one council member bricks escalations
+    // ------------------------------------------------ Council: one member cannot brick escalations
 
     /// `reject` by any single member is terminal, so the threshold can never be reached
     /// afterwards — every payment above the escalation line becomes unpayable for good.
     function test_aSingleCouncilMemberCannotBrickEscalatedPayments() public {
-        // Changed from the audit's 2-of-2 council: with the threshold equal to the members, one
-        // reject still closes the hold by design (approval can no longer reach it). The audit's
-        // point holds for a 2-of-3 council, which is what this checks: one reject of three must
-        // not stop the other two from approving.
+        // With a 2-of-2 council, one reject closes the hold by design (approval can no longer reach
+        // it). With a 2-of-3 council, which is what this checks, one reject of three must not stop
+        // the other two from approving.
         address councilC = address(0x3003);
         address[] memory members = new address[](3);
         members[0] = councilA;

@@ -53,9 +53,9 @@ contract QueuedActionHook is IPaymentHook {
     }
 }
 
-/// @notice Regression tests for the findings of the external reviews. Each test fails on the
-///         code the reviews were run against.
-contract AuditRegressionsTest is ArcanumBase {
+/// @notice Regression tests for fixed security issues in the wallet, fees, vendor registry and
+///         gateway adapter.
+contract ArcanumRegressionsTest is ArcanumBase {
     bytes4 internal constant MAGIC = 0x1626ba7e;
     bytes4 internal constant INVALID = 0xffffffff;
 
@@ -198,7 +198,7 @@ contract AuditRegressionsTest is ArcanumBase {
         assertEq(_sigCheck(hash), INVALID);
     }
 
-    // ------------------------------------------------ round two
+    // ------------------------------------------------ fees and signatures
 
     /// An approval counts toward fee volume, so signatures can't reuse the free allowance.
     function test_signaturesUseUpTheFreeAllowance() public {

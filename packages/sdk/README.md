@@ -5,7 +5,7 @@ TypeScript SDK for Arcanum governed wallets on Arc Mainnet.
 The SDK talks directly to Arc RPC through `viem`. It does not require an
 Arcanum-hosted API, and it does not custody agent keys. The examples below
 target Arc Mainnet, where the hosted product runs; mainnet wallets hold real
-USDC and the contracts are unaudited, so keep pilot caps small. The deployed
+USDC and the contracts are not independently audited. The deployed
 addresses are in `packages/contracts/deployments/`.
 
 ## Install
