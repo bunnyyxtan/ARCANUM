@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.1 (2026-12-08)
+
+- Documentation only: README and guides updated for Arcanum v2. No code changes.
+
 ## 4.0.0 (2026-12-06)
 
 - Added `arcanum-sdk/wallet`: `ArcanumWalletClient` for governed wallets (simulate,
