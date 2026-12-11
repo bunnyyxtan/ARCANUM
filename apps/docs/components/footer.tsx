@@ -91,11 +91,7 @@ export function Footer() {
           </nav>
         </div>
         <div className="arc-footer-bottom">
-          <p>
-            © {year} Arcanum
-            <span className="arc-footer-sep" aria-hidden="true" />
-            Contracts and SDKs under Apache-2.0
-          </p>
+          <p>© {year} Arcanum</p>
           <a className="arc-footer-github" href={REPOSITORY} aria-label="Arcanum on GitHub">
             <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
               <path
@@ -106,11 +102,7 @@ export function Footer() {
             <span>GitHub</span>
           </a>
         </div>
-        <p className="arc-footer-legal">
-          Built on Arc Network. Arc is a trademark of Circle Internet Group, Inc. or its affiliates.
-          Arcanum is an independent project and is not affiliated with, sponsored by, or endorsed by
-          Circle Internet Group, Inc.
-        </p>
+        <p className="arc-footer-legal">Built on Arc Network.</p>
       </div>
     </footer>
   );

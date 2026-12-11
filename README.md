@@ -96,5 +96,3 @@ Read [CONTRIBUTING.md](./.github/CONTRIBUTING.md). Report vulnerabilities privat
 ## Licence
 
 Apache-2.0. See [LICENSE](./LICENSE).
-
-"Arc" is a trademark of Circle Internet Group, Inc. Arcanum is an independent project and is not affiliated with or endorsed by Circle.
