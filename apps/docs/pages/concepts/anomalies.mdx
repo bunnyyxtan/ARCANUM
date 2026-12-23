@@ -18,11 +18,17 @@ appears on the **Alerts** page.
 
 1. Arcanum holds the oracle's signing key (the `oracleSigner`) and decides when to sign a
    risk score for a wallet.
-2. Anyone can submit that signed score to the [AnomalyOracle](/contracts/anomaly-oracle)
+2. Anyone can submit that signed score to the [AnomalyOracle](/contracts/v2/anomaly-oracle)
    contract. The contract checks the signature.
 3. If the score is above the wallet's threshold and is still fresh, anyone can call
    `triggerFreeze` and the wallet freezes.
 4. A frozen wallet makes no payments until the **owner** reviews it and calls `unfreeze`.
+
+<Callout type="info">
+Today the scoring service runs in watch mode: it scores wallets and records any above their
+freeze line, but signs no scores, so the oracle freezes no wallet yet. Limits, vendor rules, owners and guardians still stop
+payments as described elsewhere.
+</Callout>
 
 The oracle can only freeze. It cannot move funds, change rules or unfreeze. Each score can
 freeze a wallet once, so the same score cannot freeze it again after the owner unfreezes.

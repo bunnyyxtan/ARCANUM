@@ -7,6 +7,21 @@ import { ArcanumMark } from "./components/mark";
 const REPOSITORY = "https://github.com/bunnyyxtan/ARCANUM";
 const SITE = "https://docs.thearcanum.in";
 
+// Names the docs site and links it to the organization described on thearcanum.in.
+const STRUCTURED_DATA = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE}/#website`,
+  name: "Arcanum Docs",
+  url: SITE,
+  publisher: {
+    "@type": "Organization",
+    "@id": "https://thearcanum.in/#organization",
+    name: "ARCANUM",
+    url: "https://thearcanum.in",
+  },
+}).replace(/</g, "\\u003c");
+
 function Logo() {
   return (
     <span className="arcanum-logo">
@@ -71,11 +86,18 @@ function Head() {
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="Arcanum Docs" />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content="https://thearcanum.in/og.png" />
+      <meta property="og:image" content="https://thearcanum.in/share.jpg" />
       <meta name="twitter:card" content="summary_large_image" />
       <link rel="canonical" href={url} />
       <link rel="icon" href="/icon.svg" type="image/svg+xml" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+      {path === "/" && (
+        <script
+          type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD, `<` escaped above
+          dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }}
+        />
+      )}
     </>
   );
 }
@@ -91,7 +113,7 @@ const config: DocsThemeConfig = {
     saturation: 100,
     lightness: { light: 40, dark: 56 },
   },
-  backgroundColor: { light: "250,246,241", dark: "18,20,25" },
+  backgroundColor: { light: "250,246,241", dark: "23,20,18" },
   sidebar: { defaultMenuCollapseLevel: 1, toggleButton: true },
   toc: { backToTop: true },
   editLink: { component: null },

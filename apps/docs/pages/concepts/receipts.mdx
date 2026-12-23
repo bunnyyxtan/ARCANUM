@@ -21,29 +21,38 @@ for, what the rules said, and what actually happened onchain.
 ## Getting and checking a receipt
 
 ```ts
-import { verifyPaymentReceipt } from "arcanum-sdk"
+import { ReceiptApi, verifyPaymentReceipt } from "arcanum-sdk"
 
-const { receipt } = await arc.requestPaymentReceipt(intent)
-console.log(receipt.receipt.decision.verdict) // "allow" | "escalate" | "deny" | "freeze"
+const receipts = new ReceiptApi({ apiUrl: "https://thearcanum.in" })
+const out = await wallet.payWithReceipt(
+  { ...payment, purpose: "API credits", reference: "inv-0001" },
+  receipts,
+)
+console.log(out.receipt.receipt.decision.verdict) // "allow" | "escalate" | "deny" | "freeze"
 
-const check = await verifyPaymentReceipt(receipt)
+// Anyone holding the receipt can check it again later.
+const check = await verifyPaymentReceipt(out.receipt)
 console.log(check.ok)
 ```
+
+`payWithReceipt` requests the receipt, verifies it against the issuer keys, and checks that it
+describes this payment before it sends anything. See [TypeScript SDK](/sdk/typescript#payment-receipts).
 
 Anyone can verify a receipt against the published list of issuer keys, without trusting
 Arcanum's servers.
 
-Receipts are issued for wallets created in the [console](/console), which belong to a
-workspace. For a wallet deployed straight from code, the request is refused with
-`WALLET_NOT_REGISTERED`, and the agent requesting a receipt must be an active agent of the
-wallet.
+Receipts are issued for wallets that belong to a workspace. The [console](/console) adds a
+wallet when you create it there. For a wallet made from code with the Arcanum factory, sign in to
+the console with the account it was created for, in a workspace you own, and it is added too. Until
+then the request is refused with `WALLET_NOT_REGISTERED`. The agent requesting a receipt must be an
+active agent of the wallet.
 
 ## Receipts and real payments
 
 A receipt is a record of a check, not permission to pay. The contract decides again when the
-payment is sent. `executePaymentIntentWithReceipt` sends the payment and links the
+payment is sent. `payWithReceipt` puts the receipt digest in the payment memo and links the
 transaction to the receipt, so you can see the decision and the onchain result side by side,
 including the rare case where they differ.
 
 A denied request never reaches the chain, so its receipt is the only lasting record of the
-denial.
+denial. For month-end reconciliation, see [Audit trail](/use-cases/audit-trail).

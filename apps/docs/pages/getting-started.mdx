@@ -44,8 +44,16 @@ Go to **Wallets** and choose **Create a wallet**, or **New wallet** once you hav
 guide on that page has seven steps. Each step
 is read back from Arc as it lands, so you can leave and come back to finish.
 
-In the first step, **Create the wallet**, choose **Create wallet** and confirm in your wallet.
-The ArcanumFactory deploys a wallet contract that you own. Arcanum holds no key to it.
+In the first step, **Create the wallet**, the ArcanumFactory deploys a wallet contract that you
+own. Arcanum holds no key to it. There are two ways to do it:
+
+- **Create and set up** does the wallet, its USDC limits, your first agent and its first USDC in
+  one signature. Enter the agent's address, the limits, and how much USDC to move. The review
+  lists everything the signature does. If any part fails, nothing happens. The page then
+  continues at [Guardians](#guardians).
+- **Create wallet only** makes an empty wallet, and you set each rule in the steps below.
+
+If your account is a smart account, such as a Safe, only the step by step way is offered.
 
 ### Set the USDC limits
 
@@ -93,6 +101,27 @@ each of them waits for the delay once it is on.
 ### Fund it
 
 Send USDC into the wallet. Your agents pay from this balance, and only you can withdraw it.
+
+If your USDC is on another chain, choose **USDC on another chain?** in the Fund sheet. You can
+bring it from Ethereum, Base, Arbitrum, OP Mainnet, Polygon, Avalanche or Unichain:
+
+1. Switch your browser wallet to that chain and enter the amount.
+2. Sign twice there: once to approve the amount, once to send it. You pay that chain's network fee
+   in its own token, such as ETH on Base.
+3. Circle delivers the USDC to the wallet on Arc through
+   [CCTP](https://developers.circle.com/cctp). You sign nothing on Arc.
+
+Send it from a normal account. A smart account, such as a Safe, can't be used for this yet.
+
+It usually takes under a minute, and can take about 20 minutes when Circle is busy. Circle's
+delivery fee is taken from the amount and shown before you sign. The console follows the transfer
+until Arc confirms it, even if you close the page and come back in the same browser.
+
+If Circle signs a transfer but does not deliver it, the console offers **Finish on Arc**. That is
+one transaction any account can send, and the USDC still goes only to the address you chose.
+
+No USDC on Arc yet? The **New wallet** page can bring it to your own account the same way, so you
+can pay for creating the wallet.
 
 Also send the agent's address about 1 USDC. The agent sends its own transactions and pays their
 network fee in USDC.
