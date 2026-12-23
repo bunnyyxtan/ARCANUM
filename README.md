@@ -6,10 +6,11 @@
 </p>
 
 <p align="center">
-  <a href="https://thearcanum.in">Website</a> ·
-  <a href="https://app.thearcanum.in">Console</a> ·
-  <a href="https://docs.thearcanum.in">Docs</a> ·
-  <a href="https://thearcanum.in/verify">Verify a receipt</a> ·
+  <a href="https://thearcanum.in">Website</a> Â·
+  <a href="https://app.thearcanum.in">Console</a> Â·
+  <a href="https://docs.thearcanum.in">Docs</a> Â·
+  <a href="https://mcp.thearcanum.in">MCP server</a> Â·
+  <a href="https://thearcanum.in/verify">Verify a receipt</a> Â·
   <a href="./.github/SECURITY.md">Security</a>
 </p>
 
@@ -32,6 +33,8 @@ The open protocol layer of Arcanum: the contracts, the SDKs, the receipt verifie
 | `apps/docs` | Documentation site ([docs.thearcanum.in](https://docs.thearcanum.in)) | Apache-2.0 |
 
 The hosted console at [app.thearcanum.in](https://app.thearcanum.in) is built on this protocol. Its source is not in this repository.
+
+The MCP server and the plugins for the Vercel AI SDK, LangChain and the OpenAI Agents SDK are in [arcanum-mcp](https://github.com/bunnyyxtan/arcanum-mcp).
 
 ## How it works
 

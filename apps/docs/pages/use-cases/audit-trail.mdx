@@ -1,0 +1,149 @@
+---
+title: Audit trail for agent payments
+description: Find out why an AI agent's payment was blocked, held or paid, which rule decided it, and what to export for month-end reconciliation.
+---
+
+# Audit trail for agent payments
+
+Arcanum shows why an AI agent's payment was paid, held, blocked or frozen, and which rule
+decided it. The wallet contract on Arc checks every payment against the owner's policy before
+any USDC moves. Paid, held and frozen payments are recorded on Arc. A blocked payment is never
+sent, so its record is a signed receipt, which the agent requests before paying.
+
+## What is recorded for each outcome
+
+| Outcome | What happens | Where it is recorded |
+| --- | --- | --- |
+| Paid | The wallet sends the USDC. | `PaymentExecuted` event on Arc |
+| Held | The payment waits for the approval council. | `PaymentEscalated` event on Arc, then the council's approve, reject, cancel or expire events |
+| Blocked | Nothing is paid. | A signed receipt, if the agent requested one |
+| Frozen | The wallet freezes: nothing is paid, and it stops paying until the owner unfreezes it. | `WalletFrozen` event on Arc, with the reason |
+
+## Why a blocked payment needs a receipt
+
+The SDK checks a payment against the wallet before it sends anything. When the policy blocks the
+payment, the SDK throws an `ArcanumError` with the reason and sends no transaction, so nothing
+about it reaches the chain.
+
+To keep a lasting record, the agent requests a signed receipt as part of paying:
+
+```ts
+import { ReceiptApi } from "arcanum-sdk"
+
+const receipts = new ReceiptApi({ apiUrl: "https://thearcanum.in" })
+const out = await wallet.payWithReceipt(
+  { ...payment, purpose: "Weather data", reference: "inv-2041" },
+  receipts,
+)
+```
+
+`payWithReceipt` asks for the receipt first. On a deny or freeze verdict it sends nothing, so
+the request neither pays nor freezes the wallet, and the receipt keeps the decision and its
+reason. On an allow or escalate verdict it sends the payment with the receipt digest in the
+memo, so the transaction on Arc names the decision it acted on, and then links the transaction
+to the receipt.
+
+If the agent calls plain `pay` and the payment is blocked, the only trace is the error in the
+agent's own logs. Arcanum does not record it.
+
+Receipts are issued for wallets created in the [console](/console), and only to an active agent
+of the wallet. A request from any other signer is refused with `AGENT_NOT_AUTHORIZED` and gets
+no receipt. See [Receipts](/concepts/receipts) for the details.
+
+## Which rule blocked the payment
+
+Every receipt carries a verdict, a reason code and a one-line explanation. Rules are checked in a
+fixed order, and the first one that applies is the one reported.
+
+| Reason | Verdict | Explanation on the receipt |
+| --- | --- | --- |
+| `NONE` | allow | Within the wallet and agent limits; the vendor is permitted. |
+| `AGENT_INACTIVE` | deny, for example outside the agent's start and end time | The agent is not active for this wallet right now. |
+| `TOKEN_DISABLED` | deny | The wallet does not allow payments in this token. |
+| `BLOCKED_VENDOR` | deny | The vendor is blocked for this wallet. |
+| `ALLOWLIST_REQUIRED` | deny | The wallet requires an allowlisted vendor and this vendor is not on the list. |
+| `CATEGORY_DISABLED` | deny | The vendor's category is not enabled for this agent. |
+| `PER_TX_CAP` | deny | The amount is above the per-payment limit. |
+| `PER_VENDOR_CAP` | deny | The amount is above the per-vendor limit. |
+| `WALLET_DAILY_CAP` | deny | The payment would go over the wallet's daily limit. |
+| `WALLET_MONTHLY_CAP` | deny | The payment would go over the wallet's monthly limit. |
+| `AGENT_DAILY_CAP` | deny | The payment would go over this agent's daily limit. |
+| `AGENT_MONTHLY_CAP` | deny | The payment would go over this agent's monthly limit. |
+| `HOOK` | any | A rule added to the wallet made this payment stricter. |
+| `ESCALATED` | escalate | The payment would be held for council approval. |
+| `ESCALATION_THRESHOLD` | deny, when the wallet has no council | The amount is above the escalation line, so the council must approve it. |
+| `FREEZE_TRIGGERED` | freeze | The payment would freeze the wallet. |
+| `WALLET_FROZEN` | freeze | The governed wallet is frozen; no agent payment can execute. |
+
+What to do about each wallet reason is in
+[Errors and reason codes](/sdk/errors#reason-codes).
+
+## Example receipt
+
+An agent has a $500 daily limit, has already spent $420 today, and asks to pay $120. The wallet
+blocks it. The receipt below is abridged: some fields are left out and long values are shortened.
+
+```json
+{
+  "receipt": {
+    "receiptId": "7f3c…",
+    "issuedAt": "2026-12-01T10:14:07Z",
+    "issuer": { "keyId": "…", "address": "0x…" },
+    "request": {
+      "governedWalletAddress": "0x…",
+      "agentSignerAddress": "0x…",
+      "vendorAddress": "0x…",
+      "amount": "120",
+      "purpose": "Weather data",
+      "reference": "inv-2041"
+    },
+    "decision": {
+      "verdict": "deny",
+      "reasonCode": "AGENT_DAILY_CAP",
+      "explanation": "The payment would go over this agent's daily limit."
+    },
+    "evaluation": { "blockNumber": "…", "blockHash": "0x…", "agentActive": true, "frozen": false }
+  },
+  "receiptDigest": "0x…",
+  "signature": "0x…"
+}
+```
+
+The receipt is signed by Arcanum's receipt issuer. Anyone holding it can check the signature
+against the published issuer keys, without trusting Arcanum's servers, or paste it into
+[Verify a receipt](https://thearcanum.in/verify).
+
+A receipt is a record of a check against one Arc block, not permission to pay. The contract
+decides again when the payment is sent, so in rare cases the two differ.
+
+## Month-end reconciliation
+
+Open the console with the wallet owner's wallet.
+
+1. **Activity, Payments:** **Export shown rows (CSV)** saves the payments on screen, with the
+   columns `time`, `wallet`, `agent`, `recipient`, `amount_usdc`, `status` and `tx`. Use
+   **Load older** first to include earlier payments.
+2. **Activity, Events:** the same button saves holds, freezes and rule changes, with the
+   columns `time`, `wallet`, `event` and `tx`.
+3. **Receipts** lists each receipt as Allowed, Held, Blocked or Frozen. Sign in with the wallet
+   that owns the workspace. Open a receipt to see its reason, and download it as JSON.
+4. To match them, open a receipt and compare the transaction under **What the chain did** with
+   the `tx` column of the payments CSV. For a Held receipt that transaction is the hold, so
+   match it in the events CSV instead: the payments CSV shows the later transaction that paid
+   after approval. The link appears once the agent reports the transaction,
+   which `payWithReceipt` does for you. It is shown on screen only: the downloaded JSON is the
+   signed receipt and does not include it.
+
+What to know before you rely on it:
+
+- The payments CSV holds paid payments only. Blocked payments are in **Receipts**.
+- Receipts download one at a time. There is no bulk export.
+- A blocked payment made without a receipt request is not recorded by Arcanum.
+
+## Related
+
+- [Receipts](/concepts/receipts)
+- [Errors and reason codes](/sdk/errors)
+- [Policies](/concepts/policies)
+
+**Audit status:** tested and open source. Not independently audited.

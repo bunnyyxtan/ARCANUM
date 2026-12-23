@@ -41,19 +41,39 @@ allows.
 
 ### Get the agent's address
 
-Create a wallet set and one wallet in it, in the Circle console or with Circle's API
-(`blockchains: ["EVM"]`, `accountType: "EOA"`). Circle returns a wallet id and an address:
+Run this on the machine your agent runs on, with `CIRCLE_API_KEY` and `CIRCLE_ENTITY_SECRET` set
+in the same terminal. The [package page](https://www.npmjs.com/package/arcanum-mcp) shows how to
+set them without leaving them in your shell history.
+
+```bash
+npx arcanum-mcp@0.1.0 setup "Invoice agent"
+```
+
+It creates the wallet in your own Circle account, checks that it can sign, and prints its id and
+address. Your Circle keys go to Circle only. They are never printed or saved, and never sent to
+Arcanum. On the same computer, running it again with the same name gives you the same wallet back.
+The record of names is `circle-setup.json` in the state folder. It holds no secret, but keep it:
+without it, the next run creates a new wallet.
+
+Your agent then needs four settings:
 
 ```bash
 CIRCLE_API_KEY=...            # live API key
 CIRCLE_ENTITY_SECRET=...      # 64 hex characters, registered with Circle
-CIRCLE_WALLET_ID=...          # from Circle when the wallet was created
-CIRCLE_WALLET_ADDRESS=0x...   # the agent address
+CIRCLE_WALLET_ID=...          # printed by the command
+CIRCLE_WALLET_ADDRESS=0x...   # printed by the command: the agent address
 ```
+
+You can also create the wallet yourself with Circle's API (`blockchains: ["EVM"]`,
+`accountType: "EOA"`).
 
 ### Add it to the governed wallet
 
-The owner adds the address with `setAgent` and gives it its own limits with
+For a new wallet, paste the address in the console under **New wallet** and choose **Create and
+set up**. [One signature](/getting-started#create-the-wallet) creates the wallet with its limits,
+the agent and the USDC you choose, including the agent's gas.
+
+For a wallet you already have, the owner adds the address with `setAgent` and gives it its own limits with
 `setAgentLimits`, the same calls as in
 [Set up a wallet from code](/sdk/quickstart#set-up-a-wallet-from-code), or in the console's
 **Agents** tab. Use the Circle

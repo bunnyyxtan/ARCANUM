@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { ArcanumWalletAbi } from "@arcanum/contracts";
 import {
   createPaymentIntentMessage,
@@ -5,10 +6,16 @@ import {
   paymentRequestDigest,
 } from "@arcanum/shared";
 import { signedTestReceipt, testAgentAccount, testIssuer } from "@arcanum/shared/testing";
-import { ContractFunctionRevertedError, defineChain, encodeErrorResult } from "viem";
+import {
+  ContractFunctionRevertedError,
+  defineChain,
+  encodeAbiParameters,
+  encodeErrorResult,
+  encodeEventTopics,
+} from "viem";
 import { describe, expect, it, vi } from "vitest";
 
-import { ArcanumError } from "./errors";
+import { ArcanumError, TransactionRecoveryError, TransferRevertedError } from "./errors";
 import type { ReceiptApi } from "./receipts";
 import {
   ArcanumWalletAgentAbi,
@@ -155,7 +162,7 @@ describe("payWithReceipt", () => {
     reference: "inv-2026-09-0001",
   };
 
-  async function setup(verdict: "allow" | "deny", replayed = false) {
+  async function setup(verdict: "allow" | "deny" | "freeze", replayed = false) {
     const wallet = new ArcanumWalletClient({
       walletAddress: WALLET,
       chain: arc,
@@ -232,6 +239,26 @@ describe("payWithReceipt", () => {
     expect(api.attachEvidence).not.toHaveBeenCalled();
   });
 
+  it("sends nothing when the receipt says freeze", async () => {
+    const { wallet, api, pay } = await setup("freeze");
+
+    const out = await wallet.payWithReceipt(payment, api, { issuers: [testIssuer] });
+
+    expect(out.status).toBe("not_sent");
+    expect(pay).not.toHaveBeenCalled();
+    expect(api.attachEvidence).not.toHaveBeenCalled();
+  });
+
+  it("refuses an otherwise matching receipt from an issuer outside the registry", async () => {
+    const { wallet, api, pay } = await setup("allow");
+
+    // No issuers option: the published registry, which does not hold the test key.
+    await expect(wallet.payWithReceipt(payment, api)).rejects.toMatchObject({
+      code: "RECEIPT_UNVERIFIED",
+    });
+    expect(pay).not.toHaveBeenCalled();
+  });
+
   it("does not act on a replayed receipt unless asked", async () => {
     const { wallet, api, pay } = await setup("allow", true);
 
@@ -252,5 +279,154 @@ describe("payWithReceipt", () => {
     await expect(
       wallet.payWithReceipt({ ...payment, amount: 1_000_000n }, api, { issuers: [testIssuer] }),
     ).rejects.toMatchObject({ code: "RECEIPT_MISMATCH" });
+  });
+});
+
+describe("WALLET_REASONS", () => {
+  it("matches the Solidity Reason enum member for member", () => {
+    const source = readFileSync(
+      new URL("../../contracts/src/protocol/interfaces/IArcanumProtocol.sol", import.meta.url),
+      "utf8",
+    );
+    const body = source.match(/enum Reason \{([^}]*)\}/)?.[1] ?? "";
+    const members = body
+      .split(",")
+      .map((member) => member.trim())
+      .filter(Boolean);
+    expect(members[0]).toBe("NONE");
+    expect([...WALLET_REASONS]).toEqual(members);
+  });
+});
+
+describe("pay and payBatch read the chain's own outcome", () => {
+  const arc = defineChain({
+    id: 5042,
+    name: "Arc",
+    nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 18 },
+    rpcUrls: { default: { http: ["http://127.0.0.1:1"] } },
+  });
+  const WALLET = "0x1000000000000000000000000000000000000001" as const;
+  const OTHER = "0x5000000000000000000000000000000000000005" as const;
+  const VENDOR = "0x2000000000000000000000000000000000000002" as const;
+  const USDC = "0x3600000000000000000000000000000000000000" as const;
+  const TX = `0x${"22".repeat(32)}` as const;
+  const payment = { token: USDC, to: VENDOR, amount: 12_500_000n };
+
+  // A real encoded log, so parseEventLogs and the wallet-address filter both run.
+  function eventLog(address: string, eventName: string, args: Record<string, unknown>) {
+    const item = ArcanumWalletAgentAbi.find(
+      (entry) => entry.type === "event" && entry.name === eventName,
+    ) as { inputs: readonly { name: string; type: string; indexed?: boolean }[] };
+    const plain = item.inputs.filter((input) => !input.indexed);
+    return {
+      address,
+      topics: encodeEventTopics({ abi: ArcanumWalletAgentAbi, eventName, args } as never),
+      data: encodeAbiParameters(plain as never, plain.map((input) => args[input.name]) as never),
+    };
+  }
+  const executed = (address: string, fee: bigint) =>
+    eventLog(address, "PaymentExecuted", {
+      agent: testAgentAccount.address,
+      token: USDC,
+      to: VENDOR,
+      amount: payment.amount,
+      fee,
+      memo: `0x${"00".repeat(32)}`,
+      escalationId: `0x${"00".repeat(32)}`,
+    });
+  const frozen = (reason: number) =>
+    eventLog(WALLET, "WalletFrozen", { source: 1, reason, by: WALLET, data: "0x" });
+
+  function onChain(receipt: { status: "success" | "reverted"; logs: unknown[] }) {
+    const wallet = new ArcanumWalletClient({
+      walletAddress: WALLET,
+      chain: arc,
+      agentSigner: testAgentAccount,
+    });
+    const clients = wallet as unknown as {
+      publicClient: Record<string, (...args: never[]) => unknown>;
+      walletClient: Record<string, (...args: never[]) => unknown>;
+    };
+    const simulate = vi
+      .spyOn(clients.publicClient, "simulateContract")
+      .mockResolvedValue({ request: { functionName: "pay" } } as never);
+    vi.spyOn(clients.publicClient, "estimateContractGas").mockResolvedValue(1_000_000n as never);
+    vi.spyOn(clients.publicClient, "estimateFeesPerGas").mockResolvedValue({
+      maxFeePerGas: 1_000_000_000n,
+      maxPriorityFeePerGas: 1_000_000_000n,
+    } as never);
+    const write = vi.spyOn(clients.walletClient, "writeContract").mockResolvedValue(TX as never);
+    vi.spyOn(clients.publicClient, "waitForTransactionReceipt").mockResolvedValue(receipt as never);
+    return { wallet, simulate, write };
+  }
+
+  it("submits the requested units and reports the fee emitted by this wallet", async () => {
+    const { wallet, simulate, write } = onChain({
+      status: "success",
+      logs: [executed(OTHER, 999n), executed(WALLET, 37_500n)],
+    });
+
+    const out = await wallet.pay(payment);
+
+    expect(out).toEqual({ status: "paid", txHash: TX, fee: 37_500n });
+    expect(simulate.mock.calls[0]?.[0]).toMatchObject({
+      functionName: "pay",
+      args: [USDC, VENDOR, 12_500_000n, `0x${"00".repeat(32)}`],
+    });
+    // 30% gas headroom and the 20 gwei floor Arc needs, as literal protocol values.
+    expect(write.mock.calls[0]?.[0]).toMatchObject({
+      gas: 1_300_000n,
+      maxFeePerGas: 20_000_000_000n,
+    });
+  });
+
+  it("does not take a payment event from another contract as this wallet's", async () => {
+    const { wallet } = onChain({ status: "success", logs: [executed(OTHER, 1n)] });
+
+    await expect(wallet.pay(payment)).rejects.toMatchObject({
+      code: "OUTCOME_MISSING",
+      txHash: TX,
+    });
+  });
+
+  it("keeps the hash when the evidence is empty", async () => {
+    const { wallet } = onChain({ status: "success", logs: [] });
+
+    const error = await wallet.pay(payment).catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(TransactionRecoveryError);
+    expect(error).toMatchObject({ code: "OUTCOME_MISSING", txHash: TX });
+  });
+
+  it("reports a reverted transaction as reverted, never as paid", async () => {
+    const { wallet } = onChain({ status: "reverted", logs: [executed(WALLET, 1n)] });
+
+    const error = await wallet.pay(payment).catch((caught: unknown) => caught);
+
+    expect(error).toBeInstanceOf(TransferRevertedError);
+    expect(error).toMatchObject({ txHash: TX });
+  });
+
+  it("refuses to call an incomplete batch settled", async () => {
+    const { wallet } = onChain({ status: "success", logs: [executed(WALLET, 1n)] });
+
+    await expect(wallet.payBatch([payment, payment])).rejects.toMatchObject({
+      code: "OUTCOME_INCONSISTENT",
+      txHash: TX,
+    });
+  });
+
+  it("returns a frozen batch with only the earlier items paid", async () => {
+    const reason = WALLET_REASONS.indexOf("HOOK");
+    const { wallet } = onChain({
+      status: "success",
+      logs: [executed(WALLET, 5n), frozen(reason)],
+    });
+
+    await expect(wallet.payBatch([payment, payment])).resolves.toEqual({
+      txHash: TX,
+      fees: [5n],
+      frozen: "HOOK",
+    });
   });
 });

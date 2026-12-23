@@ -20,6 +20,7 @@ const COLUMNS = [
     links: [
       { label: "TypeScript SDK", href: "/sdk/typescript" },
       { label: "Python SDK", href: "/sdk/python" },
+      { label: "MCP server", href: "https://mcp.thearcanum.in" },
       { label: "Integrations", href: "/integrations" },
       { label: "Errors and reason codes", href: "/sdk/errors" },
       { label: "API reference", href: "/api-reference" },
@@ -43,7 +44,7 @@ const COLUMNS = [
       { label: "Status", href: "https://status.thearcanum.in" },
       { label: "Privacy", href: "https://thearcanum.in/privacy" },
       { label: "Terms", href: "https://thearcanum.in/terms" },
-      { label: "Contact", href: "mailto:hello@thearcanum.in" },
+      { label: "Support", href: "mailto:support@thearcanum.in" },
     ],
   },
 ];

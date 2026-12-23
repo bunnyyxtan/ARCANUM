@@ -7,9 +7,9 @@ Project website: [https://thearcanum.in](https://thearcanum.in)
 
 ## Reporting
 
-Report security issues privately through GitHub private vulnerability reporting
-for this repository when available. If private reporting is unavailable, contact
-the maintainer privately before sharing exploit details in public issues.
+Report security issues privately. Email [security@thearcanum.in](mailto:security@thearcanum.in),
+or use GitHub private vulnerability reporting for this repository when available. Do not
+share exploit details in public issues.
 
 Do not include real private keys, seed phrases, service-role keys, API tokens,
 or live user secrets in reports.
@@ -29,9 +29,8 @@ or live user secrets in reports.
 
 - Spam, phishing, or social engineering reports
 - Third-party wallet bugs
-- Arc network outages, RPC problems, or testnet faucet issues
+- Arc network outages or RPC problems
 - Issues that require leaked private keys or compromised user devices
-- Claims about testnet asset value
 - Denial-of-service reports without a practical security impact
 
 ## Bounty Status

@@ -19,19 +19,19 @@
 }
 
 html.dark {
-  --arc-paper: #121419;
-  --arc-surface: #181b21;
-  --arc-ink: #edf0f3;
-  --arc-body: #aab0b9;
-  --arc-muted: #8a909b;
-  --arc-line: #20242b;
-  --arc-line-strong: #343a44;
+  --arc-paper: #171412;
+  --arc-surface: #1f1b18;
+  --arc-ink: #f3ede6;
+  --arc-body: #c0b6ab;
+  --arc-muted: #aea396;
+  --arc-line: #28231f;
+  --arc-line-strong: #433b34;
   --arc-signal: #ff5a1f;
   --arc-signal-deep: #e04a12;
   --arc-signal-rgb: 255, 90, 31;
-  --arc-ink-rgb: 237, 240, 243;
+  --arc-ink-rgb: 243, 237, 230;
   --arc-link: #ff7a45;
-  --arc-code-bg: #16181d;
+  --arc-code-bg: #1b1815;
 }
 
 /* The app's dark-mode foundry grid. */
@@ -625,4 +625,31 @@ html .nextra-content table tr:nth-child(even) {
 :focus-visible {
   outline: 2px solid var(--arc-signal);
   outline-offset: 2px;
+}
+
+/* Nextra ships cool greys in dark mode; remap them to the warm tokens. */
+html.dark body,
+html.dark body .nextra-content,
+html.dark body [class*="dark:_text-gray-1"],
+html.dark body [class*="dark:_text-gray-2"],
+html.dark body [class*="dark:_text-slate-1"] {
+  color: var(--arc-ink);
+}
+html.dark body [class*="dark:_text-gray-3"] {
+  color: var(--arc-body);
+}
+html.dark body [class*="dark:_text-gray-4"],
+html.dark body [class*="dark:_text-neutral-4"],
+html.dark body kbd {
+  color: var(--arc-muted);
+}
+html.dark body [class*="dark:_border-gray-"],
+html.dark body [class*="dark:_border-neutral-"],
+html.dark body .nextra-sidebar-footer,
+html.dark body .nextra-toc-footer,
+html.dark body kbd {
+  border-color: var(--arc-line-strong);
+}
+html.dark body [class*="dark:_bg-gray-600"]:nth-child(2n) {
+  background-color: var(--arc-surface);
 }
