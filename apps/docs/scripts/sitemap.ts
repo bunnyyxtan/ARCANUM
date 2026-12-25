@@ -1,9 +1,8 @@
-import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
 import { readdir, writeFile } from "node:fs/promises";
 import { join, relative } from "node:path";
+import { fullHistory, lastChanged } from "../last-changed";
+import { SITE } from "../site";
 
-const SITE = "https://docs.thearcanum.in";
 const OUT = "out";
 
 async function pages(dir: string): Promise<string[]> {
@@ -28,28 +27,9 @@ const urls = (await pages(OUT))
   .map((path) => (path === "index" ? "" : path.replace(/\/index$/, "")))
   .sort();
 
-const git = (...args: string[]) => {
-  try {
-    return execFileSync("git", args, { encoding: "utf8" }).trim();
-  } catch {
-    return "";
-  }
-};
-
-// A shallow clone would give every page the same date, which is worse than none.
-const fullHistory = git("rev-parse", "--is-shallow-repository") === "false";
-
-// Date of the last commit that touched the page's source, or none when it cannot be told.
-function lastmod(path: string): string {
-  if (!fullHistory) return "";
-  const base = join("pages", path || "index");
-  const source = [`${base}.mdx`, `${base}.md`, join(base, "index.mdx")].find(existsSync);
-  return source ? git("log", "-1", "--format=%cs", "--", source) : "";
-}
-
 const body = urls
   .map((path) => {
-    const date = lastmod(path);
+    const date = lastChanged(path);
     return `  <url><loc>${SITE}/${path}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
   })
   .join("\n");

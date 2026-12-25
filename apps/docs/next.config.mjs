@@ -1,9 +1,9 @@
 import nextra from "nextra";
 
 const withNextra = nextra({
-  theme: "nextra-theme-docs",
-  themeConfig: "./theme.config.tsx",
   defaultShowCopyCode: true,
+  // Reason codes and SDK calls live in code blocks, so search reads those too.
+  search: { codeblocks: true },
   mdxOptions: {
     rehypePrettyCodeOptions: {
       theme: { light: "vitesse-light", dark: "vitesse-dark" },

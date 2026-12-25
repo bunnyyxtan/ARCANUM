@@ -24,5 +24,4 @@ export default {
   updates: "Updates",
   community: "Community",
   blog: { title: "Blog", display: "hidden" },
-  "404": { title: "Page not found", display: "hidden", theme: { layout: "full" } },
 };
