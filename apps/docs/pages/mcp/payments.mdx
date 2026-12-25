@@ -1,0 +1,231 @@
+---
+title: Let an agent pay
+description: Run the Arcanum MCP server on your own computer with an agent's key, so your agent can pay in USDC inside the limits you set.
+---
+
+import { Steps, Tabs } from "nextra/components"
+import { Callout } from "../../components/callout"
+
+# Let an agent pay
+
+By the end of this guide an agent pays from your Arcanum wallet through the MCP server on your own
+computer. The wallet contract still decides every payment, so the agent can only spend inside the
+limits you set.
+
+<Callout type="warning">
+Arcanum runs on **Arc Mainnet**, so every payment moves real USDC. Start with low limits and a small
+amount.
+</Callout>
+
+**You need:** Node.js 20 or newer, an Arcanum wallet made in the console with some USDC in it (see
+[Get started](/getting-started)), and about 1 USDC for the agent's network fees.
+
+<Steps>
+
+### Give the agent its own key
+
+Never use the owner's key. The agent gets its own, which can only spend inside its limits.
+
+<Tabs items={["Key on your computer", "Circle wallet"]} storageKey="agent-signer">
+  <Tabs.Tab>
+
+[Make the agent key](/sdk/quickstart#make-the-agent-key) shows a short script that creates the key and
+prints its address. The key goes into the settings below. The address goes to the console.
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+Circle can hold the agent's key instead. With `CIRCLE_API_KEY` and `CIRCLE_ENTITY_SECRET` set in your
+terminal, run:
+
+```bash
+npx arcanum-mcp@0.1.0 setup "Invoice agent"
+```
+
+It creates a wallet in your own Circle account, checks that it can sign, and prints its id and address.
+[Circle Wallets as the agent's key](/integrations#circle-wallets-as-the-agents-key) explains what you
+need from Circle and how to keep it safe.
+
+  </Tabs.Tab>
+</Tabs>
+
+### Add the agent to your wallet
+
+In the console, open your wallet's **Agents** tab, add the agent's address and give it its own limits.
+An agent with no limits of its own cannot pay. Keep them low: they decide how much a tricked agent
+could spend.
+
+### Send the agent its network fee
+
+Send about 1 USDC to the agent's address on Arc. The agent sends its own transactions, and Arc's network
+fee is paid in USDC. The money it spends stays in the wallet.
+
+### Add the server to your AI app
+
+Add this to your app's MCP config:
+
+<Tabs items={["Key on your computer", "Circle wallet"]} storageKey="agent-signer">
+  <Tabs.Tab>
+
+```json
+{
+  "mcpServers": {
+    "arcanum": {
+      "command": "npx",
+      "args": ["-y", "arcanum-mcp"],
+      "env": {
+        "ARCANUM_WALLET": "0x...",
+        "AGENT_PRIVATE_KEY": "0x...",
+        "ARCANUM_MAX_PAY": "10"
+      }
+    }
+  }
+}
+```
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+```json
+{
+  "mcpServers": {
+    "arcanum": {
+      "command": "npx",
+      "args": ["-y", "arcanum-mcp"],
+      "env": {
+        "ARCANUM_WALLET": "0x...",
+        "CIRCLE_API_KEY": "...",
+        "CIRCLE_ENTITY_SECRET": "...",
+        "CIRCLE_WALLET_ID": "...",
+        "CIRCLE_WALLET_ADDRESS": "0x...",
+        "ARCANUM_MAX_PAY": "10"
+      }
+    }
+  }
+}
+```
+
+  </Tabs.Tab>
+</Tabs>
+
+<Callout type="warning">
+This file now holds secrets in plain text. Keep it readable only by you, and use your app's config for
+your user account, not one inside a project you might commit.
+</Callout>
+
+VS Code uses `servers` in place of `mcpServers`. Restart the app, and it should list six Arcanum tools.
+
+### Test, then pay
+
+Ask for a dry run first, with your own addresses:
+
+```text
+Use Arcanum to check whether agent 0x... can pay 0.10 USDC
+from wallet 0x... to 0x...
+```
+
+If the answer is `ALLOW`, ask for the payment:
+
+```text
+Pay 0.10 USDC to 0x... with Arcanum.
+Purpose: first test. Reference: test-0001
+```
+
+The answer says whether it was paid, with a link to the transaction.
+
+</Steps>
+
+## Settings
+
+| Variable | Meaning |
+| --- | --- |
+| `ARCANUM_WALLET` | The Arcanum wallet the agent pays from. |
+| `AGENT_PRIVATE_KEY` | The agent's key: `0x` and 64 hex characters. |
+| `CIRCLE_API_KEY`, `CIRCLE_ENTITY_SECRET`, `CIRCLE_WALLET_ID`, `CIRCLE_WALLET_ADDRESS` | A Circle wallet that signs in place of `AGENT_PRIVATE_KEY`. Set one or the other, not both. |
+| `ARCANUM_MAX_PAY` | Recommended. The most one call may pay, in USDC. |
+| `ARCANUM_ALLOWED_TO` | Recommended. The only addresses the agent may pay, separated by commas. |
+| `ARCANUM_STATE_DIR` | Optional. The folder for the payment record. Default: `~/.arcanum-mcp`. |
+| `ARC_RPC_URL` | Optional. Your own Arc Mainnet RPC. |
+
+With no wallet and no key set, the server starts with the four reading tools only.
+
+## How a payment works
+
+1. **The agent asks** for a payment, with a recipient, an amount, a purpose and a reference.
+2. **Your computer checks** your maximum, your recipient list and whether this payment was made
+   before.
+3. **The receipt service signs the decision.** If the rules refuse the payment, it stops here and no
+   transaction is sent. If the service cannot be reached, nothing is sent either.
+4. **The agent's key signs** the transaction, on your computer or at Circle.
+5. **The wallet contract decides again** on Arc, and pays, holds, freezes or refuses.
+
+[Receipts](/concepts/receipts) explains what the signed record contains and how anyone can check it.
+
+## References stop double payments
+
+Every payment needs a `reference`: your own id for it, such as an invoice number.
+
+- **The same reference never pays twice** from the same wallet and agent key. If the agent asks again,
+  the server answers with what happened the first time.
+- **A new reference is a new payment.** Take references from your own records and put them in the
+  request. One the model makes up can change when it retries.
+- **Repeats are caught for 10 minutes.** The same amount to the same recipient under a new reference is
+  refused as a possible duplicate. Check what the earlier payment was for. If it was the same invoice, do
+  not pay again. Set `confirmDuplicate` to `true` only for a separate payment. This catches honest
+  mistakes. It does not stop a tricked agent.
+
+## Read the answer
+
+Every answer has an `outcome`, and a `line` that says what to do next. Follow `line` when it says more
+than this table.
+
+| Outcome | What happened | What to do |
+| --- | --- | --- |
+| `sent`, status `paid` | The USDC moved. | Nothing. |
+| `sent`, status `escalated` | The payment is held. No USDC moved yet. | Do not pay again. [Follow the held payment](#when-a-payment-is-held). |
+| `sent`, status `frozen` | Not paid. The wallet froze itself. | Stop. Only the owner can unfreeze it. |
+| `sent`, status `reverted` | The transaction failed. No USDC moved. | Fix the cause, then pay under a new reference. |
+| `refused_locally` | A check on your computer stopped this call. | Fix the cause, then retry with the same reference. If it says `Possible duplicate`, first [check the earlier payment](#references-stop-double-payments). |
+| `not_sent_retryable` | Not sent, for example because the receipt service did not answer. | Retry with the same reference. |
+| `not_sent_final` | This call sent nothing. A rule, the receipt service or the signer refused it, or the reference was already used for another payment. | Read `line` first. If the earlier payment with this reference went out, use a new one only for a separate payment. Otherwise fix the cause and pay under a new reference. |
+| `unknown` | **The payment may have been made.** | Do not pay again with a new reference. Retry later with the same one. If it stays `unknown`, the owner checks the wallet's payments in the console or on the explorer before anything is paid again. |
+
+If the tool itself fails, or your app loses the answer, treat it as `unknown`.
+
+<Callout type="warning">
+Do not add automatic retries that change the reference. After an `unknown` answer, a new reference can
+pay the same invoice twice.
+</Callout>
+
+## When a payment is held
+
+A payment above the wallet's **Council above** amount is held onchain. No USDC moves while it waits.
+
+The agent gets an `approvalUrl`. Send it to your council. Each member opens it, connects their own
+wallet, and approves or rejects. When enough of them approve, the wallet pays. The agent follows it
+with `arcanum_get_escalation` and cannot vote.
+
+Asking `arcanum_pay` again with the same reference keeps answering `escalated`, even after the council
+decides. Pay under a new reference only when `arcanum_get_escalation` shows that the held payment ended
+without paying: rejected, cancelled, expired, denied or invalidated.
+
+[Escalations](/concepts/escalations) covers approvers, expiry and what else can happen.
+
+## Where to run it
+
+The payment record is what stops a double payment, so the server must keep it:
+
+- **One server for each agent key,** across all your computers and apps. Two servers that share a key
+  can collide.
+- **One long-running process with a disk that is kept.** Payments are refused on Vercel, AWS Lambda,
+  Cloud Run and Azure Functions, where the disk is not kept.
+- **In a container,** set a fixed hostname, put `ARCANUM_STATE_DIR` on a persistent disk, and stop the
+  old copy before you start a new one.
+
+The folder holds `payments.json`, which is your payment history and never a key. Do not delete it.
+
+## Next steps
+
+- [Safety and limits](/mcp/safety): what protects you if the agent is tricked.
+- [Agent frameworks](/mcp/frameworks): the same tools in your own code.
+- [Troubleshooting](/mcp/troubleshooting): what each error means.

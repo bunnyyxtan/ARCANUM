@@ -174,7 +174,11 @@ await ownerClient.writeContract({
 
 ## Agent frameworks
 
-The pattern is the same for ElizaOS, Coinbase AgentKit, Virtuals and custom agents: expose a
+The Vercel AI SDK, LangChain and the OpenAI Agents SDK have ready-made Arcanum packages; see
+[Agent frameworks](/mcp/frameworks). Apps that support MCP, such as Claude and Cursor, connect to the
+[MCP server](/mcp) without any code.
+
+For anything else, the pattern is the same for ElizaOS, Coinbase AgentKit, Virtuals and custom agents: expose a
 payment tool that calls the SDK, and keep the agent's own wallet client for everything else.
 
 ```ts

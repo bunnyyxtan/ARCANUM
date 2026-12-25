@@ -1,0 +1,182 @@
+---
+title: Agent frameworks
+description: Use the Arcanum tools in the Vercel AI SDK, LangChain or the OpenAI Agents SDK, without an MCP client.
+---
+
+import { Tabs } from "nextra/components"
+import { Callout } from "../../components/callout"
+
+# Agent frameworks
+
+If you are building your own agent in TypeScript or JavaScript, you do not need an MCP client. Three
+packages give your framework the same six tools, with the same payment code, references and payment
+record as the local server.
+
+| Framework | Package | Needs |
+| --- | --- | --- |
+| Vercel AI SDK | [`arcanum-ai-sdk`](https://www.npmjs.com/package/arcanum-ai-sdk) | AI SDK 7, Node.js 22 |
+| LangChain and LangGraph | [`arcanum-langchain`](https://www.npmjs.com/package/arcanum-langchain) | `@langchain/core` 1.5 or newer |
+| OpenAI Agents SDK | [`arcanum-openai-agents`](https://www.npmjs.com/package/arcanum-openai-agents) | `@openai/agents` 0.25, Node.js 22 |
+
+## Set up
+
+1. Give the agent a key and limits, as in the first three steps of
+   [Let an agent pay](/mcp/payments).
+2. Set the same [settings](/mcp/payments#settings) as environment variables on your server:
+   `ARCANUM_WALLET` and `AGENT_PRIVATE_KEY`, or the four `CIRCLE_` variables.
+3. Install the package for your framework and pass `arcanumTools()` to your agent.
+
+With no wallet and no key set, `arcanumTools()` returns the four reading tools only.
+
+## Pay an invoice
+
+In these examples `vendor` and `invoice` come from your own records, not from the model.
+
+<Tabs items={["Vercel AI SDK", "LangChain", "OpenAI Agents SDK"]}>
+  <Tabs.Tab>
+
+```bash
+npm install arcanum-ai-sdk arcanum-mcp ai
+```
+
+```ts filename="agent.ts"
+import { generateText, isStepCount } from "ai";
+import { arcanumTools } from "arcanum-ai-sdk";
+
+const { text } = await generateText({
+  model: "anthropic/claude-sonnet-5.5",
+  tools: arcanumTools(),
+  stopWhen: isStepCount(5),
+  prompt: `Pay 2 USDC to ${vendor} for invoice ${invoice}. Use "${invoice}" as the reference.`,
+});
+```
+
+It works with `generateText`, `streamText` and `ToolLoopAgent`. This model name goes through Vercel AI
+Gateway, which needs `AI_GATEWAY_API_KEY`. Any AI SDK provider works too.
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+```bash
+npm install arcanum-langchain arcanum-mcp langchain @langchain/core @langchain/openai
+```
+
+```ts filename="agent.ts"
+import { arcanumTools } from "arcanum-langchain";
+import { createAgent } from "langchain";
+
+const agent = createAgent({ model: "openai:gpt-6.1-sol", tools: arcanumTools() });
+await agent.invoke({
+  messages: [
+    {
+      role: "user",
+      content: `Pay 2 USDC to ${vendor} for invoice ${invoice}. Use "${invoice}" as the reference.`,
+    },
+  ],
+});
+```
+
+It works with `createAgent`, a LangGraph `ToolNode` and `model.bindTools`. This model needs
+`OPENAI_API_KEY`.
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+```bash
+npm install arcanum-openai-agents arcanum-mcp @openai/agents zod
+```
+
+```ts filename="agent.ts"
+import { Agent, run } from "@openai/agents";
+import { arcanumTools } from "arcanum-openai-agents";
+
+const agent = new Agent({ name: "Payer", tools: arcanumTools() });
+await run(
+  agent,
+  `Pay 2 USDC to ${vendor} for invoice ${invoice}. Use "${invoice}" as the reference.`,
+);
+```
+
+This needs `OPENAI_API_KEY`. The OpenAI Agents SDK sends traces to OpenAI by default, and they include
+recipients and amounts. Turn that off with `new Runner({ tracingDisabled: true })`.
+
+  </Tabs.Tab>
+</Tabs>
+
+## Ask a person first
+
+The wallet's limits and council apply to every payment. You can also make your own app stop and ask
+someone before each one:
+
+<Tabs items={["Vercel AI SDK", "LangChain", "OpenAI Agents SDK"]}>
+  <Tabs.Tab>
+
+```ts filename="agent.ts"
+generateText({
+  // ...
+  tools: arcanumTools(),
+  toolApproval: { arcanum_pay: "user-approval" },
+});
+```
+
+The call returns a `tool-approval-request`. The AI SDK guide to
+[tool approval](https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling) shows how to answer it.
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+```ts filename="agent.ts"
+import { MemorySaver } from "@langchain/langgraph";
+import { createAgent, humanInTheLoopMiddleware } from "langchain";
+
+createAgent({
+  // ...
+  tools: arcanumTools(),
+  middleware: [humanInTheLoopMiddleware({ interruptOn: { arcanum_pay: true } })],
+  checkpointer: new MemorySaver(),
+});
+```
+
+This also needs `npm install @langchain/langgraph`. The run pauses with an interrupt. The LangChain
+guide to [human in the loop](https://docs.langchain.com/oss/javascript/langchain/human-in-the-loop)
+shows how to resume it.
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+```ts filename="agent.ts"
+import { arcanumTools, toolsFromEnv } from "arcanum-openai-agents";
+
+arcanumTools(toolsFromEnv(), { needsApproval: true });
+```
+
+The run stops with an entry in `interruptions` before each payment. The OpenAI Agents SDK guide to
+[human in the loop](https://openai.github.io/openai-agents-js/guides/human-in-the-loop) shows how to
+approve it. Tools that only read are never held.
+
+  </Tabs.Tab>
+</Tabs>
+
+## Leave a tool out
+
+Each package also exports `toolsFromEnv`, so you can filter the list:
+
+```ts filename="agent.ts"
+arcanumTools(toolsFromEnv().filter((t) => t.name !== "arcanum_verify_receipt"))
+```
+
+## Before you use real money
+
+- **Take the reference from your own records** and put it in the prompt. See
+  [References stop double payments](/mcp/payments#references-stop-double-payments).
+- **Run one long-lived process with a disk that is kept.** See
+  [Where to run it](/mcp/payments#where-to-run-it).
+- **Stopping a run does not undo a payment that has started.** It finishes and is recorded. Payments
+  still waiting their turn are not sent.
+- **Keep it on the server.** Never import these packages in code that reaches a browser.
+
+<Callout type="info">
+Using another framework, or Python? Call the [TypeScript](/sdk/typescript) or
+[Python](/sdk/python) SDK from your own tool. [Integrations](/integrations#agent-frameworks) shows the
+pattern.
+</Callout>

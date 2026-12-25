@@ -1,0 +1,76 @@
+---
+title: Safety and limits
+description: What stops an AI agent from overspending through the Arcanum MCP server, who enforces each rule, and what it cannot protect you from.
+---
+
+import { Callout } from "../../components/callout"
+
+# Safety and limits
+
+An agent reads web pages, invoices and messages, and any of them can try to trick it into paying the
+wrong person. The MCP server is built on the assumption that this will happen one day. The rule that
+matters most is in the wallet contract, where the agent cannot reach it.
+
+## Who enforces what
+
+| Rule | Enforced by | Holds if the agent's key is stolen |
+| --- | --- | --- |
+| Limits per payment, per day and per month | Wallet contract | Yes |
+| Blocked vendors, and approved vendors only | Wallet contract | Yes |
+| Large payments wait for the council | Wallet contract | Yes |
+| No payments while frozen | Wallet contract | Yes |
+| Only the owner changes rules or withdraws | Wallet contract | Yes |
+| `ARCANUM_MAX_PAY` and `ARCANUM_ALLOWED_TO` | Your local server | No |
+| One payment for each reference | Your local server and the receipt service | No |
+
+The last two rows catch mistakes and slow down a tricked agent. Someone who has the agent's key can pay
+without your local server, but not without the contract.
+
+<Callout type="warning">
+**A tricked agent can still spend up to its limits.** Set them to an amount you can afford to lose. For
+an agent that pays the same few vendors, let it pay approved vendors only.
+</Callout>
+
+## Who holds which key
+
+| Key | Where it is |
+| --- | --- |
+| The owner's key | With you. The MCP server never uses it and never asks for it. |
+| The agent's key | In the settings of the app on your computer, or with Circle. With Circle, your API key and entity secret together can sign, so guard them the same way. |
+| Arcanum | Holds neither. |
+
+No tool takes a private key or a seed phrase as an input. If an agent asks you for one, stop.
+
+## The hosted server
+
+- **It cannot pay.** It has no key and no payment tools.
+- **It reads only genuine Arcanum wallets.** Each wallet address is checked against the Arcanum wallet
+  code first.
+- **It treats receipts as data.** The text inside a receipt was written by someone else, and the tool's
+  description tells the agent to treat it as data.
+
+## Before you connect real money
+
+1. Use a separate key for each agent, never the owner's.
+2. Give the agent low limits, and raise them when you trust it.
+3. Set **Council above**, so large payments wait for a person.
+4. Set `ARCANUM_MAX_PAY`, and `ARCANUM_ALLOWED_TO` if you know who the agent will pay.
+5. Turn on your app's confirmation for `arcanum_pay` if it has one. The tool is marked as an action
+   with consequences, but only some apps ask you before they run it.
+6. Know how to stop it: [freeze the wallet](/console#freeze-and-unfreeze) or remove the agent in the
+   console.
+
+## Known limits
+
+- **Dry runs are not promises.** Rules, spending and the balance can change before the real payment.
+- **Payments need the receipt service.** If it is down, the local server does not pay. Reading still
+  works, and so does paying through the [SDK](/sdk/typescript) without a receipt.
+- **USDC on Arc Mainnet only.** The tools do not pay in other tokens or on other chains.
+- **TypeScript and JavaScript only** for the framework packages.
+- **No independent audit.** The server is tested and open source. The contracts have not had an
+  external audit either; see the [Security model](/security).
+
+## Report a problem
+
+Email [security@thearcanum.in](mailto:security@thearcanum.in), never a public issue. See
+[Bug bounty](/security/bug-bounty) for how reports are handled.

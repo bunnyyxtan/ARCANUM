@@ -45,6 +45,12 @@ The agent signs its own payments with its own key, using the [TypeScript SDK](/s
 the [Python SDK](/sdk/python). The agent never needs the Arcanum API to pay. See the
 [agent quickstart](/sdk/quickstart).
 
+### Can I use Arcanum from Claude, Cursor or another AI app?
+
+Yes. Connect the [MCP server](/mcp), and the app can read a wallet's limits and test a payment before
+it is sent. To let it pay, run the server on your own computer with an agent's key. See
+[Let an agent pay](/mcp/payments).
+
 ### What happens to a payment above my council line?
 
 It is held. The council members approve or reject it, and when enough approve, the USDC moves.

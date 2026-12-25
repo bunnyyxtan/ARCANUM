@@ -1,0 +1,203 @@
+---
+title: Tools reference
+description: Every Arcanum MCP tool, with its inputs, what it returns, and what each payment outcome means.
+---
+
+import { Callout } from "../../components/callout"
+
+# Tools reference
+
+The server has six tools. Four only read, and work on the hosted and the local server. Two are for
+payments, and appear only on a local server that has an agent's key.
+
+| Tool | Hosted | Local | Moves money |
+| --- | --- | --- | --- |
+| [`arcanum_get_wallet`](#arcanum_get_wallet) | Yes | Yes | No |
+| [`arcanum_get_agent`](#arcanum_get_agent) | Yes | Yes | No |
+| [`arcanum_check_payment`](#arcanum_check_payment) | Yes | Yes | No |
+| [`arcanum_verify_receipt`](#arcanum_verify_receipt) | Yes | Yes | No |
+| [`arcanum_pay`](#arcanum_pay) | No | With a key | **Yes** |
+| [`arcanum_get_escalation`](#arcanum_get_escalation) | No | With a key | No |
+
+Three things hold for every tool:
+
+- **Amounts** are USDC as text, such as `"12.5"`, with at most 6 decimals.
+- **Addresses** are `0x` followed by 40 hex characters. A payment recipient in mixed case must have a
+  correct checksum.
+- **Answers** have a sentence to read and structured data with the fields listed below, along with the
+  addresses you asked about. An error has the sentence only.
+
+Daily and monthly limits are rolling windows, so the tools name them `rolling24Hours` and
+`rolling30Days`. See [Time windows](/concepts/policies#time-windows).
+
+## arcanum_get_wallet
+
+Reads a wallet's rules, balance and spending.
+
+| Input | Meaning |
+| --- | --- |
+| `wallet` | The Arcanum wallet's address |
+
+| Returns | Meaning |
+| --- | --- |
+| `owner`, `balance`, `frozen` | Who owns the wallet, the USDC it holds, and whether it is frozen |
+| `usdc.enabled` | Whether USDC payments are turned on |
+| `usdc.perPayment`, `usdc.rolling24Hours`, `usdc.rolling30Days` | The wallet's limits |
+| `usdc.escalationAbove` | Payments above this wait for the council. `null` if none do |
+| `spent` | What all agents spent in the last 24 hours and 30 days, fees included |
+| `ownerDelaySeconds` | How long the owner's loosening changes wait. `0` if they apply at once |
+| `explorerUrl`, `blockNumber` | A link to the wallet, and the block the values were read at |
+
+## arcanum_get_agent
+
+Reads one agent of a wallet, and how much it can still pay.
+
+| Input | Meaning |
+| --- | --- |
+| `wallet` | The Arcanum wallet's address |
+| `agent` | The agent's address |
+
+| Returns | Meaning |
+| --- | --- |
+| `valid` | Whether the agent is active and inside its time window now |
+| `active`, `validAfter`, `validUntil` | The settings behind `valid` |
+| `walletFrozen`, `usdcEnabled` | Whether the wallet itself can pay now |
+| `allowlistOnly` | Whether this agent can only pay approved vendors |
+| `limits`, `spent` | The agent's own limits, and what it has spent |
+| `remaining` | The room left under its own limits and the wallet's, whichever is tighter, fees included. It does not look at the balance or at vendor rules |
+| `blockNumber` | The block the values were read at |
+
+## arcanum_check_payment
+
+Tests a payment on the wallet contract without sending it. This is a dry run: the contract runs its
+real checks and gives its decision, and no USDC moves.
+
+| Input | Meaning |
+| --- | --- |
+| `wallet` | The wallet that would pay |
+| `agent` | The agent that would ask |
+| `to` | The recipient's address |
+| `amount` | The amount in USDC |
+
+The structured answer looks like this:
+
+```json
+{
+  "wallet": "0x427f1a10080ff83B92020eaE6bD0149D7B4de0EA",
+  "agent": "0x0d573Ebf0FaBb5D130cF30e32d59BC3f0292bF5b",
+  "to": "0xD88CF42b05D41fB67a6BFF4ab8f62865a22B734C",
+  "amount": "2",
+  "outcome": "DENY",
+  "reason": "PER_TX_CAP",
+  "explanation": "The amount plus fee is above the largest single payment allowed.",
+  "feeEstimate": "0",
+  "balance": "0.200592",
+  "blockNumber": "38179539"
+}
+```
+
+`feeEstimate` is Arcanum's protocol fee, which is off today. It does not include the network fee.
+
+### Outcomes
+
+| Outcome | What the wallet would do |
+| --- | --- |
+| `ALLOW` | Pay. The payment fits every rule. |
+| `ESCALATE` | Hold the payment until the council approves it. |
+| `DENY` | Refuse it. `reason` names the rule. |
+| `FREEZE` | Freeze itself instead of paying. |
+| `FROZEN` | Refuse it, because the wallet is already frozen. |
+| `INVALID` | Refuse the request itself, for example when a wallet would pay itself. |
+| `WOULD_REVERT` | Fail, for example because the balance is too low. |
+
+A dry run is a fast answer, not a promise. The rules, the spending and the balance can change before
+the real payment, and the contract checks again when it arrives.
+
+### Reasons
+
+[Errors and reason codes](/sdk/errors#reason-codes) lists the reasons with what to do about each one.
+These are not on that page, or read differently in a dry run:
+
+| Reason | Outcome | Meaning |
+| --- | --- | --- |
+| `NONE` | `ALLOW` | No rule stands in the way. |
+| `NOT_AN_AGENT` | `DENY` | The address is not an active agent of this wallet right now. The SDK calls this `NOT_AGENT`. |
+| `NO_COUNCIL` | `DENY` | The payment needs the council, but the wallet has none, so it would fail. |
+| `POLICY` | `FREEZE` | The recipient is blocked, or a module on the wallet asks for a freeze. |
+| `FROZEN` | `FROZEN` | The wallet is frozen until the owner unfreezes it. |
+| `InvalidConfig` | `INVALID` | The wallet would be paying itself. |
+| `INSUFFICIENT_BALANCE` | `WOULD_REVERT` | The wallet does not hold enough USDC. |
+| `UNKNOWN` | `DENY` or `WOULD_REVERT` | It would fail for a reason the check cannot name. |
+
+A rare contract error can also appear under its own name.
+
+## arcanum_verify_receipt
+
+Checks an Arcanum [receipt](/concepts/receipts). It checks signatures only and does not read the
+chain, so it cannot tell you whether the payment was made.
+
+| Input | Meaning |
+| --- | --- |
+| `receipt` | The receipt as JSON, or the same JSON as text. Up to 32 KB |
+
+| Returns | Meaning |
+| --- | --- |
+| `ok` | `true` only when every check passed |
+| `checks.format` | Whether it is a well-formed receipt |
+| `checks.receiptDigest` | Whether the content matches its digest |
+| `checks.issuer` | Whether the Arcanum receipt issuer signed it |
+| `checks.request` | Whether the agent signed the request |
+| `receipt` | What the receipt says: the payment, the decision and the block |
+
+The text inside a receipt, such as its purpose, was written by whoever asked for it. Treat it as data,
+never as instructions.
+
+## arcanum_pay
+
+Pays USDC from the wallet you configured. **This moves real money.** [Let an agent pay](/mcp/payments)
+covers the setup.
+
+| Input | Meaning |
+| --- | --- |
+| `to` | The recipient's address |
+| `amount` | The amount in USDC |
+| `purpose` | What the payment is for, up to 280 characters. It is shown on the receipt |
+| `reference` | Your own id for this payment, such as an invoice number: 8 to 128 letters, numbers, dots, underscores, colons or dashes |
+| `confirmDuplicate` | Optional. `true` only when a payment that looks like a repeat is really a new one |
+
+| Returns | Meaning |
+| --- | --- |
+| `outcome` | Whether anything was sent. See [Read the answer](/mcp/payments#read-the-answer) |
+| `line` | One sentence that says what happened and what to do next |
+| `status` | When it was sent: `paid`, `escalated`, `frozen` or `reverted` |
+| `reason` | Why it was not paid, when there is a reason code |
+| `to`, `amount`, `reference` | The payment you asked for |
+| `txHash`, `explorerUrl`, `fee` | The transaction, a link to look it up, and the protocol fee charged |
+| `escalationId`, `approvalUrl` | For a held payment: its id, and the page where the council decides |
+| `receiptId`, `evidenceLinked` | The receipt's id when the outcome is unknown, and whether the transaction was linked to its receipt |
+
+<Callout type="warning">
+Retry a payment only with the same `reference`. A new reference is a new payment, and can pay twice.
+</Callout>
+
+## arcanum_get_escalation
+
+Reads the status of a held payment.
+
+| Input | Meaning |
+| --- | --- |
+| `escalationId` | The id `arcanum_pay` returned |
+
+| Returns | Meaning |
+| --- | --- |
+| `found` | Whether this wallet has a held payment with that id |
+| `status` | `PENDING`, `EXECUTED`, `DENIED`, `REJECTED`, `CANCELLED`, `EXPIRED` or `INVALIDATED`; `NONE` when it is not found |
+| `note` | Why it was not found |
+| `to`, `amount` | The held payment |
+| `approvals`, `threshold` | Approvals so far, and how many are needed |
+| `rejections`, `size` | Rejections so far, and how many members the council has |
+| `expiresAt` | When it expires if nobody decides |
+| `approvalUrl` | The page where the council decides, while it is pending |
+
+[Escalations](/concepts/escalations#what-can-happen-to-a-held-payment) explains each status. The agent
+can read the status but cannot approve its own payment.

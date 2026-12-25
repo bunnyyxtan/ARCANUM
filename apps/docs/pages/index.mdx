@@ -17,13 +17,16 @@ can move money out of a wallet.
 ## Start here
 
 <Cards>
-  <Cards.Card title="Set up a wallet in the console" href="/getting-started" arrow />
-  <Cards.Card title="Connect your agent" href="/sdk/quickstart" arrow />
+  <Cards.Card title="Set up a wallet" href="/getting-started" arrow />
+  <Cards.Card title="Connect an AI app" href="/mcp" arrow />
+  <Cards.Card title="Build with the SDK" href="/sdk/quickstart" arrow />
 </Cards>
 
 - **Owners and teams** create wallets, set limits and approve payments in the console at
   [thearcanum.in](https://thearcanum.in). No code is needed. Start with
   [Get started](/getting-started).
+- **People who use AI apps** connect a wallet to Claude, Cursor or any app that supports MCP. Start
+  with the [MCP server](/mcp).
 - **Developers** connect the agent that spends from the wallet with the TypeScript or Python
   SDK. Start with the [Agent quickstart](/sdk/quickstart).
 - **Reviewers and auditors** read [How it works](/architecture), the
@@ -66,6 +69,8 @@ decision.
 - **Protocol fee:** off at launch. The contracts cap it at 0.3% of a payment, and it can only be
   changed through the 48-hour timelock; see [FeeController](/contracts/v2/fee-controller).
 - **SDKs:** `arcanum-sdk` 4.0.1 on npm and PyPI.
+- **MCP server:** `arcanum-mcp` 0.1.0 on npm, hosted at
+  [mcp.thearcanum.in](https://mcp.thearcanum.in).
 - **Source:** contracts, SDKs and these docs are public on
   [GitHub](https://github.com/bunnyyxtan/ARCANUM).
 - **Live status:** [status.thearcanum.in](https://status.thearcanum.in).
