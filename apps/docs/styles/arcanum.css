@@ -55,18 +55,18 @@ body {
 }
 
 body,
-.nextra-nav-container-blur,
-.nextra-sidebar-container,
-.nextra-content pre,
+.nextra-navbar-blur,
+.nextra-sidebar,
+article[class] pre,
 footer {
   transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
   body,
-  .nextra-nav-container-blur,
-  .nextra-sidebar-container,
-  .nextra-content pre,
+  .nextra-navbar-blur,
+  .nextra-sidebar,
+  article[class] pre,
   footer {
     transition: none;
   }
@@ -80,9 +80,10 @@ samp {
 }
 
 /* Header */
-.nextra-nav-container .nextra-nav-container-blur {
+.nextra-navbar .nextra-navbar-blur {
   background: rgb(var(--nextra-bg) / 0.85);
   backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 0;
   box-shadow: inset 0 -1px 0 var(--arc-line);
 }
 
@@ -110,7 +111,7 @@ samp {
 /* Icon and small controls: the ghost pill from the landing page (outline, ink fill rises on
    hover). Header GitHub and theme toggle, sidebar theme switch and collapse button. */
 .arcanum-theme-toggle,
-.nextra-nav-container a[href*="github.com"],
+.nextra-navbar a[href*="github.com"],
 .nextra-sidebar-footer button {
   position: relative;
   isolation: isolate;
@@ -127,13 +128,13 @@ samp {
 }
 
 .arcanum-theme-toggle,
-.nextra-nav-container a[href*="github.com"],
+.nextra-navbar a[href*="github.com"],
 .nextra-sidebar-footer button:not([title]) {
   width: 36px;
   height: 36px;
 }
 
-.nextra-nav-container a[href*="github.com"] svg {
+.nextra-navbar a[href*="github.com"] svg {
   width: 18px;
   height: 18px;
 }
@@ -147,7 +148,7 @@ html .nextra-sidebar-footer button[title] {
 }
 
 .arcanum-theme-toggle::before,
-.nextra-nav-container a[href*="github.com"]::before,
+.nextra-navbar a[href*="github.com"]::before,
 .nextra-sidebar-footer button::before {
   content: "";
   position: absolute;
@@ -160,7 +161,7 @@ html .nextra-sidebar-footer button[title] {
 }
 
 .arcanum-theme-toggle:hover,
-.nextra-nav-container a[href*="github.com"]:hover,
+.nextra-navbar a[href*="github.com"]:hover,
 html .nextra-sidebar-footer button:hover {
   border-color: var(--arc-ink);
   background: transparent;
@@ -169,13 +170,13 @@ html .nextra-sidebar-footer button:hover {
 }
 
 .arcanum-theme-toggle:hover::before,
-.nextra-nav-container a[href*="github.com"]:hover::before,
+.nextra-navbar a[href*="github.com"]:hover::before,
 .nextra-sidebar-footer button:hover::before {
   transform: translateY(0);
 }
 
 .arcanum-theme-toggle:active,
-.nextra-nav-container a[href*="github.com"]:active,
+.nextra-navbar a[href*="github.com"]:active,
 .nextra-sidebar-footer button:active {
   transform: translateY(2px);
 }
@@ -183,54 +184,88 @@ html .nextra-sidebar-footer button:hover {
 @media (prefers-reduced-motion: reduce) {
   .arcanum-theme-toggle,
   .arcanum-theme-toggle::before,
-  .nextra-nav-container a[href*="github.com"],
-  .nextra-nav-container a[href*="github.com"]::before,
+  .nextra-navbar a[href*="github.com"],
+  .nextra-navbar a[href*="github.com"]::before,
   .nextra-sidebar-footer button,
   .nextra-sidebar-footer button::before {
     transition: none;
   }
 }
 
-/* Sidebar */
-.nextra-sidebar-container {
+/* Sidebar, and the same list in the phone menu */
+.nextra-sidebar {
   border-right: 1px solid var(--arc-line);
 }
 
-.nextra-sidebar-container li > a,
-.nextra-sidebar-container li > button {
+:is(.nextra-sidebar, .nextra-mobile-nav) li > a,
+:is(.nextra-sidebar, .nextra-mobile-nav) li > button {
   color: var(--arc-muted);
   font-size: 14px;
+  line-height: 1.5;
   border-radius: 6px;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
-.nextra-sidebar-container li > a:hover,
-.nextra-sidebar-container li > button:hover {
+:is(.nextra-sidebar, .nextra-mobile-nav) li > a:hover,
+:is(.nextra-sidebar, .nextra-mobile-nav) li > button:hover {
   background: var(--arc-surface);
   color: var(--arc-ink);
 }
 
-/* nextra-theme-docs 3.3.1 bug: "Show sidebar" measures the menu while it is still collapsed
-   and leaves an inline width (about 47px) on it, so every label wraps letter by letter. */
-.nextra-sidebar-container ._transform-gpu._opacity-100,
-.nextra-sidebar-container ._transform-gpu._opacity-100 > div {
-  width: auto !important;
-}
-
-.nextra-sidebar-container li.active > a {
+:is(.nextra-sidebar, .nextra-mobile-nav) li.active > a {
   background: var(--arc-surface);
   color: var(--arc-ink);
   font-weight: 500;
 }
 
-/* Article */
-.nextra-content {
+/* Fade only the two ends of a scrolling list; the theme's mask also dims the middle. */
+@media not (prefers-contrast: more) {
+  .nextra-mask {
+    mask-image: linear-gradient(transparent, #000 20px calc(100% - 20px), transparent);
+  }
+}
+
+.nextra-search-results mark {
+  background: none;
+  color: var(--arc-link);
+}
+
+/* The page's own headings under its name in the phone menu (components/mobile-toc.tsx) */
+.arc-mobile-toc {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0 12px;
+  padding-left: 12px;
+  border-left: 1px solid var(--arc-line);
+}
+
+.arc-mobile-toc a {
+  display: flex;
+  gap: 8px;
+  padding: 6px 8px;
+}
+
+.arc-mobile-toc a::before {
+  content: "#";
+  opacity: 0.25;
+}
+
+/* Article (the class only adds weight, so these win over the theme's own rules) */
+article[class] {
   color: var(--arc-body);
   font-size: 16px;
   line-height: 1.75;
 }
 
-.nextra-content h1 {
+/* Phones: line the text up with the logo, and clear of a notch. */
+@media (max-width: 767px) {
+  article[class] {
+    padding-right: max(env(safe-area-inset-right), 24px);
+    padding-left: max(env(safe-area-inset-left), 24px);
+  }
+}
+
+article[class] h1 {
   margin-top: 0.5rem;
   color: var(--arc-ink);
   font-size: clamp(2rem, 1.6rem + 1.4vw, 2.625rem);
@@ -239,7 +274,7 @@ html .nextra-sidebar-footer button:hover {
   letter-spacing: -0.035em;
 }
 
-.nextra-content h2 {
+article[class] h2 {
   margin-top: 3rem;
   padding-bottom: 0;
   border-bottom: 0;
@@ -250,20 +285,45 @@ html .nextra-sidebar-footer button:hover {
   letter-spacing: -0.025em;
 }
 
-.nextra-content h3 {
+article[class] h3 {
   margin-top: 2.25rem;
   color: var(--arc-ink);
   font-size: 1.125rem;
   font-weight: 600;
+  line-height: 1.75;
   letter-spacing: -0.015em;
 }
 
-.nextra-content p,
-.nextra-content li {
+/* The theme sets every heading inside steps to one large size. */
+article[class] .nextra-steps h3:not([style]) {
+  margin-top: 2.25rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  letter-spacing: -0.015em;
+}
+
+.nextra-steps h3:not([style])::before {
+  margin-top: 3px;
+  background: var(--arc-surface);
+  color: var(--arc-muted);
+}
+
+/* Tab names the theme repeats as hidden headings, so links and search can reach them. */
+article[class] h3[style^="visibility:"] {
+  margin: 0;
+}
+
+/* Space between blocks: 24px, where the theme now uses 20px. */
+:where(article [class*="x:not-first:mt-[1.25em]"]:not(:first-child, :is(ol, ul) :is(ol, ul))) {
+  margin-top: 24px;
+}
+
+article[class] p,
+article[class] li {
   max-width: 70ch;
 }
 
-.nextra-content a:not(.nextra-card):not([class*="subheading"]) {
+article[class] a:not(.nextra-card):not([class*="subheading"]) {
   color: var(--arc-link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -272,16 +332,16 @@ html .nextra-sidebar-footer button:hover {
   transition: text-decoration-color 150ms ease;
 }
 
-.nextra-content a:not(.nextra-card):hover {
+article[class] a:not(.nextra-card):hover {
   text-decoration-color: currentColor;
 }
 
-.nextra-content strong {
+article[class] strong {
   color: var(--arc-ink);
   font-weight: 600;
 }
 
-.nextra-content :not(pre) > code {
+article[class] :not(pre) > code {
   padding: 0.15em 0.4em;
   border: 1px solid var(--arc-line);
   border-radius: 6px;
@@ -290,7 +350,7 @@ html .nextra-sidebar-footer button:hover {
   font-size: 0.85em;
 }
 
-.nextra-content pre {
+article[class] pre {
   border: 1px solid var(--arc-line);
   border-radius: 12px;
   background: var(--arc-code-bg) !important;
@@ -298,29 +358,29 @@ html .nextra-sidebar-footer button:hover {
   line-height: 1.7;
 }
 
-.nextra-content blockquote {
+article[class] blockquote {
   border-left: 2px solid var(--arc-signal);
   color: var(--arc-body);
   font-style: normal;
 }
 
-.nextra-content table th {
+article[class] table th {
   color: var(--arc-ink);
   font-weight: 600;
   text-align: left;
 }
 
-html .nextra-content table tr {
+html article[class] table tr {
   background: transparent;
 }
 
-html .nextra-content table tr:nth-child(even) {
+html article[class] table tr:nth-child(even) {
   background: var(--arc-surface);
 }
 
-.nextra-content table td,
-.nextra-content table th,
-.nextra-content hr {
+article[class] table td,
+article[class] table th,
+article[class] hr {
   border-color: var(--arc-line);
 }
 
@@ -360,14 +420,27 @@ html .nextra-content table tr:nth-child(even) {
   margin-bottom: 0;
 }
 
+.nextra-breadcrumb > :last-child {
+  color: var(--arc-ink);
+}
+
+.nextra-breadcrumb,
+article[class] > div:has(> time) {
+  line-height: 1.75;
+}
+
 /* On this page */
 /* The border above is the only edge: drop the theme's second one, but keep its focus ring. */
-.nextra-content pre:not(:focus-visible) {
+article[class] pre:not(:focus-visible) {
   box-shadow: none;
 }
 
+article[class] pre code {
+  line-height: inherit;
+}
+
 /* Code blocks with a file name: one card, header and code share the edge. */
-.nextra-content .nextra-code > div:has(+ pre) {
+article[class] .nextra-code > div:has(+ pre) {
   border: 1px solid var(--arc-line);
   border-bottom: 0;
   border-radius: 12px 12px 0 0;
@@ -375,76 +448,81 @@ html .nextra-content table tr:nth-child(even) {
   color: var(--arc-muted);
 }
 
-.nextra-content .nextra-code > div + pre {
+article[class] .nextra-code > div + pre {
   border-radius: 0 0 12px 12px;
 }
 
 /* Copy button: always visible, so it can be found on a touch screen. */
-.nextra-content .nextra-code > pre + div {
+article[class] .nextra-code > pre > div:first-child {
   opacity: 1;
 }
 
-.nextra-content .nextra-code button {
+article[class] .nextra-code button {
   border-color: var(--arc-line);
   background: var(--arc-code-bg);
   color: var(--arc-muted);
+  font-size: 16px;
 }
 
-.nextra-content .nextra-code > div:first-child button {
+article[class] .nextra-code > div:first-child button {
   background: transparent;
 }
 
 @media (hover: hover) {
-  .nextra-content .nextra-code button:hover {
+  article[class] .nextra-code button:hover {
     color: var(--arc-ink);
   }
 }
 
 @media (max-width: 640px) {
   /* Below the code, so the buttons never cover it. */
-  .nextra-content .nextra-code > pre + div {
-    position: static;
-    justify-content: flex-end;
-    margin-top: 8px;
+  article[class] .nextra-code:has(> pre:first-child) {
+    padding-bottom: 38px;
+  }
+
+  article[class] .nextra-code > pre > div:first-child {
+    top: auto;
+    right: 0;
+    bottom: 0;
   }
 
   /* With a file name, the copy button is already in the header. */
-  .nextra-content .nextra-code > div + pre + div {
+  article[class] .nextra-code > div + pre > div:first-child {
     display: none;
   }
 
   /* Tables with three or more columns scroll instead of squeezing their text. */
-  .nextra-content tr:has(> :nth-child(3)) > td,
+  article[class] tr:has(> :nth-child(3)) > td,
   .arc-asks td:first-child {
     min-width: 9.5rem;
   }
 }
 
 /* Tabs */
-.nextra-content [role="tablist"] {
+article[class] [role="tablist"] {
   gap: 4px;
   border-color: var(--arc-line);
 }
 
-.nextra-content [role="tab"] {
+article[class] [role="tab"] {
   padding: 10px 12px;
   color: var(--arc-muted);
   font-size: 14px;
 }
 
 @media (hover: hover) {
-  .nextra-content [role="tab"]:hover {
+  article[class] [role="tab"]:hover {
     border-color: var(--arc-line-strong);
     color: var(--arc-ink);
   }
 }
 
-.nextra-content [role="tab"][aria-selected="true"] {
+article[class] [role="tab"][aria-selected="true"] {
   border-color: var(--arc-signal);
   color: var(--arc-ink);
 }
 
-.nextra-content [role="tabpanel"] {
+article[class] [role="tabpanel"] {
   margin-top: 20px;
 }
 
@@ -467,16 +545,16 @@ html .nextra-content table tr:nth-child(even) {
   background: var(--arc-code-bg);
 }
 
-.nextra-content .arc-path p {
+article[class] .arc-path p {
   margin: 0;
 }
 
-.nextra-content .arc-path-title {
+article[class] .arc-path-title {
   color: var(--arc-ink);
   font-weight: 600;
 }
 
-.nextra-content .arc-path-text {
+article[class] .arc-path-text {
   font-size: 14px;
   line-height: 1.6;
 }
@@ -485,7 +563,7 @@ html .nextra-content table tr:nth-child(even) {
   margin-top: 16px;
 }
 
-.nextra-content .arc-path li {
+article[class] .arc-path li {
   display: grid;
   grid-template-columns: 72px minmax(0, 1fr);
   gap: 12px;
@@ -495,7 +573,7 @@ html .nextra-content table tr:nth-child(even) {
   line-height: 1.5;
 }
 
-.nextra-content .arc-path li:last-child {
+article[class] .arc-path li:last-child {
   padding-bottom: 0;
 }
 
@@ -505,6 +583,10 @@ html .nextra-content table tr:nth-child(even) {
 
 .arc-path-step > * {
   display: block;
+}
+
+.nextra-toc :is(p, a) {
+  line-height: 1.5;
 }
 
 .nextra-toc a {
@@ -768,34 +850,45 @@ html .nextra-content table tr:nth-child(even) {
   }
 }
 
-:focus-visible {
-  outline: 2px solid var(--arc-signal);
-  outline-offset: 2px;
+/* In the theme's base layer, so controls that draw their own focus ring do not get two. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--arc-signal);
+    outline-offset: 2px;
+  }
+}
+
+/* High contrast mode drops the theme's rings, which are shadows. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid;
+  }
 }
 
 /* Nextra ships cool greys in dark mode; remap them to the warm tokens. */
 html.dark body,
-html.dark body .nextra-content,
-html.dark body [class*="dark:_text-gray-1"],
-html.dark body [class*="dark:_text-gray-2"],
-html.dark body [class*="dark:_text-slate-1"] {
+html.dark body article[class],
+html.dark body [class*="dark:text-gray-1"],
+html.dark body [class*="dark:text-gray-2"],
+html.dark body [class*="dark:text-slate-1"],
+html.dark body .nextra-code > div:has(+ pre) {
   color: var(--arc-ink);
 }
-html.dark body [class*="dark:_text-gray-3"] {
+html.dark body [class*="dark:text-gray-3"] {
   color: var(--arc-body);
 }
-html.dark body [class*="dark:_text-gray-4"],
-html.dark body [class*="dark:_text-neutral-4"],
+html.dark body [class*="dark:text-gray-4"],
+html.dark body [class*="dark:text-neutral-4"],
 html.dark body kbd {
   color: var(--arc-muted);
 }
-html.dark body [class*="dark:_border-gray-"],
-html.dark body [class*="dark:_border-neutral-"],
+html.dark body [class*="dark:border-gray-"],
+html.dark body [class*="dark:border-neutral-"],
 html.dark body .nextra-sidebar-footer,
-html.dark body .nextra-toc-footer,
+html.dark body .nextra-code > div:has(+ pre),
 html.dark body kbd {
   border-color: var(--arc-line-strong);
 }
-html.dark body [class*="dark:_bg-gray-600"]:nth-child(2n) {
+html.dark body [class*="dark:bg-gray-600"]:nth-child(2n) {
   background-color: var(--arc-surface);
 }

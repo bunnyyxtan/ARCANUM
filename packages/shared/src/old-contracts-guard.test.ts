@@ -40,11 +40,11 @@ const ALLOWED: readonly RegExp[] = [
   // Applied database migrations are history and are never edited.
   /^supabase\/migrations\//,
   // Dated posts and changelogs describe what was true on that date.
-  /^apps\/docs\/pages\/blog\//,
+  /^apps\/docs\/content\/blog\//,
   /(^|\/)CHANGELOG[^/]*$/,
   // The one place the docs describe the earlier deployment, for wallets that still use it.
-  /^apps\/docs\/pages\/contracts\/deployments\.mdx$/,
-  /^apps\/docs\/pages\/governance\.mdx$/,
+  /^apps\/docs\/content\/contracts\/deployments\.mdx$/,
+  /^apps\/docs\/content\/governance\.mdx$/,
   // A test vector captured from a fork run; the council address in it is an input to a hash.
   /^apps\/web\/lib\/chain\/held\.test\.ts$/,
   // The live AnomalyOracle and VendorRegistry compile against these files. They must stay

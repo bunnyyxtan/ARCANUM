@@ -5,7 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "next build && tsx scripts/sitemap.ts",
+    "build": "next build && pagefind --site out --output-path out/_pagefind && tsx scripts/sitemap.ts",
     "dev": "next dev --port 3001",
     "lint": "biome check .",
     "snippets": "tsx scripts/check-snippets.ts",
@@ -14,18 +14,20 @@
   "dependencies": {
     "@arcanum/sdk": "4.0.1",
     "@sentry/nextjs": "^10.74.0",
-    "nextra": "^3.3.0",
-    "nextra-theme-docs": "^3.3.0",
+    "nextra": "^4.6.1",
+    "nextra-theme-docs": "^4.6.1",
     "next": "^15.5.24",
     "posthog-js": "^1.203.1",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "zod": "4.3.6"
   },
   "devDependencies": {
     "@arcanum/config": "2.0.0",
     "@types/node": "^22.15.30",
     "@types/react": "^19.1.6",
     "@types/react-dom": "^19.1.6",
+    "pagefind": "^1.6.0",
     "tsx": "^4.20.6",
     "typescript": "^5.6.0"
   }

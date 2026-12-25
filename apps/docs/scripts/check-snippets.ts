@@ -13,7 +13,7 @@ const SDK = resolve("../../packages/sdk/src");
 type Block = { lang: "ts" | "py"; code: string; file: string; line: number };
 const blocks: Block[] = [];
 
-for await (const file of glob("pages/**/*.mdx")) {
+for await (const file of glob("content/**/*.mdx")) {
   const source = await readFile(file, "utf8");
   for (const match of source.matchAll(/```(ts|tsx|py|python)\n([\s\S]*?)```/g)) {
     const line = source.slice(0, match.index).split("\n").length + 1;
@@ -25,6 +25,9 @@ for await (const file of glob("pages/**/*.mdx")) {
     });
   }
 }
+
+// Finding nothing means the folder moved, not that every sample is fine.
+if (blocks.length === 0) throw new Error("No code samples found in content/");
 
 const skipped = (b: Block) => /(\/\/|#) snippet: skip/.test(b.code);
 const toCheck = blocks.filter((b) => !skipped(b));
