@@ -361,6 +361,152 @@ html .nextra-content table tr:nth-child(even) {
 }
 
 /* On this page */
+/* The border above is the only edge: drop the theme's second one, but keep its focus ring. */
+.nextra-content pre:not(:focus-visible) {
+  box-shadow: none;
+}
+
+/* Code blocks with a file name: one card, header and code share the edge. */
+.nextra-content .nextra-code > div:has(+ pre) {
+  border: 1px solid var(--arc-line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--arc-surface);
+  color: var(--arc-muted);
+}
+
+.nextra-content .nextra-code > div + pre {
+  border-radius: 0 0 12px 12px;
+}
+
+/* Copy button: always visible, so it can be found on a touch screen. */
+.nextra-content .nextra-code > pre + div {
+  opacity: 1;
+}
+
+.nextra-content .nextra-code button {
+  border-color: var(--arc-line);
+  background: var(--arc-code-bg);
+  color: var(--arc-muted);
+}
+
+.nextra-content .nextra-code > div:first-child button {
+  background: transparent;
+}
+
+@media (hover: hover) {
+  .nextra-content .nextra-code button:hover {
+    color: var(--arc-ink);
+  }
+}
+
+@media (max-width: 640px) {
+  /* Below the code, so the buttons never cover it. */
+  .nextra-content .nextra-code > pre + div {
+    position: static;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+
+  /* With a file name, the copy button is already in the header. */
+  .nextra-content .nextra-code > div + pre + div {
+    display: none;
+  }
+
+  /* Tables with three or more columns scroll instead of squeezing their text. */
+  .nextra-content tr:has(> :nth-child(3)) > td,
+  .arc-asks td:first-child {
+    min-width: 9.5rem;
+  }
+}
+
+/* Tabs */
+.nextra-content [role="tablist"] {
+  gap: 4px;
+  border-color: var(--arc-line);
+}
+
+.nextra-content [role="tab"] {
+  padding: 10px 12px;
+  color: var(--arc-muted);
+  font-size: 14px;
+}
+
+@media (hover: hover) {
+  .nextra-content [role="tab"]:hover {
+    border-color: var(--arc-line-strong);
+    color: var(--arc-ink);
+  }
+}
+
+.nextra-content [role="tab"][aria-selected="true"] {
+  border-color: var(--arc-signal);
+  color: var(--arc-ink);
+}
+
+.nextra-content [role="tabpanel"] {
+  margin-top: 20px;
+}
+
+.arc-asks {
+  margin-top: 24px;
+}
+
+/* Hosted and local server paths (components/server-paths.tsx) */
+.arc-paths {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.arc-path {
+  padding: 20px;
+  border: 1px solid var(--arc-line);
+  border-radius: 12px;
+  background: var(--arc-code-bg);
+}
+
+.nextra-content .arc-path p {
+  margin: 0;
+}
+
+.nextra-content .arc-path-title {
+  color: var(--arc-ink);
+  font-weight: 600;
+}
+
+.nextra-content .arc-path-text {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.arc-path ol {
+  margin-top: 16px;
+}
+
+.nextra-content .arc-path li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--arc-line);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nextra-content .arc-path li:last-child {
+  padding-bottom: 0;
+}
+
+.arc-path-by {
+  color: var(--arc-muted);
+}
+
+.arc-path-step > * {
+  display: block;
+}
+
 .nextra-toc a {
   color: var(--arc-muted);
   transition: color 150ms ease;

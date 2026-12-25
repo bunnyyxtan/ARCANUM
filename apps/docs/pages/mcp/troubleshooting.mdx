@@ -1,0 +1,57 @@
+---
+title: Troubleshooting
+description: What each Arcanum MCP error message means and how to fix it, from connecting to paying.
+---
+
+import { Callout } from "../../components/callout"
+
+# Troubleshooting
+
+Find the message you see. If a payment is involved, read
+[Read the answer](/mcp/payments#read-the-answer) before you try again.
+
+## Connecting and reading
+
+| You see | Why | Fix |
+| --- | --- | --- |
+| Four tools, and no `arcanum_pay` | You are on the hosted server, or the local one has no key. | Follow [Let an agent pay](/mcp/payments). |
+| `This address is not a recognised Arcanum wallet on Arc mainnet.` | The address is not an Arcanum wallet, or is the agent's or owner's address. | Copy the wallet's address from the console. |
+| `Arc RPC did not answer, try again.` | Arc could not be read in time. | Try again. On the local server, set `ARC_RPC_URL` to your own RPC if it keeps happening. |
+| `Too many requests, try again in a minute.` | You passed 60 requests a minute, or the shared server is busy. | Wait a minute, or run the server on your own computer. |
+| `Batch requests are not supported. Send one call at a time.` | Your client sent a JSON-RPC batch. | Send one call per request. |
+
+## Starting the local server
+
+The server checks its settings when it starts, and stops if one is wrong. The message is in your app's
+MCP log. It names the setting, never its value.
+
+| You see | Fix |
+| --- | --- |
+| `ARCANUM_WALLET is set but no signer: set AGENT_PRIVATE_KEY or the CIRCLE_* variables.` | Add the agent's key, or all four Circle settings. |
+| `Set AGENT_PRIVATE_KEY or the CIRCLE_* variables, not both.` | Remove one of them. |
+| `Missing CIRCLE_WALLET_ID.` or another Circle setting | Add it. The [setup command](/integrations#get-the-agents-address) prints the wallet's id and address. |
+| `AGENT_PRIVATE_KEY must be 0x followed by 64 hex characters.` | Check that you pasted the key, not the address. |
+| `ARCANUM_MAX_PAY must be a USDC amount like 25 or 2.5.` | Write a plain number, without a currency sign. |
+| `Payments need one long-running process with a disk that is kept...` | Run it on a server or your own computer. See [Where to run it](/mcp/payments#where-to-run-it). |
+
+## Paying
+
+| You see | Why | Fix |
+| --- | --- | --- |
+| A reason such as `PER_TX_CAP` | A rule of the wallet refused the payment. | See [Errors and reason codes](/sdk/errors#reason-codes). |
+| `WALLET_NOT_REGISTERED` | The receipt service does not know this wallet. | Sign in to the console with the account the wallet was created for; see [Receipts](/concepts/receipts#getting-and-checking-a-receipt). Then pay under a new reference, because the old one keeps its refusal. |
+| `Possible duplicate of ...` | The same amount went, or may have gone, to the same recipient in the last 10 minutes under another reference. | If it was the same invoice, do not pay again. Set `confirmDuplicate` to `true` only for a separate payment. |
+| `another arcanum-mcp server is using this payment record folder` | Two servers share one folder. | Stop one. If they use different keys, give each its own `ARCANUM_STATE_DIR`. |
+| `the recipient is the wallet, its agent or the USDC contract` | The agent used the wrong address. | Check the recipient. |
+| `Outcome unknown` | The payment may have been made. | Do not use a new reference. Retry later with the same one. If it stays unknown, the owner checks the wallet's payments first. |
+
+<Callout type="warning">
+If a server crashed and its folder stays locked, first make sure no other copy is running. Then delete
+`payments.lock` in the state folder. Never delete `payments.json`: it is what stops a double payment.
+</Callout>
+
+## Still stuck
+
+Ask in the [community](/community) or email
+[support@thearcanum.in](mailto:support@thearcanum.in). Never send anyone a private key, a Circle API key
+or an entity secret.

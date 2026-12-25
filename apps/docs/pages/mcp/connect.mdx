@@ -1,0 +1,171 @@
+---
+title: Connect your AI app
+description: Add the hosted Arcanum MCP server to Claude Code, Claude, Cursor, VS Code, ChatGPT or any other MCP client, then try it on a live wallet.
+---
+
+import { Steps, Tabs } from "nextra/components"
+import { Callout } from "../../components/callout"
+
+# Connect your AI app
+
+By the end of this guide your AI app can read any Arcanum wallet and test payments on it. This uses
+the hosted server, which cannot pay. To let an agent pay, see [Let an agent pay](/mcp/payments).
+
+**You need:** an app that supports MCP. You do not need an Arcanum account, a key or a wallet.
+
+<Steps>
+
+### Add the server
+
+<Tabs items={["Claude Code", "Claude", "Cursor", "VS Code", "ChatGPT", "Other apps"]}>
+  <Tabs.Tab>
+
+Run this in your terminal:
+
+```bash
+claude mcp add --transport http arcanum https://mcp.thearcanum.in/mcp
+```
+
+This adds the server to the current project. To have it in all of them, put `--scope user` before
+the name `arcanum`.
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+Add a custom connector with these details. Claude's guide to
+[custom connectors](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+shows where to find it.
+
+| Field | Value |
+| --- | --- |
+| Name | Arcanum |
+| URL | `https://mcp.thearcanum.in/mcp` |
+| Sign-in | None |
+
+On a Team or Enterprise plan, an owner adds it for the organization.
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+Add this to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for all your projects:
+
+```json filename=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "arcanum": { "url": "https://mcp.thearcanum.in/mcp" }
+  }
+}
+```
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+Add this to your workspace:
+
+```json filename=".vscode/mcp.json"
+{
+  "servers": {
+    "arcanum": { "type": "http", "url": "https://mcp.thearcanum.in/mcp" }
+  }
+}
+```
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+Add a custom MCP server with these details. OpenAI's guide to
+[custom MCP servers](https://help.openai.com/en/articles/12584461-developer-mode-and-mcp-apps-in-chatgpt)
+shows where to find it and which plans include it.
+
+| Field | Value |
+| --- | --- |
+| Name | Arcanum |
+| Server URL | `https://mcp.thearcanum.in/mcp` |
+| Authentication | No authentication |
+
+  </Tabs.Tab>
+  <Tabs.Tab>
+
+Any client that supports Streamable HTTP can connect. Most take a config like this one:
+
+```json
+{
+  "mcpServers": {
+    "arcanum": { "url": "https://mcp.thearcanum.in/mcp" }
+  }
+}
+```
+
+  </Tabs.Tab>
+</Tabs>
+
+### Check that it is connected
+
+Your app should list four Arcanum tools: `arcanum_get_wallet`, `arcanum_get_agent`,
+`arcanum_check_payment` and `arcanum_verify_receipt`. In Claude Code, `claude mcp list` shows the
+connection.
+
+### Try it on a live wallet
+
+Arcanum keeps a public demo wallet on Arc Mainnet. It allows up to 1 USDC per payment, and its council
+must approve anything above 0.20 USDC. Paste this into your app:
+
+```text
+Use Arcanum to test three payments from wallet
+0x427f1a10080ff83B92020eaE6bD0149D7B4de0EA
+by agent 0x0d573Ebf0FaBb5D130cF30e32d59BC3f0292bF5b
+to 0xD88CF42b05D41fB67a6BFF4ab8f62865a22B734C:
+0.10, 0.25 and 2.00 USDC. What would the wallet do with each?
+```
+
+You should see one of each answer:
+
+| Amount | Outcome | Why |
+| --- | --- | --- |
+| 0.10 USDC | `ALLOW` | It fits every rule. |
+| 0.25 USDC | `ESCALATE` | It is above 0.20 USDC, so it would wait for the council. |
+| 2.00 USDC | `DENY` | It is above the per payment limit. The reason is `PER_TX_CAP`. |
+
+These are dry runs, so nothing is sent. The answers follow the demo wallet's rules and balance at that
+moment.
+
+### Ask about your own wallet
+
+Use your wallet's address and your agent's address from the [console](/console). For example:
+
+- “What are the spending rules on wallet 0x...?”
+- “How much can agent 0x... still spend today on that wallet?”
+- “Would a 12 USDC payment to 0x... go through?”
+
+</Steps>
+
+## Hosted server details
+
+| | |
+| --- | --- |
+| Endpoint | `https://mcp.thearcanum.in/mcp` |
+| Transport | Streamable HTTP |
+| Sign-in | None |
+| Network | Arc Mainnet, chain 5042 |
+| Rate limit | 60 requests a minute for each IP address |
+| Request size | Up to 64 KB |
+| JSON-RPC batches | Not supported. Send one call per request |
+
+## Run the reading tools on your own computer
+
+The local server gives you the same four tools without a key. It needs Node.js 20 or newer:
+
+```json
+{
+  "mcpServers": {
+    "arcanum": { "command": "npx", "args": ["-y", "arcanum-mcp"] }
+  }
+}
+```
+
+It uses the public Arc RPC, which can limit busy clients. Set `ARC_RPC_URL` to use your own.
+
+<Callout type="info">
+Next: [let an agent pay](/mcp/payments), or read what each tool takes and returns in the
+[tools reference](/mcp/tools).
+</Callout>

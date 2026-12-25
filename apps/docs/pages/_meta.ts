@@ -7,6 +7,8 @@ export default {
   console: "Using the console",
   "-- concepts": { type: "separator", title: "Concepts" },
   concepts: { title: "Concepts", display: "children" },
+  "-- mcp": { type: "separator", title: "Connect an AI app" },
+  mcp: { title: "MCP server", display: "children" },
   "-- build": { type: "separator", title: "Build with the SDK" },
   sdk: { title: "SDKs", display: "children" },
   integrations: "Integrations",

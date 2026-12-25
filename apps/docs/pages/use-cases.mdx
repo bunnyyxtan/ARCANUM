@@ -65,4 +65,6 @@ const decision = await wallet.simulatePay({
 // decision.verdict is ALLOW or ESCALATE, checked without sending anything; a refused payment throws
 ```
 
-See [Policies](/concepts/policies) for every rule and the order the contract checks them in.
+See [Policies](/concepts/policies) for every rule and the order the contract checks them in. In an AI
+app such as Claude or Cursor, the [MCP server](/mcp/tools#arcanum_check_payment) does the same check
+without code.

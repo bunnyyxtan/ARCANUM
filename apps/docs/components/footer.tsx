@@ -20,7 +20,7 @@ const COLUMNS = [
     links: [
       { label: "TypeScript SDK", href: "/sdk/typescript" },
       { label: "Python SDK", href: "/sdk/python" },
-      { label: "MCP server", href: "https://mcp.thearcanum.in" },
+      { label: "MCP server", href: "/mcp" },
       { label: "Integrations", href: "/integrations" },
       { label: "Errors and reason codes", href: "/sdk/errors" },
       { label: "API reference", href: "/api-reference" },

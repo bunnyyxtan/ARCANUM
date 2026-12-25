@@ -1,0 +1,88 @@
+---
+title: MCP server
+description: Connect an Arcanum wallet to Claude, Cursor or any app that supports MCP. Read limits, test a payment before it is sent and, on your own computer, pay in USDC on Arc.
+---
+
+import { Cards } from "nextra/components"
+import { Callout } from "../../components/callout"
+import { ServerPaths } from "../../components/server-paths"
+
+# MCP server
+
+Arcanum MCP connects an Arcanum wallet to the AI app you already use. Your agent can read its
+limits, test a payment before sending it and, when you run the server yourself, pay in USDC on Arc.
+
+[MCP](https://modelcontextprotocol.io) (Model Context Protocol) is the open standard AI apps use to
+talk to outside tools. Any app that supports it can connect, such as Claude, Cursor or VS Code.
+
+<Cards>
+  <Cards.Card title="Connect your AI app" href="/mcp/connect" arrow />
+  <Cards.Card title="Let an agent pay" href="/mcp/payments" arrow />
+</Cards>
+
+## What your agent can do
+
+<div className="arc-asks">
+
+| Ask | Tool |
+| --- | --- |
+| “What are the spending rules on this wallet?” | [`arcanum_get_wallet`](/mcp/tools#arcanum_get_wallet) |
+| “How much can my agent still spend today?” | [`arcanum_get_agent`](/mcp/tools#arcanum_get_agent) |
+| “Would a 12 USDC payment to this vendor go through?” | [`arcanum_check_payment`](/mcp/tools#arcanum_check_payment) |
+| “Is this Arcanum receipt genuine?” | [`arcanum_verify_receipt`](/mcp/tools#arcanum_verify_receipt) |
+| “Pay 2 USDC to this vendor for invoice 1042.” | [`arcanum_pay`](/mcp/tools#arcanum_pay) |
+| “Has the council approved that payment?” | [`arcanum_get_escalation`](/mcp/tools#arcanum_get_escalation) |
+
+</div>
+
+Only `arcanum_pay` moves money. The answers about limits and payments come from the wallet contract
+itself, not from a copy of its rules. Each answer is plain English for you and structured data for the
+agent.
+
+## Hosted or local
+
+There are two ways to run it. The first four tools work in both. The last two need the local server
+and an agent's key.
+
+<ServerPaths />
+
+| | Hosted | Local |
+| --- | --- | --- |
+| Address | `https://mcp.thearcanum.in/mcp` | `npx -y arcanum-mcp` |
+| Install | Nothing | Node.js 20 or newer |
+| Account or key | None | None to read. An agent's key to pay |
+| Reads any Arcanum wallet | Yes | Yes |
+| Pays | Never | From the one wallet you configure |
+
+Start with the hosted server. Move to the local one when your agent is ready to pay.
+
+## The console and the MCP server
+
+They do different jobs on the same wallet:
+
+- **You use the [console](/console)** to create the wallet, set limits, add agents, approve held
+  payments and freeze the wallet.
+- **Your agent uses the MCP server** to read those rules and pay inside them.
+
+The MCP server has no tool that creates a wallet, changes a limit, adds an agent, approves a held
+payment or unfreezes a wallet.
+
+## What it costs
+
+The hosted server is free to use. A payment costs the Arc network fee, paid in USDC by the agent's
+address. Arcanum's own protocol fee is off; see [what it costs](/faq#what-does-it-cost).
+
+## Source and packages
+
+- **Source:** [github.com/bunnyyxtan/arcanum-mcp](https://github.com/bunnyyxtan/arcanum-mcp),
+  Apache 2.0.
+- **Server:** [`arcanum-mcp`](https://www.npmjs.com/package/arcanum-mcp) on npm, and
+  `in.thearcanum/mcp` in the MCP Registry.
+- **Agent frameworks:** the same tools for the Vercel AI SDK, LangChain and the OpenAI Agents SDK.
+  See [Agent frameworks](/mcp/frameworks).
+
+<Callout type="warning">
+Arcanum MCP is tested and open source, but has not been independently audited. The local server moves
+real USDC on Arc Mainnet, so give an agent low limits first. See
+[Safety and limits](/mcp/safety).
+</Callout>
