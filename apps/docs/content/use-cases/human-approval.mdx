@@ -1,0 +1,111 @@
+---
+title: Hold an AI agent's payment until a human approves it
+description: How Arcanum holds a large USDC payment from an AI agent until the people you choose approve it, and what happens if they reject it, wait too long or the rules change.
+---
+
+# Hold an AI agent's payment until a human approves it
+
+An Arcanum wallet can hold any USDC payment from an AI agent that is above an amount you set,
+until the people you choose approve it. The approvers are your council: each one approves or
+rejects with their own wallet. The hold is enforced by the wallet contract, live on Arc
+Mainnet, so the agent cannot release it, and nothing is paid until enough approvers say yes.
+
+## When a payment is held
+
+You set a **Council above** amount on the wallet. When an agent asks to pay more than that, the
+wallet does not pay. It holds the request and records a `PaymentEscalated` event on Arc. The agent
+gets the status `escalated` back instead of `paid`.
+
+The wallet checks your other rules first. A payment that breaks a limit or is not allowed for the
+agent is refused straight away and is never held. A payment to a blocked vendor is refused too,
+or freezes the wallet if you set it to. A payment that passes every rule and is above
+**Council above** waits for approval. A module you add to the wallet can also send a payment to
+your council.
+
+While it waits:
+
+- The USDC stays in the wallet. It is not set aside, so other payments can still use it.
+- The held payment does not count toward any spending limit.
+- If the wallet has no council, a payment above **Council above** is refused instead of held.
+
+## Who approves, and how
+
+When you set up the wallet, you choose:
+
+| Setting | What it means |
+| --- | --- |
+| Approvers | Up to 16 wallet addresses, for example your finance lead and a co-founder. |
+| Approvals needed | How many of them must approve, for example 2 of 3. |
+| Time to decide | How long a held payment stays open, up to 30 days. |
+
+Each approver needs their own wallet. Approving or rejecting sends a transaction on Arc, so the
+approver's wallet needs a little USDC for the network fee.
+
+## What an approver does
+
+1. **Find the payment.** Held payments appear under **Approvals** in the [console](/console), for
+   the owner and every council member. To send one to an approver, open the wallet, go to its
+   **Approvals** tab and choose **Copy link** on the held payment. The link opens that payment
+   and needs no account or sign-in.
+2. **Check it.** Both views show the agent, the recipient, the amount and how many approvals it
+   has so far.
+3. **Connect their wallet** and choose **Approve** or **Reject**. Each approver votes once.
+
+## How a held payment ends
+
+| Outcome | When it happens | Is the USDC paid? |
+| --- | --- | --- |
+| Paid | The last approval needed arrives and the payment still passes every rule. | Yes, in that same transaction. |
+| Denied | Enough approvals arrive, but the payment now breaks a rule. | No. |
+| Rejected | So many approvers reject that the rest can no longer reach the number needed. With 2 of 3, that takes 2 rejections. | No. |
+| Expired | Nobody decided in time. | No. |
+| Cancelled | The owner withdrew it. | No. |
+| Invalidated | The owner changed the approvers while it was waiting. | No. |
+
+A single rejection does not close the payment while the others can still approve it. If every
+approver must approve, for example 3 of 3, one rejection closes it.
+
+## The check when a payment is released
+
+Approval is not a blank cheque. When the last approval arrives, the wallet checks the payment
+again against the current rules: limits, spending so far, the vendor list and whether the agent
+is still active. Only the **Council above** line is skipped. If you tightened a limit or blocked
+the vendor while the payment waited, it is denied. If the payment now goes to a blocked vendor
+and the wallet is set to freeze in that case, the wallet freezes.
+
+Two cases leave the payment waiting instead. If the wallet is frozen, or no longer holds enough
+USDC, the last approval fails as a transaction and nothing changes. The payment stays held until
+the wallet is unfrozen or funded and an approver tries again, or until it expires.
+
+## Limits to know
+
+- The amount that needs approval is set per wallet, not per agent. For a different amount, use a
+  separate wallet.
+- Each payment is judged on its own amount. Several smaller payments under the line are not held,
+  so set daily and monthly limits to cap what they can add up to.
+- Only a normal payment can be held. In a batch, or when the agent asks for a signed transfer
+  authorization instead of a payment, anything above **Council above** is refused.
+- Every approver needs a wallet. There is no approval by email or password.
+
+## Worked example
+
+A wallet has **Council above** set to $1,000 and a council of three: the finance lead, the CTO and
+a co-founder. Two approvals are needed, and a held payment stays open for 48 hours. The agent's
+daily limit is $5,000.
+
+1. The agent asks to pay a supplier invoice of $2,500. It is within the daily limit and the
+   supplier is allowed, but it is above $1,000, so the wallet holds it. Nothing is paid.
+2. The finance lead opens **Approvals**, checks the invoice and approves: 1 of 2.
+3. The CTO approves: 2 of 2. The wallet checks the payment again, it still passes, and the
+   $2,500 is paid in the CTO's transaction.
+
+If the finance lead and the co-founder had both rejected, the payment would have closed as
+Rejected. If nobody had acted within 48 hours, it would have expired and paid nothing.
+
+## Related
+
+- [Escalations](/concepts/escalations): the full rules and the contract calls
+- [Using the console](/console#approve-or-reject-a-held-payment)
+- [Audit trail](/use-cases/audit-trail): what is recorded for held, paid and refused payments
+
+**Audit status:** tested and open source. Not independently audited.
