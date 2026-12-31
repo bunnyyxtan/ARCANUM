@@ -6,12 +6,13 @@ description: How payments above the approval threshold are held, approved, rejec
 # Escalations
 
 When a payment is above the wallet's `escalationAbove`, the wallet does not send it. It
-**escalates**: the payment is held onchain until enough approvers sign, someone rejects it,
-the owner cancels it, or it expires. No USDC moves while it waits, and it does not count
+**escalates**: the payment is held onchain until enough approvers sign, enough of them
+reject it, the owner cancels it, or it expires. No USDC moves while it waits, and it does not count
 against any limit.
 
 In the console, held payments appear under **Approvals**, for the owner and for every council
-member. See [Using the console](/console#approve-or-reject-a-held-payment).
+member. See [Using the console](/console#approve-or-reject-a-held-payment), and
+[Human approval](/use-cases/human-approval) for a worked example.
 
 ## Setting up approvers
 
@@ -43,7 +44,7 @@ await ownerClient.writeContract({
 | --- | --- |
 | Pending | Waiting for approvals. |
 | Executed | Enough approvers signed and the payment was sent. |
-| Rejected | An approver rejected it. |
+| Rejected | Enough approvers rejected it that the rest can no longer reach the number of approvals needed. |
 | Expired | Time ran out. An expired payment is never sent. |
 | Cancelled | The owner withdrew it. |
 | Denied | It was approved, but the payment now breaks a rule and was refused. |
