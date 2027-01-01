@@ -71,7 +71,7 @@ const wallet = new ArcanumWalletClient({
 const payment = {
   token: ARC_MAINNET_USDC_ADDRESS,
   to: "0x..." as `0x${string}`, // the vendor you are paying
-  amount: 5_000_000n,           // 5 USDC, in 6-decimal token units
+  amount: 100_000n,             // 0.10 USDC, in 6-decimal token units
 }
 
 await wallet.simulatePay(payment) // { verdict: "ALLOW" }, nothing is sent; a refused payment throws

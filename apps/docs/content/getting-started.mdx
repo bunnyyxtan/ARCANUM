@@ -41,7 +41,7 @@ you control the wallet. The first time you sign in, you name your workspace.
 ### Create the wallet
 
 Go to **Wallets** and choose **Create a wallet**, or **New wallet** once you have one. The
-guide on that page has seven steps. Each step
+guide on that page has eight steps. Each step
 is read back from Arc as it lands, so you can leave and come back to finish.
 
 In the first step, **Create the wallet**, the ArcanumFactory deploys a wallet contract that you
@@ -50,7 +50,8 @@ own. Arcanum holds no key to it. There are two ways to do it:
 - **Create and set up** does the wallet, its USDC limits, your first agent and its first USDC in
   one signature. Enter the agent's address, the limits, and how much USDC to move. The review
   lists everything the signature does. If any part fails, nothing happens. The page then
-  continues at [Guardians](#guardians).
+  continues at [First payment](#make-the-first-payment), or at [Fund it](#fund-it) if you moved no
+  USDC.
 - **Create wallet only** makes an empty wallet, and you set each rule in the steps below.
 
 If your account is a smart account, such as a Safe, only the step by step way is offered.
@@ -73,34 +74,12 @@ In **First agent**, paste the agent's address, add it, then give it its own per 
 and monthly limits. An agent with no limits of its own cannot pay, even when the wallet has
 limits.
 
-### Approvals council
-
-If you set **Council above**, name the people who approve those payments: one address per line,
-up to 16, the number of approvals needed, and how many hours a held payment stays open.
-Without a council, payments above that amount are refused instead of waiting.
-
-If **Council above** is 0, you can skip this step and add a council later.
-
-### Guardians
-
-Guardians can freeze the wallet, and can move it to a new owner if your key is lost or stolen.
-Name two to eight addresses, the votes needed (at least two), and a recovery delay of 2 to 29
-days. A recovery that is under way can be stopped by you together with one guardian.
-
-### Withdrawal protection
-
-A new wallet has no waiting period, so anyone holding your owner key could withdraw everything
-at once. Set a small **USDC instant allowance** that you can withdraw each day without waiting,
-then turn on the **Owner delay**.
-
-With the owner delay on, every change that loosens a rule waits that long before it takes
-effect, and your guardians can see it and stop it. Changes that tighten a rule apply at once.
-Set the delay longer than your guardians' recovery delay. Finish the earlier steps first, since
-each of them waits for the delay once it is on.
-
 ### Fund it
 
 Send USDC into the wallet. Your agents pay from this balance, and only you can withdraw it.
+
+Start with a small amount. Until guardians and the owner delay are set, anyone who holds your owner
+key can withdraw everything in the wallet.
 
 If your USDC is on another chain, choose **USDC on another chain?** in the Fund sheet. You can
 bring it from Ethereum, Base, Arbitrum, OP Mainnet, Polygon, Avalanche or Unichain:
@@ -123,8 +102,44 @@ one transaction any account can send, and the USDC still goes only to the addres
 No USDC on Arc yet? The **New wallet** page can bring it to your own account the same way, so you
 can pay for creating the wallet.
 
-Also send the agent's address about 1 USDC. The agent sends its own transactions and pays their
-network fee in USDC.
+The agent also needs about 0.5 USDC in its own account, because it sends its own transactions and pays
+their network fee in USDC. **Create and set up** sends it for you.
+
+### Make the first payment
+
+**First payment** shows what your agent needs to pay from this wallet, with the wallet's address
+already filled in: a short script for your own code, or the settings for Claude, Cursor or another
+MCP app. Copy it, and let the agent send 0.10 USDC to your own account. The money stays with you, and
+you see the whole path work.
+
+The page watches the wallet on Arc and tells you when the payment lands. Not ready yet? Skip it and
+set up protection. You find the same page later under **How your agent pays** on the wallet's
+**Agents** tab.
+
+### Guardians
+
+Guardians can freeze the wallet, and can move it to a new owner if your key is lost or stolen.
+Name two to eight addresses, the votes needed (at least two), and a recovery delay of 2 to 29
+days. A recovery that is under way can be stopped by you together with one guardian.
+
+### Approvals council
+
+If you set **Council above**, name the people who approve those payments: one address per line,
+up to 16, the number of approvals needed, and how many hours a held payment stays open.
+Without a council, payments above that amount are refused instead of waiting.
+
+If **Council above** is 0, you can skip this step and add a council later.
+
+### Withdrawal protection
+
+A new wallet has no waiting period, so anyone holding your owner key could withdraw everything
+at once. Set a small **USDC instant allowance** that you can withdraw each day without waiting,
+then turn on the **Owner delay**.
+
+With the owner delay on, every change that loosens a rule waits that long before it takes
+effect, and your guardians can see it and stop it. Changes that tighten a rule apply at once.
+Set the delay longer than your guardians' recovery delay. Finish the earlier steps first, since
+each of them waits for the delay once it is on.
 
 </Steps>
 
